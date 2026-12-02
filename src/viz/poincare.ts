@@ -1,6 +1,6 @@
 // 푸앵카레 추측 페이지: 도형(구/토러스)과 시간 t로 두 그림(고무줄 테스트, 리치 흐름 개념도)을 그린다.
 // 순수 함수는 SVG 문자열을 반환하고, 맨 아래 바인딩 부분만 DOM을 건드린다.
-import { bindSegmented, bindSlider } from './controls';
+import { actionButton, bindSegmented, bindSlider, field } from './controls';
 
 export type Shape = 'sphere' | 'torus';
 export type Mode = 'basic' | 'expert';
@@ -19,6 +19,7 @@ const CUT0 = 13.6; // 수술 직후 마개 단면 반높이
 const CUT_DECAY = 4; // 단면이 둥글게 펴지는 시간 상수
 const FRAME_H = 100;
 const TORUS_RELAX = 3; // 토러스의 불균일이 줄어드는 시간 상수
+const PLAY_SECONDS_PER_STEP = 0.45; // 재생 시 슬라이더 1단계당 걸리는 시간(초)
 const TIME_SCALE = 10 / 3; // 슬라이더 t → 흐름 시간. 기본값 t=3이 디자인의 4단계(0, 3.3, 6.7, 10)에 해당
 const SHRINK_T = 11; // 둥근 구의 반지름이 0이 되는 시각(R² = R₀²(1 − t/T))
 
@@ -188,17 +189,77 @@ function init() {
     const dim = (id: string, on: boolean) => $(id)?.setAttribute('opacity', on ? '1' : '0.35');
     dim('pc-sphere', shape === 'sphere');
     dim('pc-torus', shape === 'torus');
-    $('pc-svg-a')?.setAttribute('aria-label', ariaLeft(shape, t));
-    $('pc-svg-b')?.setAttribute('aria-label', ariaRight(shape, t));
+    $('pc-svg-a')?.setAttribute('aria-label', ariaLeft(shape, Math.round(t)));
+    $('pc-svg-b')?.setAttribute('aria-label', ariaRight(shape, Math.round(t)));
   };
+  // ---- 재생 ----
+  const btn = actionButton();
+  const sliderField = field('시간 t');
+  const slider = sliderField.querySelector<HTMLInputElement>('fluent-slider')!;
+  const sliderLabel = sliderField.querySelector('label')!;
+  const T_MAX = 10;
+  let raf = 0;
+  let playing = false;
+  let last = 0;
+  let shown = ''; // 코드가 마지막으로 슬라이더에 넣은 값(fluent-slider는 값이 바뀌면 이벤트를 내보내므로 사용자 조작과 구별)
+  const idle = () => {
+    if (t >= T_MAX) btn.set('다시 재생', 'replay');
+    else btn.set(t === 3 && !touched ? '리치 흐름 재생' : '계속 재생', 'play');
+  };
+  let touched = false;
+  const stop = () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    playing = false;
+    btn.pressed(false);
+    idle();
+  };
+  const show = (tf: number) => {
+    t = tf;
+    const v = Math.round(tf);
+    shown = String(v);
+    slider.value = shown;
+    sliderLabel.textContent = `시간 t = ${v}`;
+    render();
+  };
+  const tick = (now: number) => {
+    const next = Math.min(T_MAX, t + ((now - last) / 1000) / PLAY_SECONDS_PER_STEP);
+    last = now;
+    show(next);
+    if (next >= T_MAX) stop();
+    else raf = requestAnimationFrame(tick);
+  };
+  const play = () => {
+    touched = true;
+    if (t >= T_MAX) show(0);
+    playing = true;
+    btn.pressed(true);
+    btn.set('일시정지', 'pause');
+    last = performance.now();
+    raf = requestAnimationFrame(tick);
+  };
+  btn.onClick(() => (playing ? stop() : play()));
+
   bindSegmented('도형', (i) => {
     shape = i === 0 ? 'sphere' : 'torus';
+    if (playing) stop();
     render();
   });
   bindSlider('시간 t', (v) => {
+    if (playing && String(v) === shown) return; // 재생이 직접 넣은 값의 되울림: 소수 t를 유지
     t = v;
     render();
   }, (v) => `시간 t = ${v}`);
+  // 사용자가 직접 슬라이더를 만지면 재생을 멈춘다(코드로 값을 바꿀 때는 이벤트가 나지 않는다).
+  const onUser = () => {
+    if (playing && slider.value === shown) return;
+    touched = true;
+    if (playing) stop();
+    else idle();
+  };
+  slider.addEventListener('input', onUser);
+  slider.addEventListener('change', onUser);
+  btn.pressed(false);
 }
 
 if (typeof document !== 'undefined') init();
