@@ -1,0 +1,13 @@
+---
+// 전문 모드의 "정식 진술" 접이식 영역. 자식은 <FormulaGrid>와 <Formula>.
+---
+<m-expert>
+<fluent-accordion style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 4px 8px">
+<fluent-accordion-item size="large" expanded>
+<span slot="heading">정식 진술</span>
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 4px 4px 20px">
+<slot />
+</div>
+</fluent-accordion-item>
+</fluent-accordion>
+</m-expert>

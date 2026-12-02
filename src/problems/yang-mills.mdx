@@ -1,0 +1,176 @@
+import ProblemHero from '../components/page/ProblemHero.astro';
+import Section from '../components/page/Section.astro';
+import Steps from '../components/page/Steps.astro';
+import Step from '../components/page/Step.astro';
+import Formal from '../components/page/Formal.astro';
+import FormulaGrid from '../components/page/FormulaGrid.astro';
+import Formula from '../components/page/Formula.astro';
+import FigureCard from '../components/page/FigureCard.astro';
+import WhyCards from '../components/page/WhyCards.astro';
+import WhyCard from '../components/page/WhyCard.astro';
+import Timeline from '../components/page/Timeline.astro';
+import References from '../components/page/References.astro';
+import Viz from './parts/yang-mills-viz.mdx';
+import SecFigure from './parts/yang-mills-sec-figure.mdx';
+
+<main>
+
+<ProblemHero
+  title="양–밀스 이론과 질량 간극"
+  english="Yang–Mills Existence and Mass Gap"
+  field="수리물리"
+  facts={[
+    { label: '제기', value: '1954', sub: '양전닝, R. 밀스' },
+    { label: '클레이 선정', value: '2000', sub: '밀레니엄 문제' },
+    { label: '상태', value: '미해결', sub: '클레이 기준' },
+  ]}
+>
+<Fragment slot="basic">
+
+원자핵을 묶는 힘을 설명하는 이론은 실험과 놀랍도록 잘 맞습니다. 하지만 그 이론이 수학적으로 존재한다는 것, 그리고 그 입자들이 왜 질량을 갖는지는 아직 증명되지 않았습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+임의의 콤팩트 단순 게이지군 $G$에 대해 $\mathbb{R}^4$ 위의 비자명한 양자 양–밀스 이론이 존재하고, 질량 간극 $\Delta \gt 0$을 가짐을 증명하라.
+
+</Fragment>
+</ProblemHero>
+
+<Viz />
+
+<Section id="idea-h" title="네 단계로 이해하기" expertTitle="핵심 구조">
+<Steps>
+<Step n={1} title="힘은 입자가 전한다" expertTitle="게이지 이론">
+<Fragment slot="basic">
+
+전자기력은 광자가, 원자핵을 묶는 강력은 글루온이 전합니다. 양–밀스 이론은 이런 힘을 설명하는 틀입니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+게이지군 $G$(강력은 $\mathrm{SU}(3)$), 접속 $A$, 곡률 $F = dA + A \wedge A$.
+
+</Fragment>
+</Step>
+<Step n={2} title="글루온끼리도 끌어당긴다" expertTitle="점근적 자유">
+<Fragment slot="basic">
+
+광자와 달리 글루온은 서로에게도 힘을 미칩니다. 이 차이가 강력을 훨씬 복잡하게 만듭니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+짧은 거리에서 결합 상수가 작아짐(그로스–윌첵, 폴리처 1973). 섭동론은 고에너지에서만 유효.
+
+</Fragment>
+</Step>
+<Step n={3} title="질량이 생긴다" expertTitle="질량 간극과 가둠">
+<Fragment slot="basic">
+
+이론에는 질량이 없는 글루온만 있는데도, 실제로 관측되는 강력은 짧은 거리에서만 작용하고 입자들은 질량을 가집니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+스펙트럼의 바닥 상태 위에 간극 $\Delta$. 격자 계산과 실험은 강하게 지지하나, 비섭동적 증명 부재.
+
+</Fragment>
+</Step>
+<Step n={4} title="수학으로 세우기" expertTitle="구성적 양자장론">
+<Fragment slot="basic">
+
+이론을 엄밀한 수학으로 구성하고, 가장 가벼운 입자도 0보다 큰 질량을 갖는다는 것을 증명하는 것이 문제입니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+와이트만 또는 오스터발더–슈라더 공리를 만족하는 4차원 비가환 이론의 구성. 2·3차원 모형은 일부 구성됨.
+
+</Fragment>
+</Step>
+</Steps>
+<Formal>
+<FormulaGrid>
+<Formula label="양–밀스 작용">$\displaystyle S[A] = \frac{1}{4g^2} \int_{\mathbb{R}^4} \operatorname{tr}(F_A \wedge \star F_A)$</Formula>
+<Formula label="질량 간극">$\displaystyle \operatorname{spec}(H) \subset \{0\} \cup [\Delta, \infty),\quad \Delta \gt 0$</Formula>
+</FormulaGrid>
+<Formula claim label="클레이 진술">$\forall$ 콤팩트 단순 $G$: $\mathbb{R}^4$ 위 양자 양–밀스 이론이 존재하고 $\Delta \gt 0$</Formula>
+</Formal>
+</Section>
+
+<FigureCard id="sec-h" title="컴퓨터가 보여주는 질량">
+<Fragment slot="basic">
+
+공간을 격자로 쪼개 컴퓨터로 계산하면, 글루온만으로 이루어진 입자(글루볼)도 분명한 질량을 갖는 것으로 나옵니다. 하지만 이는 계산 결과일 뿐 증명은 아닙니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+순수 $\mathrm{SU}(3)$ 격자 게이지 이론에서 얻은 가장 가벼운 글루볼 질량(Morningstar–Peardon 1999). 수치적으로 $\Delta \gt 0$을 강하게 시사하지만 연속 극한에서의 엄밀한 증명은 없습니다.
+
+</Fragment>
+<SecFigure slot="figure" />
+</FigureCard>
+
+<Section id="why-h" title="왜 중요한가">
+<WhyCards>
+<WhyCard title="표준모형의 기초">
+<Fragment slot="basic">
+
+입자물리학의 표준모형은 양–밀스 이론 위에 세워져 있습니다. 그 수학적 토대를 확인하는 일입니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+표준모형의 $\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)$ 구조 전체가 게이지 이론이며, 엄밀한 4차원 구성은 아직 없습니다.
+
+</Fragment>
+</WhyCard>
+<WhyCard title="쿼크는 왜 혼자 없을까">
+<Fragment slot="basic">
+
+쿼크를 떼어내려 할수록 힘이 세져서 홀로 관측되지 않습니다. 질량 간극은 이 현상과 깊이 얽혀 있습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+가둠과 질량 간극은 밀접하지만 별개의 성질이며, 둘 다 비섭동 영역의 문제입니다.
+
+</Fragment>
+</WhyCard>
+<WhyCard title="수학과 물리의 만남">
+<Fragment slot="basic">
+
+물리학자들이 잘 쓰는 계산 도구에 수학적 근거를 주는 것은 양쪽 모두에 새로운 언어를 열어 줍니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+양–밀스 방정식은 도널드슨 불변량 등 4차원 위상수학에도 결정적 도구를 제공했습니다.
+
+</Fragment>
+</WhyCard>
+</WhyCards>
+</Section>
+
+<Timeline items={[
+  { year: '1954', title: '양–밀스', desc: '비가환 게이지 이론 제안', key: true },
+  { year: '1973', title: '점근적 자유', desc: '그로스–윌첵, 폴리처' },
+  { year: '1974', title: '윌슨', desc: '격자 게이지 이론' },
+  { year: '1983', title: '도널드슨', desc: '4차원 위상수학에 응용' },
+  { year: '2000', title: '밀레니엄 문제', desc: '클레이 수학연구소 선정', key: true },
+  { year: '2004', title: '노벨 물리학상', desc: '점근적 자유 발견' },
+  { year: '현재', title: '미해결', desc: '클레이 수학연구소 기준' },
+]} />
+
+<References slug="yang-mills" note="스펙트럼과 퍼텐셜 그림은 개념도이고, 글루볼 질량은 문헌의 격자 계산값입니다. 그림은 개념 설명용이며 증명이 아닙니다.">
+
+- [Clay Mathematics Institute — Millennium Problems](https://www.claymath.org/millennium-problems/) (문제 진술·상태 기준)
+- A. Jaffe, E. Witten, "Quantum Yang–Mills Theory", 클레이 공식 문제 설명
+- C. N. Yang, R. Mills (1954), "Conservation of Isotopic Spin and Isotopic Gauge Invariance", Phys. Rev.
+- C. Morningstar, M. Peardon (1999), "The glueball spectrum from an anisotropic lattice study", Phys. Rev. D
+
+</References>
+
+</main>

@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import mdx from '@astrojs/mdx';
-import react from '@astrojs/react';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
@@ -8,9 +8,15 @@ import rehypeKatex from 'rehype-katex';
 export default defineConfig({
   site: process.env.SITE ?? 'https://example.github.io',
   base: process.env.BASE ?? '/',
-  integrations: [mdx(), react()],
+  integrations: [mdx()],
   markdown: {
-    remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
+    // 문제 본문(src/problems/*.mdx)의 $…$ 수식을 빌드 시 KaTeX로 렌더링한다.
+    // 본문은 디자인에서 옮긴 HTML이라, 문장 부호·물결표가 바뀌지 않도록 GFM과 SmartyPants는 끈다.
+    processor: unified({
+      remarkPlugins: [remarkMath],
+      rehypePlugins: [rehypeKatex],
+      gfm: false,
+      smartypants: false,
+    }),
   },
 });

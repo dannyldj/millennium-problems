@@ -1,0 +1,177 @@
+import ProblemHero from '../components/page/ProblemHero.astro';
+import Section from '../components/page/Section.astro';
+import Steps from '../components/page/Steps.astro';
+import Step from '../components/page/Step.astro';
+import Formal from '../components/page/Formal.astro';
+import FormulaGrid from '../components/page/FormulaGrid.astro';
+import Formula from '../components/page/Formula.astro';
+import FigureCard from '../components/page/FigureCard.astro';
+import WhyCards from '../components/page/WhyCards.astro';
+import WhyCard from '../components/page/WhyCard.astro';
+import References from '../components/page/References.astro';
+import Viz from './parts/poincare-viz.mdx';
+import SecFigure from './parts/poincare-sec-figure.mdx';
+import Timeline from '../components/page/Timeline.astro';
+
+<main>
+
+<ProblemHero
+  title="푸앵카레 추측"
+  english="Poincaré Conjecture"
+  field="위상수학"
+  solved
+  facts={[
+    { label: '제기', value: '1904', sub: 'H. 푸앵카레' },
+    { label: '증명', value: '2003', sub: 'G. 페렐만' },
+    { label: '상태', value: '해결', sub: '2010년 상 수여 결정' },
+  ]}
+>
+<Fragment slot="basic">
+
+어떤 고리든 한 점으로 줄일 수 있는 닫힌 3차원 공간은 결국 구와 같을까요? 밀레니엄 문제 가운데 유일하게 해결된 문제입니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+단일연결인 닫힌 3차원 다양체는 3차원 구면 $S^3$과 위상동형이다. 페렐만이 수술을 동반한 리치 흐름으로 증명했다.
+
+</Fragment>
+</ProblemHero>
+
+<Viz />
+
+<Section id="idea-h" title="네 단계로 이해하기" expertTitle="핵심 구조">
+<Steps>
+<Step n={1} title="고무줄 테스트" expertTitle="단일연결">
+<Fragment slot="basic">
+
+공 표면에 고무줄을 두르면 미끄러뜨려 한 점으로 줄일 수 있습니다. 도넛에서는 구멍을 감은 고무줄이 걸립니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+닫힌 다양체 $M$에서 $\pi_1(M) = 1$: 모든 닫힌 곡선이 한 점으로 호모토피.
+
+</Fragment>
+</Step>
+<Step n={2} title="3차원으로 올리기" expertTitle="리치 흐름">
+<Fragment slot="basic">
+
+우리가 사는 공간처럼 3차원인 '닫힌 우주'에서도 같은 테스트를 통과하면 구와 같은지가 질문이었습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+해밀턴(1982): $\partial g / \partial t = -2\,\mathrm{Ric}(g)$. 양의 리치 곡률이면 둥근 구로 수렴.
+
+</Fragment>
+</Step>
+<Step n={3} title="모양을 열처럼 퍼뜨리기" expertTitle="특이점과 수술">
+<Fragment slot="basic">
+
+울퉁불퉁한 모양을 열이 퍼지듯 고르게 펴면, 결국 둥근 모양이 드러납니다. 이것이 리치 흐름입니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+페렐만: 엔트로피 단조성, $\kappa$-비붕괴 정리로 특이점을 분류하고 목 부분에서 수술.
+
+</Fragment>
+</Step>
+<Step n={4} title="끊어지면 잘라 붙이기" expertTitle="기하화 추측">
+<Fragment slot="basic">
+
+도중에 목처럼 가늘어지는 곳은 잘라내고 마개를 붙입니다. 페렐만은 이 과정이 반드시 끝나고 구만 남음을 보였습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+서스턴의 기하화 추측 전체를 증명하였고, 푸앵카레 추측은 그 따름정리.
+
+</Fragment>
+</Step>
+</Steps>
+<Formal>
+<FormulaGrid>
+<Formula label="단일연결 닫힌 3-다양체">$M$ 콤팩트, $\partial M = \varnothing,\quad \pi_1(M) = 1$</Formula>
+<Formula label="수술을 동반한 리치 흐름">$\displaystyle \frac{\partial g}{\partial t} = -2\,\mathrm{Ric}(g)$</Formula>
+</FormulaGrid>
+<Formula claim label="푸앵카레 추측 (해결)">$M \cong S^3$</Formula>
+</Formal>
+</Section>
+
+<FigureCard id="sec-h" title="차원마다 걸린 시간">
+<Fragment slot="basic">
+
+놀랍게도 높은 차원이 먼저 풀렸습니다. 우리가 사는 3차원이 가장 오래 걸렸습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+일반화된 푸앵카레 추측: 호모토피 구면은 구면과 위상동형. 고차원(스메일, h-코보디즘), 4차원(프리드먼), 3차원(페렐만) 순으로 해결.
+
+</Fragment>
+<SecFigure slot="figure" />
+</FigureCard>
+
+<Section id="why-h" title="왜 중요한가">
+<WhyCards>
+<WhyCard title="3차원 공간의 완전한 지도">
+<Fragment slot="basic">
+
+3차원의 '닫힌 공간'이 어떤 모양들로 이루어질 수 있는지 전체 목록을 얻게 되었습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+기하화 정리로 닫힌 3-다양체는 여덟 가지 서스턴 기하를 갖는 조각들로 분해됩니다.
+
+</Fragment>
+</WhyCard>
+<WhyCard title="새로운 방법의 힘">
+<Fragment slot="basic">
+
+모양을 시간에 따라 변형시키는 기법은 이후 다른 기하학 문제에도 널리 쓰이고 있습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+기하 해석의 흐름 기법(리치 흐름, 평균곡률 흐름)이 미분 위상과 기하의 표준 도구가 되었습니다.
+
+</Fragment>
+</WhyCard>
+<WhyCard title="상을 거절한 수학자">
+<Fragment slot="basic">
+
+페렐만은 필즈상과 밀레니엄 상금을 모두 거절해, 수학계 안팎에서 큰 화제가 되었습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+논문은 저널이 아닌 arXiv에만 공개되었고, 여러 연구팀의 수년에 걸친 검증을 거쳐 인정되었습니다.
+
+</Fragment>
+</WhyCard>
+</WhyCards>
+</Section>
+
+<Timeline items={[
+  { year: '1904', title: '추측 제기', desc: '푸앵카레의 논문', key: true },
+  { year: '1961', title: '스메일', desc: '5차원 이상 해결' },
+  { year: '1982', title: '프리드먼', desc: '4차원 해결' },
+  { year: '1982', title: '해밀턴', desc: '리치 흐름 도입' },
+  { year: '2002–03', title: '페렐만', desc: 'arXiv에 논문 3편' },
+  { year: '2006', title: '검증 완료', desc: '필즈상 수상 거부' },
+  { year: '2010', title: '밀레니엄 상', desc: '수여 결정, 수상 거부', success: true },
+]} />
+
+<References slug="poincare" note="도형과 리치 흐름 그림은 개념도입니다. 그림은 개념 설명용이며 증명이 아닙니다.">
+
+- [Clay Mathematics Institute — Poincaré Conjecture](https://www.claymath.org/millennium/poincare-conjecture/) (문제 진술·상태 기준)
+- J. Milnor, "The Poincaré Conjecture", 클레이 공식 문제 설명
+- G. Perelman (2002–2003), arXiv:math/0211159, math/0303109, math/0307245
+- J. Morgan, G. Tian, *Ricci Flow and the Poincaré Conjecture* (2007)
+
+</References>
+
+</main>

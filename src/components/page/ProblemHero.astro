@@ -1,0 +1,38 @@
+---
+// 문제 페이지 첫 화면: 경로, 배지, 제목, 한 줄 요약(교양/전문 슬롯), 연표 요약.
+import { base } from '../../lib/base';
+
+interface Fact { label: string; value: string; sub: string }
+interface Props {
+  title: string;
+  english?: string;
+  field: string;
+  solved?: boolean;
+  facts: Fact[];
+}
+const { title, english, field, solved = false, facts } = Astro.props;
+---
+<section style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 24px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="현재 위치" style="display: flex; gap: 8px; font-size: 12px; color: var(--colorNeutralForeground3)">
+<a href={base} style="color: var(--colorNeutralForeground3); text-decoration: none">밀레니엄 난제</a><span aria-hidden="true">/</span><span style="color: var(--colorNeutralForeground2)">{title}</span>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 6px; flex-wrap: wrap">{solved
+  ? <fluent-badge appearance="filled" color="success">해결</fluent-badge>
+  : <fluent-badge appearance="tint" color="subtle">미해결</fluent-badge>}<fluent-badge appearance="outline" color="informative">{field}</fluent-badge><fluent-badge appearance="outline" color="brand">상금 $1,000,000</fluent-badge></div>
+<h1 style="margin: 0; font-size: 46px; line-height: 56px; font-weight: 600; letter-spacing: -0.01em">{title}</h1>
+{english && <span style="margin-top: -8px; font-size: 14px; color: var(--colorNeutralForeground3)">{english}</span>}
+<m-basic class="lede"><slot name="basic" /></m-basic>
+<m-expert class="lede"><slot name="expert" /></m-expert>
+</div>
+<dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 16px 20px; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px">
+{facts.map((f) => (
+  <div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 12px; color: var(--colorNeutralForeground3)">{f.label}</dt><dd style="margin: 0; font-weight: 600">{f.value}</dd><dd style="margin: 0; font-size: 12px; color: var(--colorNeutralForeground2)">{f.sub}</dd></div>
+))}
+</dl>
+</div>
+</section>
+<style>
+  .lede :global(p) { margin: 0; max-width: 680px; font-size: 20px; line-height: 30px; color: var(--colorNeutralForeground2); }
+</style>

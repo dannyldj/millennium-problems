@@ -1,7 +1,7 @@
 ---
+import { base } from '../lib/base';
 interface Props { showMode?: boolean }
 const { showMode = false } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 const seg = 'display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 4px; font-size: 13px;';
 const on = `${seg} background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1); font-weight: 600; box-shadow: var(--shadow2);`;
 const off = `${seg} border: none; background: transparent; font-family: inherit; cursor: pointer; color: var(--colorNeutralForeground2);`;

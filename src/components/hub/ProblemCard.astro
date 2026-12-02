@@ -1,0 +1,40 @@
+---
+// 허브의 문제 카드. 제목은 src/data/problems.ts, 설명은 기본 슬롯의 마크다운.
+import { base } from '../../lib/base';
+import { PROBLEMS, type Slug } from '../../data/problems';
+import Bsd from './icons/bsd.astro';
+import Hodge from './icons/hodge.astro';
+import NavierStokes from './icons/navier-stokes.astro';
+import PvsNp from './icons/p-vs-np.astro';
+import Poincare from './icons/poincare.astro';
+import Riemann from './icons/riemann.astro';
+import YangMills from './icons/yang-mills.astro';
+
+const ICONS = { bsd: Bsd, hodge: Hodge, 'navier-stokes': NavierStokes, 'p-vs-np': PvsNp, poincare: Poincare, riemann: Riemann, 'yang-mills': YangMills };
+
+interface Props { slug: Slug; field: string; english: string; origin: string; solved?: boolean }
+const { slug, field, english, origin, solved = false } = Astro.props;
+const title = PROBLEMS.find((p) => p.slug === slug)!.title;
+const Icon = ICONS[slug];
+---
+<article class="problem-card" style={`background: var(--colorNeutralBackground1); border: 1px solid var(--${solved ? 'colorStatusSuccessBorder1' : 'colorNeutralStroke2'}); border-radius: 8px; box-shadow: var(--shadow2); padding: 16px; display: flex; flex-direction: column; gap: 12px`}>
+<div style={solved
+  ? 'height: 136px; border-radius: 6px; background: var(--colorStatusSuccessBackground1); display: flex; align-items: center; justify-content: center; color: var(--colorStatusSuccessForeground1)'
+  : 'height: 136px; border-radius: 6px; background: var(--colorNeutralBackground3); display: flex; align-items: center; justify-content: center; color: var(--colorBrandForeground1)'}>
+<Icon />
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap">{solved
+  ? <fluent-badge appearance="filled" color="success">해결</fluent-badge>
+  : <fluent-badge appearance="tint" color="subtle">미해결</fluent-badge>}<fluent-badge appearance="outline" color="informative">{field}</fluent-badge></div>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h3 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600"><a class="card-link" href={`${base}problems/${slug}/`}>{title}</a></h3>
+<span style="font-size: 12px; color: var(--colorNeutralForeground3)">{english}</span>
+</div>
+<slot />
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--colorNeutralStroke3)">
+<span style="font-size: 12px; color: var(--colorNeutralForeground3)">{origin}</span>
+</div>
+</article>
+<style>
+  .problem-card > :global(p) { margin: 0; color: var(--colorNeutralForeground2); }
+</style>

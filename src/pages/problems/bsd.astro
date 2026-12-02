@@ -2,12 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import ProblemNav from '../../components/ProblemNav.astro';
-import html from '../../fragments/bsd.html?raw';
-const base = import.meta.env.BASE_URL.replace(/[/]$/, '') + '/';
+import Content from '../../problems/bsd.mdx';
 ---
 <Base title="버치–스위너턴다이어 추측 — 밀레니엄 난제 시각화">
   <SiteHeader showMode={true} />
-  <Fragment set:html={html.replaceAll('__BASE__', base)} />
-  <ProblemNav html={html} />
+  <Content />
+  <ProblemNav slug="bsd" />
   <script>import '../../viz/bsd';</script>
 </Base>

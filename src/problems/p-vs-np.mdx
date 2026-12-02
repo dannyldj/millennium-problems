@@ -1,0 +1,177 @@
+import ProblemHero from '../components/page/ProblemHero.astro';
+import Section from '../components/page/Section.astro';
+import Steps from '../components/page/Steps.astro';
+import Step from '../components/page/Step.astro';
+import Formal from '../components/page/Formal.astro';
+import FormulaGrid from '../components/page/FormulaGrid.astro';
+import Formula from '../components/page/Formula.astro';
+import FigureCard from '../components/page/FigureCard.astro';
+import WhyCards from '../components/page/WhyCards.astro';
+import WhyCard from '../components/page/WhyCard.astro';
+import Timeline from '../components/page/Timeline.astro';
+import References from '../components/page/References.astro';
+import Viz from './parts/p-vs-np-viz.mdx';
+import SecFigure from './parts/p-vs-np-sec-figure.mdx';
+
+<main>
+
+<ProblemHero
+  title="P 대 NP 문제"
+  english="P vs NP Problem"
+  field="계산복잡도"
+  facts={[
+    { label: '제기', value: '1971', sub: 'S. 쿡' },
+    { label: '클레이 선정', value: '2000', sub: '밀레니엄 문제' },
+    { label: '상태', value: '미해결', sub: '클레이 기준' },
+  ]}
+>
+<Fragment slot="basic">
+
+정답을 받으면 맞는지 금방 확인할 수 있는 문제가 있습니다. 그런 문제는 처음부터 빠르게 풀 수도 있을까요?
+
+</Fragment>
+<Fragment slot="expert">
+
+다항 시간에 검증 가능한 모든 결정 문제는 다항 시간에 결정 가능한가? 즉 $\mathrm{P} = \mathrm{NP}$인가.
+
+</Fragment>
+</ProblemHero>
+
+<Viz />
+
+<Section id="idea-h" title="네 단계로 이해하기" expertTitle="핵심 구조">
+<Steps>
+<Step n={1} title="풀기와 확인하기" expertTitle="결정 문제와 언어">
+<Fragment slot="basic">
+
+스도쿠를 푸는 것은 어렵지만, 다 채운 답이 맞는지 확인하는 것은 쉽습니다. 이 차이가 문제의 출발점입니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+입력 $x$에 대해 예/아니오를 답하는 문제를 언어 $L \subseteq \{0,1\}^*$로 형식화.
+
+</Fragment>
+</Step>
+<Step n={2} title="'빠르다'의 뜻" expertTitle="P와 NP">
+<Fragment slot="basic">
+
+문제 크기 $n$에 대해 $n^2$, $n^3$처럼 다항식만큼 걸리면 빠르다고 봅니다. $2^n$처럼 지수적으로 늘면 느립니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+P: 다항 시간 결정. NP: 다항 길이 증거 $w$와 다항 시간 검증기 $V$가 존재.
+
+</Fragment>
+</Step>
+<Step n={3} title="하나를 풀면 전부" expertTitle="쿡–레빈 정리">
+<Fragment slot="basic">
+
+'NP-완전' 문제들은 서로 바꿔 풀 수 있습니다. 그중 하나만 빠르게 풀어도 나머지 전부가 빠르게 풀립니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+SAT는 NP-완전(1971). 카프(1972)가 21개 문제의 NP-완전성을 다항 시간 환원으로 보임.
+
+</Fragment>
+</Step>
+<Step n={4} title="질문" expertTitle="증명의 장벽">
+<Fragment slot="basic">
+
+확인이 빠른 문제는 전부 풀기도 빠를까요? 대부분은 아니라고 믿지만, 아무도 증명하지 못했습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+상대화(베이커–길–솔로베이 1975), 자연 증명(라즈보로프–루디치 1994), 대수화(아론슨–위그더슨 2008) 기법으로는 분리 불가.
+
+</Fragment>
+</Step>
+</Steps>
+<Formal>
+<FormulaGrid>
+<Formula label="P">$\displaystyle \mathrm{P} = \bigcup_{k \ge 1} \mathrm{TIME}(n^k)$</Formula>
+<Formula label="NP">$\displaystyle \mathrm{NP} = \{\, L : x \in L \iff \exists w,\ |w| \le p(|x|),\ V(x, w) = 1 \,\}$</Formula>
+</FormulaGrid>
+<Formula claim label="P 대 NP 문제">$\mathrm{P} = \mathrm{NP}$ 인가?</Formula>
+</Formal>
+</Section>
+
+<FigureCard id="sec-h" title="NP-완전 문제들">
+<Fragment slot="basic">
+
+겉보기엔 전혀 다른 이 문제들은 사실 한 묶음입니다. 하나라도 빠르게 풀리면 모두 풀립니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+아래 문제들의 결정판은 모두 NP-완전이며, 서로 다항 시간 환원으로 연결됩니다. 어느 하나라도 P에 속하면 P = NP.
+
+</Fragment>
+<SecFigure slot="figure" />
+</FigureCard>
+
+<Section id="why-h" title="왜 중요한가">
+<WhyCards>
+<WhyCard title="인터넷 보안">
+<Fragment slot="basic">
+
+온라인 결제와 메신저의 암호는 '확인은 쉽고 풀기는 어렵다'는 성질에 기대고 있습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+공개키 암호는 일방향 함수의 존재를 가정하며, 이는 P ≠ NP를 함의합니다.
+
+</Fragment>
+</WhyCard>
+<WhyCard title="최적화의 한계">
+<Fragment slot="basic">
+
+배송 경로, 반도체 배치, 일정 짜기 같은 실제 문제 상당수가 NP-완전 문제와 같은 어려움을 갖습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+근사 알고리즘과 휴리스틱의 이론적 한계(PCP 정리 등)가 이 질문에 기대고 있습니다.
+
+</Fragment>
+</WhyCard>
+<WhyCard title="수학 자체의 자동화">
+<Fragment slot="basic">
+
+P = NP라면 짧은 증명이 있는 정리는 컴퓨터가 빠르게 찾아낼 수 있게 됩니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+길이 n의 증명 존재 여부는 NP 문제이므로, P = NP는 증명 탐색의 효율적 자동화를 뜻합니다.
+
+</Fragment>
+</WhyCard>
+</WhyCards>
+</Section>
+
+<Timeline items={[
+  { year: '1956', title: '괴델의 편지', desc: '폰 노이만에게 같은 질문' },
+  { year: '1971', title: '쿡', desc: 'NP-완전성 정의, SAT', key: true },
+  { year: '1972', title: '카프', desc: '21개 NP-완전 문제' },
+  { year: '1973', title: '레빈', desc: '소련에서 독립 발견' },
+  { year: '1975', title: '상대화 장벽', desc: '베이커–길–솔로베이' },
+  { year: '1994', title: '자연 증명 장벽', desc: '라즈보로프–루디치' },
+  { year: '2000', title: '밀레니엄 문제', desc: '클레이 수학연구소 선정', key: true },
+  { year: '현재', title: '미해결', desc: '클레이 수학연구소 기준' },
+]} />
+
+<References slug="p-vs-np" note="증가 곡선은 실제 함수값입니다. 포함 관계 그림은 개념도이며 증명이 아닙니다.">
+
+- [Clay Mathematics Institute — P vs NP](https://www.claymath.org/millennium/p-vs-np/) (문제 진술·상태 기준)
+- S. Cook, "The P versus NP Problem", 클레이 공식 문제 설명
+- S. Cook (1971), "The complexity of theorem-proving procedures", STOC
+- M. Sipser, *Introduction to the Theory of Computation*
+
+</References>
+
+</main>

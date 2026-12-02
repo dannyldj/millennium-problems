@@ -1,5 +1,7 @@
 ---
+import 'katex/dist/katex.min.css';
 import '../styles/global.css';
+import { base } from '../lib/base';
 interface Props { title: string }
 const { title } = Astro.props;
 ---
@@ -18,7 +20,7 @@ const { title } = Astro.props;
         if (m === 'expert' || m === 'basic') d.dataset.mode = m;
       } catch (e) {}
     </script>
-    <script is:inline src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/vendor/fluent/bundle.js`}></script>
+    <script is:inline src={`${base}vendor/fluent/bundle.js`}></script>
   </head>
   <body>
     <slot />
