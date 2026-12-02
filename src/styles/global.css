@@ -1,0 +1,34 @@
+@import './fluent-theme.css';
+@import './fluent-bridge.css';
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--colorNeutralBackground2);
+  color: var(--colorNeutralForeground1);
+  font-family: 'Segoe UI', 'Malgun Gothic', 'Apple SD Gothic Neo', -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+}
+a { color: var(--colorBrandForegroundLink); }
+a:hover { color: var(--colorBrandForegroundLinkHover); }
+
+/* 교양/전문 모드와 라이트/다크 전환: 디자인의 조건부 블록을 CSS로 처리 */
+m-basic, m-expert, m-light, m-dark { display: contents; }
+html[data-mode='basic'] m-expert, html[data-mode='expert'] m-basic,
+html[data-theme='dark'] m-light, html:not([data-theme='dark']) m-dark { display: none; }
+html[data-mode='expert'] g.m-basic, html[data-mode='basic'] g.m-expert,
+html[data-mode='expert'] span.m-basic, html[data-mode='basic'] span.m-expert { display: none; }
+
+/* 아코디언이 padding·border만큼 본문 폭을 넘지 않도록 (넓은 화면의 고정 버튼과 겹침 방지) */
+fluent-accordion { box-sizing: border-box; max-width: 100%; }
+
+/* 허브의 문제 카드: 카드 전체가 하나의 링크처럼 동작 (제목 링크를 카드 전체로 확장) */
+.problem-card { position: relative; cursor: pointer; transition: transform 150ms ease, box-shadow 150ms ease; }
+.problem-card .card-link { color: inherit; text-decoration: none; }
+.problem-card .card-link::after { content: ''; position: absolute; inset: 0; border-radius: 8px; }
+.problem-card:hover { transform: translateY(-2px); box-shadow: var(--shadow8) !important; }
+.problem-card:active { transform: none; box-shadow: var(--shadow2) !important; }
+.problem-card:has(.card-link:focus-visible) { outline: 2px solid var(--colorStrokeFocus2); outline-offset: 2px; }
+.problem-card .card-link:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) { .problem-card { transition: none; } .problem-card:hover { transform: none; } }

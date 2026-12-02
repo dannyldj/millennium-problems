@@ -1,0 +1,187 @@
+<main>
+<section style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 24px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="현재 위치" style="display: flex; gap: 8px; font-size: 12px; color: var(--colorNeutralForeground3)">
+<a href="__BASE__" style="color: var(--colorNeutralForeground3); text-decoration: none">밀레니엄 난제</a><span aria-hidden="true">/</span><span style="color: var(--colorNeutralForeground2)">호지 추측</span>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><fluent-badge appearance="tint" color="subtle">미해결</fluent-badge><fluent-badge appearance="outline" color="informative">대수기하</fluent-badge><fluent-badge appearance="outline" color="brand">상금 $1,000,000</fluent-badge></div>
+<h1 style="margin: 0; font-size: 46px; line-height: 56px; font-weight: 600; letter-spacing: -0.01em">호지 추측</h1>
+<span style="margin-top: -8px; font-size: 14px; color: var(--colorNeutralForeground3)">Hodge Conjecture</span>
+<m-basic><p style="margin: 0; max-width: 680px; font-size: 20px; line-height: 30px; color: var(--colorNeutralForeground2)">복잡한 도형의 '구멍 구조' 가운데 특별한 것들은, 모두 다항식으로 그린 단순한 조각들을 조합해 만들 수 있을까요?</p></m-basic>
+<m-expert><p style="margin: 0; max-width: 680px; font-size: 20px; line-height: 30px; color: var(--colorNeutralForeground2)">비특이 사영 복소 대수다양체 위에서, 모든 호지 류는 대수적 사이클 류들의 유리계수 선형결합이다.</p></m-expert>
+</div>
+<dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 16px 20px; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px">
+<div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 12px; color: var(--colorNeutralForeground3)">제기</dt><dd style="margin: 0; font-weight: 600">1950</dd><dd style="margin: 0; font-size: 12px; color: var(--colorNeutralForeground2)">W. 호지</dd></div><div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 12px; color: var(--colorNeutralForeground3)">클레이 선정</dt><dd style="margin: 0; font-weight: 600">2000</dd><dd style="margin: 0; font-size: 12px; color: var(--colorNeutralForeground2)">밀레니엄 문제</dd></div><div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 12px; color: var(--colorNeutralForeground3)">상태</dt><dd style="margin: 0; font-weight: 600">미해결</dd><dd style="margin: 0; font-size: 12px; color: var(--colorNeutralForeground2)">클레이 기준</dd></div>
+</dl>
+</div>
+</section>
+<section aria-labelledby="viz-h" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px">
+<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; box-shadow: var(--shadow4); display: flex; flex-direction: column">
+<div style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--colorNeutralStroke2)">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 id="viz-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">구멍 구조 보기</h2>
+<m-basic><span style="color: var(--colorNeutralForeground3)">도형의 고리와, 그 정보를 담은 표</span></m-basic>
+<m-expert><span id="hodge-sub" style="color: var(--colorNeutralForeground3)">1-사이클과 K3 곡면의 호지 수</span></m-expert>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center">
+<div role="group" aria-label="예시 도형" style="display: inline-flex; padding: 2px; gap: 2px; background: var(--colorNeutralBackground3); border: 1px solid var(--colorNeutralStroke2); border-radius: 6px">
+<button type="button" aria-pressed="false" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: none; border-radius: 4px; background: transparent; color: var(--colorNeutralForeground2); font-family: inherit; font-size: 13px; cursor: pointer">토러스</button>
+<button type="button" aria-pressed="true" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: none; border-radius: 4px; background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1); font-family: inherit; font-weight: 600; font-size: 13px; box-shadow: var(--shadow2); cursor: pointer">K3 곡면</button>
+<button type="button" aria-pressed="false" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: none; border-radius: 4px; background: transparent; color: var(--colorNeutralForeground2); font-family: inherit; font-size: 13px; cursor: pointer">아벨 다양체</button>
+</div>
+<fluent-field label-position="after">
+<label slot="label">대수적 사이클 표시</label>
+<fluent-switch slot="input" checked></fluent-switch>
+</fluent-field>
+<fluent-button appearance="primary">
+<svg slot="start" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M6 4.6v10.8c0 .8.9 1.2 1.5.8l8.1-5.4c.6-.4.6-1.2 0-1.6L7.5 3.8C6.9 3.4 6 3.8 6 4.6Z"></path></svg>
+고리 하나씩 보기
+</fluent-button>
+</div>
+</div>
+<div style="padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<figure style="margin: 0; flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<m-basic><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">도넛 위의 고리</figcaption></m-basic>
+<m-expert><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">토러스 위의 1-사이클</figcaption></m-expert>
+<svg viewBox="0 0 520 340" style="width: 100%; height: auto; display: block" role="img" aria-label="토러스(도넛 모양) 위의 두 고리. 관을 감는 작은 고리 a와 구멍을 도는 큰 고리 b는 어떤 방법으로도 한 점으로 줄일 수 없다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
+<ellipse cx="260" cy="170" rx="220" ry="120" fill="var(--colorNeutralBackground3)" stroke="var(--colorNeutralForeground2)" stroke-width="2"></ellipse>
+<path d="M160 168 Q260 228 360 168" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></path>
+<path d="M180 180 Q260 132 340 180" fill="var(--colorNeutralBackground1)" stroke="var(--colorNeutralForeground2)" stroke-width="2"></path>
+<ellipse cx="260" cy="170" rx="160" ry="78" fill="none" stroke="var(--colorPaletteDarkOrangeForeground1)" stroke-width="2.5" stroke-dasharray="7 5"></ellipse>
+<path d="M260 248 C236 252 236 286 260 290" fill="none" stroke="var(--colorBrandForeground1)" stroke-width="3"></path>
+<path d="M260 248 C284 252 284 286 260 290" fill="none" stroke="var(--colorBrandForeground1)" stroke-width="2" stroke-dasharray="3 4"></path>
+<g font-size="15" font-weight="600" font-style="italic" font-family="'Cambria Math', 'Times New Roman', serif">
+<text x="290" y="276" fill="var(--colorBrandForeground1)">a</text>
+<text x="430" y="122" fill="var(--colorPaletteDarkOrangeForeground1)">b</text>
+</g>
+<g class="m-basic" font-size="12" fill="var(--colorNeutralForeground2)">
+<text x="300" y="312">관을 감는 고리</text>
+<text x="400" y="96">구멍을 도는 고리</text>
+</g>
+<g class="m-expert" font-size="12" fill="var(--colorNeutralForeground2)">
+<text x="300" y="312">[a], [b] ∈ H₁(T², ℤ) ≅ ℤ²</text>
+<text x="24" y="28">복소 토러스 ℂ/Λ: 1차원 대수다양체(타원곡선)</text>
+</g>
+</svg>
+</figure>
+<figure style="margin: 0; flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<m-basic><figcaption id="hodge-cap-b" style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">K3 곡면의 '구멍 지도'</figcaption></m-basic>
+<m-expert><figcaption id="hodge-cap-e" style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">K3 곡면의 호지 다이아몬드 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">h<sup>p,q</sup></span></figcaption></m-expert>
+<div id="hodge-diamond"><div role="img" aria-label="K3 곡면의 호지 다이아몬드. 위에서부터 1; 0, 0; 1, 20, 1; 0, 0; 1. 가운데 대각선 칸이 강조되어 있다." style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(5, 48px); gap: 6px; padding: 16px; background: var(--colorNeutralBackground2); border-radius: 8px"><span style="grid-column: 3; grid-row: 1; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); font-weight: 600">1</span><span style="grid-column: 2; grid-row: 2; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorNeutralBackground3); color: var(--colorNeutralForeground3)">0</span><span style="grid-column: 4; grid-row: 2; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorNeutralBackground3); color: var(--colorNeutralForeground3)">0</span><span style="grid-column: 1; grid-row: 3; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke1); color: var(--colorNeutralForeground1); font-weight: 600">1</span><span style="grid-column: 3; grid-row: 3; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); font-weight: 600">20</span><span style="grid-column: 5; grid-row: 3; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke1); color: var(--colorNeutralForeground1); font-weight: 600">1</span><span style="grid-column: 2; grid-row: 4; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorNeutralBackground3); color: var(--colorNeutralForeground3)">0</span><span style="grid-column: 4; grid-row: 4; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorNeutralBackground3); color: var(--colorNeutralForeground3)">0</span><span style="grid-column: 3; grid-row: 5; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); font-weight: 600">1</span></div></div>
+<m-basic><span id="hodge-note-b" style="font-size: 12px; color: var(--colorNeutralForeground3)">파란 칸이 '특별한' 구멍 구조가 들어가는 자리입니다.</span></m-basic>
+<m-expert><span id="hodge-note-e" style="font-size: 12px; color: var(--colorNeutralForeground3)">강조: <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">H<sup>p,p</sup></span>. 호지 류는 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">H<sup>2p</sup>(X, ℚ) ∩ H<sup>p,p</sup></span>에 놓입니다.</span></m-expert>
+<span id="hodge-status" style="font-size: 12px; color: var(--colorNeutralForeground2)">K3 곡면: 파란 칸의 호지 류는 모두 대수적 사이클로 증명되어 있습니다(곡면은 레프셰츠 (1,1) 정리).</span>
+</figure>
+<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<m-basic><div style="display: flex; flex-direction: column; gap: 16px"><div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="6" fill="var(--colorBrandForeground1)"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">구멍 구조</span><span style="color: var(--colorNeutralForeground2)">도형에 줄일 수 없는 고리나 막이 몇 개, 어떤 방식으로 있는지가 도형의 '구멍 구조'입니다.</span></div></div><div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="6" fill="var(--colorPaletteDarkOrangeForeground1)"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">다항식으로 그린 조각</span><span style="color: var(--colorNeutralForeground2)">도형 안에서 다시 다항식으로 정의되는 곡선·곡면을 대수적 사이클이라고 합니다.</span></div></div><div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">질문</span><span style="color: var(--colorNeutralForeground2)">특별한 구멍 구조는 전부 이런 조각들로 '그려낼' 수 있을까요?</span></div></div></div></m-basic>
+<m-expert><div style="display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 600">호지 분해</span><span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 16px; line-height: 24px">H<sup>k</sup>(X, ℂ) = ⊕<sub>p+q=k</sub> H<sup>p,q</sup>(X)</span><span style="font-weight: 600">호지 류</span><span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 16px; line-height: 24px">Hdg<sup>p</sup>(X) = H<sup>2p</sup>(X, ℚ) ∩ H<sup>p,p</sup>(X)</span><span id="hodge-aside" style="font-size: 12px; line-height: 16px; color: var(--colorNeutralForeground3)">K3 곡면에서 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">h<sup>1,1</sup> = 20</span>. 곡면(p = 1)의 경우는 레프셰츠 (1,1) 정리로 이미 증명되어 있습니다.</span></div></m-expert>
+</aside>
+</div>
+</div>
+</section>
+<section aria-labelledby="idea-h" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<m-basic><h2 id="idea-h" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">네 단계로 이해하기</h2></m-basic>
+<m-expert><h2 id="idea-h" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">핵심 구조</h2></m-expert>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<li style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: var(--colorBrandBackground2); color: var(--colorBrandForeground1); display: flex; align-items: center; justify-content: center; font-weight: 600">1</span>
+<m-basic><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">구멍으로 도형 분류하기</span><span style="color: var(--colorNeutralForeground2)">도넛과 머그컵은 구멍이 하나라는 점에서 같습니다. 위상수학은 이런 '구멍 구조'를 코호몰로지라는 도구로 셉니다.</span></div></m-basic>
+<m-expert><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">특이 코호몰로지</span><span style="color: var(--colorNeutralForeground2)"><span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">H<sup>k</sup>(X, ℚ)</span>는 위상 불변량. 사이클의 호몰로지 류와 푸앵카레 쌍대로 대응.</span></div></m-expert>
+</li>
+<li style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: var(--colorBrandBackground2); color: var(--colorBrandForeground1); display: flex; align-items: center; justify-content: center; font-weight: 600">2</span>
+<m-basic><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">다항식으로 만든 도형</span><span style="color: var(--colorNeutralForeground2)">방정식으로 정의된 도형(대수다양체)에도 구멍 구조가 있고, 복소수 좌표 덕분에 더 섬세하게 나뉩니다.</span></div></m-basic>
+<m-expert><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">호지 분해</span><span style="color: var(--colorNeutralForeground2)">켈러 다양체에서 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">H<sup>k</sup>(X, ℂ) = ⊕ H<sup>p,q</sup></span>, <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">H<sup>q,p</sup> = <span style="text-decoration: overline">H<sup>p,q</sup></span></span>.</span></div></m-expert>
+</li>
+<li style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: var(--colorBrandBackground2); color: var(--colorBrandForeground1); display: flex; align-items: center; justify-content: center; font-weight: 600">3</span>
+<m-basic><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">특별한 칸</span><span style="color: var(--colorNeutralForeground2)">그 가운데 '가운데 칸'에 놓이면서 유리수로 표현되는 것들을 호지 류라고 부릅니다.</span></div></m-basic>
+<m-expert><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">사이클 류 사상</span><span style="color: var(--colorNeutralForeground2)"><span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">cl : Z<sup>p</sup>(X) ⊗ ℚ → H<sup>2p</sup>(X, ℚ)</span>의 상은 항상 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">Hdg<sup>p</sup>(X)</span>에 포함.</span></div></m-expert>
+</li>
+<li style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: var(--colorBrandBackground2); color: var(--colorBrandForeground1); display: flex; align-items: center; justify-content: center; font-weight: 600">4</span>
+<m-basic><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">질문</span><span style="color: var(--colorNeutralForeground2)">이 특별한 류가 모두 도형 안의 다항식 조각에서 온다는 것이 호지 추측입니다. 위상(모양)과 대수(방정식)가 일치하느냐는 질문입니다.</span></div></m-basic>
+<m-expert><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">추측과 반례</span><span style="color: var(--colorNeutralForeground2)">추측: <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">cl</span>의 상이 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">Hdg<sup>p</sup></span> 전체. 정수 계수 판본은 거짓(아티야–히르체브루흐 1962).</span></div></m-expert>
+</li>
+</ol>
+
+<m-expert>
+<fluent-accordion style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 4px 8px">
+<fluent-accordion-item size="large" expanded>
+<span slot="heading">정식 진술</span>
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 4px 4px 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px">
+<div style="background: var(--colorNeutralBackground3); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: var(--colorNeutralForeground3)">호지 분해</span><span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 18px; line-height: 28px">H<sup>k</sup>(X, ℂ) = ⊕<sub>p+q=k</sub> H<sup>p,q</sup>(X)</span></div>
+<div style="background: var(--colorNeutralBackground3); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: var(--colorNeutralForeground3)">호지 류</span><span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 18px; line-height: 28px">Hdg<sup>p</sup>(X) = H<sup>2p</sup>(X, ℚ) ∩ H<sup>p,p</sup>(X)</span></div>
+</div>
+<div style="background: var(--colorBrandBackground2); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; color: var(--colorBrandForeground1)">호지 추측 (X 비특이 사영 복소 대수다양체)</span><span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 20px; line-height: 30px">Hdg<sup>p</sup>(X) = cl(Z<sup>p</sup>(X) ⊗ ℚ)</span></div>
+</div>
+</fluent-accordion-item>
+</fluent-accordion>
+</m-expert>
+</section>
+<section aria-labelledby="sec-h" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px">
+<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 id="sec-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">어디까지 알려졌나</h2>
+<m-basic><p style="margin: 0; color: var(--colorNeutralForeground2); line-height: 22px">곡선과 곡면, 3차원까지는 이미 추측이 맞다는 것이 증명되었습니다. 처음으로 모르는 칸은 4차원 도형의 가운데입니다.</p></m-basic>
+<m-expert><p style="margin: 0; color: var(--colorNeutralForeground2); line-height: 22px"><span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">p = 0, n</span>은 자명, <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">p = 1</span>은 레프셰츠 (1,1) 정리, <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">p = n − 1</span>은 강 레프셰츠 정리로 따라옵니다. 첫 미해결 경우는 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">n = 4, p = 2</span>.</p></m-expert>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 16px; border-radius: 3px; background: var(--colorStatusSuccessBackground2)"></span><span>증명된 경우</span></li>
+<li style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 16px; border-radius: 3px; border: 2px dashed var(--colorNeutralStroke1); box-sizing: border-box"></span><span>아직 모르는 경우</span></li>
+</ul>
+</div>
+<div style="flex: 2 1 520px; min-width: 0">
+<div role="table" aria-label="차원 n과 여차원 p별로 호지 추측이 증명되었는지 나타낸 표" style="display: grid; grid-template-columns: 72px repeat(6, minmax(0, 1fr)); gap: 6px; align-items: center"><span></span><span style="font-size: 12px; color: var(--colorNeutralForeground3); text-align: center">p = 0</span><span style="font-size: 12px; color: var(--colorNeutralForeground3); text-align: center">p = 1</span><span style="font-size: 12px; color: var(--colorNeutralForeground3); text-align: center">p = 2</span><span style="font-size: 12px; color: var(--colorNeutralForeground3); text-align: center">p = 3</span><span style="font-size: 12px; color: var(--colorNeutralForeground3); text-align: center">p = 4</span><span style="font-size: 12px; color: var(--colorNeutralForeground3); text-align: center">p = 5</span><span style="font-size: 13px; font-weight: 600; color: var(--colorNeutralForeground2); display: flex; align-items: center">1차원</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span></span><span></span><span></span><span></span><span style="font-size: 13px; font-weight: 600; color: var(--colorNeutralForeground2); display: flex; align-items: center">2차원</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span></span><span></span><span></span><span style="font-size: 13px; font-weight: 600; color: var(--colorNeutralForeground2); display: flex; align-items: center">3차원</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span></span><span></span><span style="font-size: 13px; font-weight: 600; color: var(--colorNeutralForeground2); display: flex; align-items: center">4차원</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span style="height: 40px; border-radius: 4px; background: var(--colorNeutralBackground1); border: 2px dashed var(--colorNeutralStroke1); color: var(--colorNeutralForeground1); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">미해결</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span></span><span style="font-size: 13px; font-weight: 600; color: var(--colorNeutralForeground2); display: flex; align-items: center">5차원</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span style="height: 40px; border-radius: 4px; background: var(--colorNeutralBackground1); border: 2px dashed var(--colorNeutralStroke1); color: var(--colorNeutralForeground1); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">미해결</span><span style="height: 40px; border-radius: 4px; background: var(--colorNeutralBackground1); border: 2px dashed var(--colorNeutralStroke1); color: var(--colorNeutralForeground1); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">미해결</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span><span style="height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">증명</span></div>
+</div>
+</div>
+</section>
+<section aria-labelledby="why-h" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<h2 id="why-h" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">왜 중요한가</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 600; font-size: 16px">모양과 방정식을 잇는 다리</span>
+<m-basic><span style="color: var(--colorNeutralForeground2)">도형의 '모양' 정보만으로 그 안에 숨은 방정식 구조를 알아낼 수 있느냐는, 기하학의 큰 그림에 관한 질문입니다.</span></m-basic>
+<m-expert><span style="color: var(--colorNeutralForeground2)">위상적 불변량(코호몰로지)과 대수적 대상(사이클)의 비교 정리. 성립하면 사이클 연구가 선형대수로 환원됩니다.</span></m-expert>
+</div>
+<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 600; font-size: 16px">모티브 이론의 기초</span>
+<m-basic><span style="color: var(--colorNeutralForeground2)">여러 수학 이론을 하나로 묶으려는 그로텐디크의 구상이 이 추측에 크게 기대고 있습니다.</span></m-basic>
+<m-expert><span style="color: var(--colorNeutralForeground2)">그로텐디크의 표준 추측과 모티브 범주의 구성이 호지 추측과 밀접히 얽혀 있습니다.</span></m-expert>
+</div>
+<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 600; font-size: 16px">수론과의 쌍둥이</span>
+<m-basic><span style="color: var(--colorNeutralForeground2)">같은 질문을 소수의 세계로 옮긴 테이트 추측이 있어, 정수론과도 긴밀히 연결됩니다.</span></m-basic>
+<m-expert><span style="color: var(--colorNeutralForeground2)">테이트 추측(ℓ-진 코호몰로지의 갈루아 불변 류)과 평행 구조이며, 아벨 다양체 사례 연구가 서로 오갑니다.</span></m-expert>
+</div>
+</div>
+</section>
+<section id="timeline" aria-labelledby="tl-h" style="background: var(--colorNeutralBackground1); border-top: 1px solid var(--colorNeutralStroke2); border-bottom: 1px solid var(--colorNeutralStroke2)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-direction: column; gap: 24px">
+<h2 id="tl-h" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">타임라인</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px">
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorNeutralStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground3)">1924</span><span style="font-weight: 600">레프셰츠</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">곡면의 (1,1) 정리</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorNeutralStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground3)">1941</span><span style="font-weight: 600">호지 이론</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">조화적분 이론 정립</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorBrandStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorBrandForeground1)">1950</span><span style="font-weight: 600">추측 제기</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">국제수학자대회 발표</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorNeutralStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground3)">1962</span><span style="font-weight: 600">아티야–히르체브루흐</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">정수 계수 판본 반례</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorNeutralStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground3)">1969</span><span style="font-weight: 600">그로텐디크</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">표준 추측 제안</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorBrandStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorBrandForeground1)">2000</span><span style="font-weight: 600">밀레니엄 문제</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">클레이 수학연구소 선정</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorNeutralStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground3)">현재</span><span style="font-weight: 600">미해결</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">클레이 수학연구소 기준</span></li>
+</ol>
+</div>
+</section>
+<section id="refs" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 48px; display: flex; flex-direction: column; gap: 28px">
+<nav aria-label="이전·다음 문제" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<a href="__BASE__problems/bsd/" style="text-decoration: none; color: var(--colorNeutralForeground1); background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--colorNeutralForeground3)">← 이전 문제</span><span style="font-weight: 600; font-size: 16px">버치–스위너턴다이어 추측</span></a>
+<a href="__BASE__problems/navier-stokes/" style="text-decoration: none; color: var(--colorNeutralForeground1); background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right"><span style="font-size: 12px; color: var(--colorNeutralForeground3)">다음 문제 →</span><span style="font-weight: 600; font-size: 16px">나비에–스토크스 방정식</span></a>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 600">참고 자료</h2>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--colorNeutralForeground2)">
+<li><a href="https://www.claymath.org/millennium/hodge-conjecture/" style="color: var(--colorBrandForegroundLink)">Clay Mathematics Institute — Hodge Conjecture</a> (문제 진술·상태 기준)</li><li>P. Deligne, "The Hodge Conjecture", 클레이 공식 문제 설명</li><li>W. V. D. Hodge (1950), "The topological invariants of algebraic varieties", ICM</li><li>C. Voisin, <i>Hodge Theory and Complex Algebraic Geometry</i></li>
+</ul>
+</div>
+<span style="font-size: 12px; color: var(--colorNeutralForeground3)">도형 그림은 개념 설명용 스케치이며, 호지 수와 알려진 경우 표는 문헌의 결과를 옮긴 것입니다.</span>
+</section>
+</main>

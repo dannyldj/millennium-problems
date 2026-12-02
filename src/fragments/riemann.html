@@ -1,0 +1,271 @@
+<main>
+<section style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 24px; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="현재 위치" style="display: flex; gap: 8px; font-size: 12px; color: var(--colorNeutralForeground3)">
+<a href="__BASE__" style="color: var(--colorNeutralForeground3); text-decoration: none">밀레니엄 난제</a><span aria-hidden="true">/</span><span style="color: var(--colorNeutralForeground2)">리만 가설</span>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><fluent-badge appearance="tint" color="subtle">미해결</fluent-badge><fluent-badge appearance="outline" color="informative">해석적 정수론</fluent-badge><fluent-badge appearance="outline" color="brand">상금 $1,000,000</fluent-badge></div>
+<h1 style="margin: 0; font-size: 46px; line-height: 56px; font-weight: 600; letter-spacing: -0.01em">리만 가설</h1>
+<m-basic><p style="margin: 0; max-width: 680px; font-size: 20px; line-height: 30px; color: var(--colorNeutralForeground2)">소수는 제멋대로 흩어진 것처럼 보입니다. 그런데 한 함수가 0이 되는 지점들을 보면, 그 흩어짐에 놀라운 질서가 숨어 있는 것 같습니다.</p></m-basic>
+<m-expert><p style="margin: 0; max-width: 680px; font-size: 20px; line-height: 30px; color: var(--colorNeutralForeground2)">리만 제타 함수 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">ζ(s)</span>의 모든 비자명 영점은 임계선 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">Re(s) = ½</span> 위에 있다.</p></m-expert>
+</div>
+<dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 16px 20px; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px">
+<div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 12px; color: var(--colorNeutralForeground3)">제기</dt><dd style="margin: 0; font-weight: 600">1859</dd><dd style="margin: 0; font-size: 12px; color: var(--colorNeutralForeground2)">B. 리만</dd></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 12px; color: var(--colorNeutralForeground3)">클레이 선정</dt><dd style="margin: 0; font-weight: 600">2000</dd><dd style="margin: 0; font-size: 12px; color: var(--colorNeutralForeground2)">밀레니엄 문제</dd></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 12px; color: var(--colorNeutralForeground3)">상태</dt><dd style="margin: 0; font-weight: 600">미해결</dd><dd style="margin: 0; font-size: 12px; color: var(--colorNeutralForeground2)">클레이 기준</dd></div>
+</dl>
+</div>
+</section>
+
+<section aria-labelledby="viz-h" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px">
+<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; box-shadow: var(--shadow4); display: flex; flex-direction: column">
+<div style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--colorNeutralStroke2)">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 id="viz-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">영점 지도</h2>
+<m-basic><span style="color: var(--colorNeutralForeground3)">제타 함수가 0이 되는 곳을 복소평면 위에 찍었습니다</span></m-basic>
+<m-expert><span style="color: var(--colorNeutralForeground3)">0 ≤ t ≤ <span id="rz-sub-t">50</span> 구간의 영점 <span id="rz-sub-n">10</span>개와 Hardy Z-함수</span></m-expert>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center">
+<fluent-field label-position="before" style="width: 260px">
+<label slot="label">높이 t 범위: 0 – 50</label>
+<fluent-slider slot="input" min="10" max="100" step="10" value="50" size="small"></fluent-slider>
+</fluent-field>
+<fluent-field label-position="after">
+<label slot="label">자명한 영점</label>
+<fluent-switch slot="input" checked></fluent-switch>
+</fluent-field>
+<fluent-button appearance="primary">
+<svg slot="start" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M6 4.6v10.8c0 .8.9 1.2 1.5.8l8.1-5.4c.6-.4.6-1.2 0-1.6L7.5 3.8C6.9 3.4 6 3.8 6 4.6Z"></path></svg>
+영점 하나씩 보기
+</fluent-button>
+</div>
+</div>
+
+<div style="padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<figure style="margin: 0; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">복소평면 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic; font-weight: 400">s = σ + it</span></figcaption>
+<svg id="rz-svg-c" viewBox="0 0 400 490" style="width: 100%; height: auto; display: block" role="img" aria-label="복소평면 위 리만 제타 함수의 영점. 비자명 영점 10개가 모두 Re(s)=1/2 직선 위에 있고, 자명한 영점은 음의 짝수 -2, -4에 있다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
+<g id="rz-c-grid" stroke="var(--colorNeutralStroke3)" stroke-width="1">$1 y1="364" x2="380" y2="364"></line><line x1="40" y1="278" x2="380" y2="278"></line><line x1="40" y1="192" x2="380" y2="192"></line><line x1="40" y1="106" x2="380" y2="106"></line><line x1="40" y1="20" x2="380" y2="20"></line>
+</g>
+<rect x="275.4" y="20" width="52.3" height="430" fill="var(--colorBrandBackground2)"></rect>
+<g id="rz-c-zl" stroke="var(--colorBrandStroke2)" stroke-width="1" stroke-dasharray="2 3">$1 y1="328.4" x2="380" y2="328.4"></line><line x1="40" y1="269.2" x2="380" y2="269.2"></line><line x1="40" y1="234.9" x2="380" y2="234.9"></line><line x1="40" y1="188.3" x2="380" y2="188.3"></line><line x1="40" y1="166.8" x2="380" y2="166.8"></line><line x1="40" y1="126.8" x2="380" y2="126.8"></line><line x1="40" y1="98.1" x2="380" y2="98.1"></line><line x1="40" y1="77.4" x2="380" y2="77.4"></line><line x1="40" y1="37.2" x2="380" y2="37.2"></line><line x1="40" y1="21.9" x2="380" y2="21.9"></line>
+</g>
+<line x1="40" y1="450" x2="384" y2="450" stroke="var(--colorNeutralForeground3)" stroke-width="1.5"></line>
+<line x1="275.4" y1="454" x2="275.4" y2="12" stroke="var(--colorNeutralForeground3)" stroke-width="1.5"></line>
+<line x1="301.5" y1="450" x2="301.5" y2="14" stroke="var(--colorBrandForeground1)" stroke-width="2" stroke-dasharray="6 4"></line>
+<g id="rz-c-dots" fill="var(--colorBrandForeground1)">$1 cy="328.4" r="5.5"></circle><circle cx="301.5" cy="269.2" r="5.5"></circle><circle cx="301.5" cy="234.9" r="5.5"></circle><circle cx="301.5" cy="188.3" r="5.5"></circle><circle cx="301.5" cy="166.8" r="5.5"></circle><circle cx="301.5" cy="126.8" r="5.5"></circle><circle cx="301.5" cy="98.1" r="5.5"></circle><circle cx="301.5" cy="77.4" r="5.5"></circle><circle cx="301.5" cy="37.2" r="5.5"></circle><circle cx="301.5" cy="21.9" r="5.5"></circle>
+</g>
+<g id="rz-c-triv" fill="var(--colorNeutralBackground1)" stroke="var(--colorNeutralForeground2)" stroke-width="2">
+<circle cx="170.8" cy="450" r="5.5"></circle><circle cx="66.2" cy="450" r="5.5"></circle>
+</g>
+<path d="M322.7 445 L332.7 455 M332.7 445 L322.7 455" stroke="var(--colorNeutralForeground1)" stroke-width="2"></path>
+<g font-size="11" fill="var(--colorNeutralForeground3)" text-anchor="middle">
+<text x="66.2" y="470">−4</text><text x="170.8" y="470">−2</text><text x="275.4" y="470">0</text><text x="301.5" y="484" fill="var(--colorBrandForeground1)" font-weight="600">½</text><text x="327.7" y="470">1</text>
+</g>
+<g id="rz-c-yt" font-size="11" fill="var(--colorNeutralForeground3)" text-anchor="end">$1 y="368">10</text><text x="268" y="282">20</text><text x="268" y="196">30</text><text x="268" y="110">40</text><text x="268" y="24">50</text>
+</g>
+<text x="388" y="446" font-size="12" fill="var(--colorNeutralForeground2)" text-anchor="end" font-style="italic">σ</text>
+<text x="282" y="12" font-size="12" fill="var(--colorNeutralForeground2)" font-style="italic">t</text>
+<g class="m-basic">
+<g font-size="12" fill="var(--colorNeutralForeground2)">
+<text data-rz-triv x="118.5" y="432" text-anchor="middle">자명한 영점</text>
+<text x="340" y="436" text-anchor="start" font-size="11">극</text>
+<text x="56" y="150" fill="var(--colorBrandForeground1)" font-weight="600">모든 영점이</text>
+<text x="56" y="168" fill="var(--colorBrandForeground1)" font-weight="600">이 한 줄 위에 있을까?</text>
+</g>
+<path d="M200 162 C236 162 262 166 294 178" fill="none" stroke="var(--colorBrandForeground1)" stroke-width="1.5"></path>
+<path d="M286 172 L295 178 L285 182" fill="none" stroke="var(--colorBrandForeground1)" stroke-width="1.5"></path>
+</g>
+<g class="m-expert">
+<g font-size="11" fill="var(--colorNeutralForeground2)">
+<text data-rz-triv x="118.5" y="432" text-anchor="middle">자명한 영점 s = −2n</text>
+<text x="340" y="436" text-anchor="start">극 s = 1</text>
+<text x="230" y="60" text-anchor="end" fill="var(--colorBrandForeground1)" font-weight="600">Re(s) = ½</text>
+<text x="230" y="76" text-anchor="end">임계 띠 0 &lt; Re(s) &lt; 1</text>
+</g>
+<g id="rz-c-gl" font-size="10" fill="var(--colorBrandForeground1)" font-style="italic"><text x="334" y="331.9">γ₁</text><text x="334" y="272.7">γ₂</text><text x="334" y="238.4">γ₃</text><text x="334" y="191.8">γ₄</text><text x="334" y="170.3">γ₅</text><text x="334" y="130.3">γ₆</text><text x="334" y="101.6">γ₇</text><text x="334" y="80.9">γ₈</text><text x="334" y="40.7">γ₉</text><text x="334" y="25.4">γ₁₀</text></g>
+</g>
+</svg>
+</figure>
+
+<figure style="margin: 0; flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<m-basic><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">임계선을 따라 올라가며 잰 함수 값</figcaption></m-basic>
+<m-expert><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">Hardy <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic; font-weight: 400">Z(t)</span>, <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic; font-weight: 400">|Z(t)| = |ζ(½ + it)|</span></figcaption></m-expert>
+<svg id="rz-svg-z" viewBox="0 0 300 490" style="width: 100%; height: auto; display: block" role="img" aria-label="t가 0에서 50까지 증가할 때 Z(t)의 그래프. 곡선이 0을 지나는 높이가 왼쪽 영점의 높이와 일치한다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
+<g id="rz-z-grid" stroke="var(--colorNeutralStroke3)" stroke-width="1">$1 y1="364" x2="280" y2="364"></line><line x1="20" y1="278" x2="280" y2="278"></line><line x1="20" y1="192" x2="280" y2="192"></line><line x1="20" y1="106" x2="280" y2="106"></line><line x1="20" y1="20" x2="280" y2="20"></line>
+</g>
+<g id="rz-z-zl" stroke="var(--colorBrandStroke2)" stroke-width="1" stroke-dasharray="2 3">$1 y1="328.4" x2="280" y2="328.4"></line><line x1="20" y1="269.2" x2="280" y2="269.2"></line><line x1="20" y1="234.9" x2="280" y2="234.9"></line><line x1="20" y1="188.3" x2="280" y2="188.3"></line><line x1="20" y1="166.8" x2="280" y2="166.8"></line><line x1="20" y1="126.8" x2="280" y2="126.8"></line><line x1="20" y1="98.1" x2="280" y2="98.1"></line><line x1="20" y1="77.4" x2="280" y2="77.4"></line><line x1="20" y1="37.2" x2="280" y2="37.2"></line><line x1="20" y1="21.9" x2="280" y2="21.9"></line>
+</g>
+<line x1="150" y1="454" x2="150" y2="14" stroke="var(--colorNeutralForeground3)" stroke-width="1.5"></line>
+<line x1="20" y1="450" x2="280" y2="450" stroke="var(--colorNeutralForeground3)" stroke-width="1"></line>
+<path id="rz-z-path" d="M102.5,450.0 L103.4,449.1 L105.7,448.3 L108.8,447.4 L112.2,446.6 L115.4,445.7 L118.2,444.8 L120.7,444.0 L122.8,443.1 L124.6,442.3 L126.1,441.4 L127.3,440.5 L128.4,439.7 L129.3,438.8 L130.0,438.0 L130.6,437.1 L131.2,436.2 L131.6,435.4 L132.0,434.5 L132.2,433.7 L132.5,432.8 L132.6,431.9 L132.8,431.1 L132.8,430.2 L132.9,429.4 L132.9,428.5 L132.9,427.6 L132.8,426.8 L132.7,425.9 L132.6,425.1 L132.5,424.2 L132.3,423.3 L132.2,422.5 L132.0,421.6 L131.7,420.8 L131.5,419.9 L131.3,419.0 L131.0,418.2 L130.7,417.3 L130.4,416.5 L130.1,415.6 L129.7,414.7 L129.4,413.9 L129.0,413.0 L128.6,412.2 L128.2,411.3 L127.8,410.4 L127.4,409.6 L126.9,408.7 L126.5,407.9 L126.0,407.0 L125.5,406.1 L125.0,405.3 L124.5,404.4 L124.0,403.6 L123.4,402.7 L122.9,401.8 L122.4,401.0 L121.8,400.1 L121.2,399.3 L120.6,398.4 L120.0,397.5 L119.4,396.7 L118.8,395.8 L118.2,395.0 L117.6,394.1 L117.0,393.2 L116.3,392.4 L115.7,391.5 L115.0,390.7 L114.4,389.8 L113.7,388.9 L113.1,388.1 L112.4,387.2 L111.8,386.4 L111.2,385.5 L110.5,384.6 L109.9,383.8 L109.2,382.9 L108.6,382.1 L108.0,381.2 L107.4,380.3 L106.8,379.5 L106.2,378.6 L105.6,377.8 L105.1,376.9 L104.5,376.0 L104.0,375.2 L103.5,374.3 L103.0,373.5 L102.5,372.6 L102.1,371.7 L101.7,370.9 L101.3,370.0 L101.0,369.2 L100.7,368.3 L100.4,367.4 L100.1,366.6 L99.9,365.7 L99.8,364.9 L99.7,364.0 L99.6,363.1 L99.5,362.3 L99.6,361.4 L99.6,360.6 L99.8,359.7 L99.9,358.8 L100.2,358.0 L100.5,357.1 L100.8,356.3 L101.2,355.4 L101.7,354.5 L102.2,353.7 L102.8,352.8 L103.5,352.0 L104.3,351.1 L105.1,350.2 L106.0,349.4 L106.9,348.5 L107.9,347.7 L109.1,346.8 L110.2,345.9 L111.5,345.1 L112.8,344.2 L114.2,343.4 L115.7,342.5 L117.3,341.6 L118.9,340.8 L120.6,339.9 L122.4,339.1 L124.3,338.2 L126.2,337.3 L128.2,336.5 L130.3,335.6 L132.4,334.8 L134.6,333.9 L136.9,333.0 L139.2,332.2 L141.6,331.3 L144.1,330.5 L146.6,329.6 L149.1,328.7 L151.7,327.9 L154.3,327.0 L157.0,326.2 L159.7,325.3 L162.4,324.4 L165.1,323.6 L167.9,322.7 L170.6,321.9 L173.4,321.0 L176.2,320.1 L178.9,319.3 L181.7,318.4 L184.4,317.6 L187.1,316.7 L189.8,315.8 L192.4,315.0 L195.0,314.1 L197.5,313.3 L199.9,312.4 L202.3,311.5 L204.6,310.7 L206.9,309.8 L209.0,309.0 L211.1,308.1 L213.0,307.2 L214.9,306.4 L216.6,305.5 L218.2,304.7 L219.6,303.8 L221.0,302.9 L222.2,302.1 L223.2,301.2 L224.1,300.4 L224.8,299.5 L225.4,298.6 L225.8,297.8 L226.0,296.9 L226.1,296.1 L225.9,295.2 L225.6,294.3 L225.2,293.5 L224.5,292.6 L223.7,291.8 L222.6,290.9 L221.4,290.0 L220.0,289.2 L218.5,288.3 L216.7,287.5 L214.8,286.6 L212.7,285.7 L210.5,284.9 L208.1,284.0 L205.5,283.2 L202.8,282.3 L199.9,281.4 L197.0,280.6 L193.9,279.7 L190.6,278.9 L187.3,278.0 L183.9,277.1 L180.4,276.3 L176.8,275.4 L173.2,274.6 L169.5,273.7 L165.8,272.8 L162.0,272.0 L158.3,271.1 L154.5,270.3 L150.8,269.4 L147.1,268.5 L143.5,267.7 L139.9,266.8 L136.4,266.0 L133.1,265.1 L129.8,264.2 L126.6,263.4 L123.6,262.5 L120.7,261.7 L118.0,260.8 L115.5,259.9 L113.2,259.1 L111.0,258.2 L109.1,257.4 L107.4,256.5 L106.0,255.6 L104.8,254.8 L103.8,253.9 L103.1,253.1 L102.7,252.2 L102.6,251.3 L102.7,250.5 L103.1,249.6 L103.8,248.8 L104.8,247.9 L106.0,247.0 L107.5,246.2 L109.3,245.3 L111.4,244.5 L113.8,243.6 L116.4,242.7 L119.2,241.9 L122.3,241.0 L125.6,240.2 L129.1,239.3 L132.9,238.4 L136.8,237.6 L140.9,236.7 L145.1,235.9 L149.5,235.0 L154.0,234.1 L158.6,233.3 L163.3,232.4 L168.0,231.6 L172.8,230.7 L177.6,229.8 L182.3,229.0 L187.1,228.1 L191.8,227.3 L196.4,226.4 L200.8,225.5 L205.2,224.7 L209.4,223.8 L213.5,223.0 L217.4,222.1 L221.0,221.2 L224.4,220.4 L227.6,219.5 L230.5,218.7 L233.2,217.8 L235.5,216.9 L237.5,216.1 L239.2,215.2 L240.5,214.4 L241.5,213.5 L242.2,212.6 L242.5,211.8 L242.5,210.9 L242.1,210.1 L241.3,209.2 L240.2,208.3 L238.7,207.5 L236.9,206.6 L234.7,205.8 L232.2,204.9 L229.5,204.0 L226.4,203.2 L223.0,202.3 L219.4,201.5 L215.5,200.6 L211.5,199.7 L207.2,198.9 L202.8,198.0 L198.2,197.2 L193.5,196.3 L188.7,195.4 L183.9,194.6 L179.0,193.7 L174.2,192.9 L169.4,192.0 L164.6,191.1 L160.0,190.3 L155.4,189.4 L151.1,188.6 L146.9,187.7 L142.9,186.8 L139.2,186.0 L135.7,185.1 L132.5,184.3 L129.7,183.4 L127.1,182.5 L125.0,181.7 L123.2,180.8 L121.8,180.0 L120.7,179.1 L120.1,178.2 L119.9,177.4 L120.1,176.5 L120.8,175.7 L121.8,174.8 L123.3,173.9 L125.2,173.1 L127.4,172.2 L130.1,171.4 L133.1,170.5 L136.5,169.6 L140.2,168.8 L144.2,167.9 L148.4,167.1 L153.0,166.2 L157.7,165.3 L162.6,164.5 L167.7,163.6 L172.9,162.8 L178.2,161.9 L183.6,161.0 L188.9,160.2 L194.2,159.3 L199.4,158.5 L204.6,157.6 L209.5,156.7 L214.3,155.9 L218.9,155.0 L223.2,154.2 L227.2,153.3 L230.9,152.4 L234.3,151.6 L237.2,150.7 L239.8,149.9 L241.9,149.0 L243.5,148.1 L244.7,147.3 L245.4,146.4 L245.6,145.6 L245.3,144.7 L244.5,143.8 L243.3,143.0 L241.5,142.1 L239.2,141.3 L236.4,140.4 L233.2,139.5 L229.5,138.7 L225.4,137.8 L221.0,137.0 L216.1,136.1 L210.9,135.2 L205.4,134.4 L199.7,133.5 L193.7,132.7 L187.5,131.8 L181.2,130.9 L174.8,130.1 L168.3,129.2 L161.9,128.4 L155.5,127.5 L149.1,126.6 L142.9,125.8 L136.9,124.9 L131.1,124.1 L125.6,123.2 L120.3,122.3 L115.4,121.5 L110.9,120.6 L106.8,119.8 L103.1,118.9 L99.8,118.0 L97.1,117.2 L94.9,116.3 L93.1,115.5 L91.9,114.6 L91.2,113.7 L91.1,112.9 L91.5,112.0 L92.4,111.2 L93.7,110.3 L95.6,109.4 L98.0,108.6 L100.7,107.7 L103.9,106.9 L107.5,106.0 L111.3,105.1 L115.5,104.3 L120.0,103.4 L124.6,102.6 L129.4,101.7 L134.3,100.8 L139.2,100.0 L144.2,99.1 L149.1,98.3 L153.9,97.4 L158.5,96.5 L163.0,95.7 L167.2,94.8 L171.1,94.0 L174.6,93.1 L177.8,92.2 L180.5,91.4 L182.8,90.5 L184.6,89.7 L185.8,88.8 L186.5,87.9 L186.7,87.1 L186.3,86.2 L185.3,85.4 L183.7,84.5 L181.5,83.6 L178.8,82.8 L175.5,81.9 L171.7,81.1 L167.4,80.2 L162.5,79.3 L157.3,78.5 L151.6,77.6 L145.6,76.8 L139.2,75.9 L132.6,75.0 L125.8,74.2 L118.8,73.3 L111.7,72.5 L104.5,71.6 L97.4,70.7 L90.4,69.9 L83.5,69.0 L76.9,68.2 L70.4,67.3 L64.3,66.4 L58.6,65.6 L53.3,64.7 L48.5,63.9 L44.2,63.0 L40.4,62.1 L37.2,61.3 L34.7,60.4 L32.8,59.6 L31.5,58.7 L30.9,57.8 L31.0,57.0 L31.8,56.1 L33.2,55.3 L35.3,54.4 L38.1,53.5 L41.4,52.7 L45.3,51.8 L49.8,51.0 L54.7,50.1 L60.1,49.2 L65.9,48.4 L72.1,47.5 L78.5,46.7 L85.2,45.8 L92.0,44.9 L98.9,44.1 L105.8,43.2 L112.7,42.4 L119.5,41.5 L126.2,40.6 L132.6,39.8 L138.7,38.9 L144.4,38.1 L149.7,37.2 L154.6,36.3 L159.0,35.5 L162.8,34.6 L166.1,33.8 L168.8,32.9 L170.8,32.0 L172.3,31.2 L173.0,30.3 L173.2,29.5 L172.6,28.6 L171.5,27.7 L169.8,26.9 L167.5,26.0 L164.6,25.2 L161.3,24.3 L157.5,23.4 L153.3,22.6 L148.8,21.7 L144.0,20.9 L138.9,20.0" fill="none" stroke="var(--colorBrandForeground1)" stroke-width="2" stroke-linejoin="round"></path>
+<g id="rz-z-dots" fill="var(--colorBrandForeground1)">$1 cy="328.4" r="3.5"></circle><circle cx="150" cy="269.2" r="3.5"></circle><circle cx="150" cy="234.9" r="3.5"></circle><circle cx="150" cy="188.3" r="3.5"></circle><circle cx="150" cy="166.8" r="3.5"></circle><circle cx="150" cy="126.8" r="3.5"></circle><circle cx="150" cy="98.1" r="3.5"></circle><circle cx="150" cy="77.4" r="3.5"></circle><circle cx="150" cy="37.2" r="3.5"></circle><circle cx="150" cy="21.9" r="3.5"></circle>
+</g>
+<g font-size="11" fill="var(--colorNeutralForeground3)" text-anchor="middle">
+<text x="20" y="470">−4</text><text x="150" y="470">0</text><text x="280" y="470">+4</text>
+</g>
+<g class="m-basic">
+<text x="158" y="484" font-size="11" fill="var(--colorNeutralForeground2)">0을 지나는 곳 = 영점</text>
+</g>
+</svg>
+</figure>
+
+<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<m-basic>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="6" fill="var(--colorBrandForeground1)"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">비자명 영점</span><span style="color: var(--colorNeutralForeground2)">지금까지 컴퓨터로 확인한 10조 개가 넘는 영점이 모두 점선 위에 있었습니다. 하지만 '모두'라는 증명은 아직 없습니다.</span></div></div>
+<div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">자명한 영점</span><span style="color: var(--colorNeutralForeground2)">−2, −4, −6 … 처럼 음의 짝수에 있는, 이미 다 밝혀진 영점입니다.</span></div></div>
+<div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="2" y="2" width="12" height="12" rx="2" fill="var(--colorBrandBackground2)" stroke="var(--colorBrandStroke2)"></rect></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">임계 띠</span><span style="color: var(--colorNeutralForeground2)">흥미로운 영점이 모두 이 좁은 띠 안에 있다는 것까지는 증명됐습니다. 문제는 띠 한가운데 선 위에 '정확히' 있느냐입니다.</span></div></div>
+</div>
+</m-basic>
+<m-expert>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-weight: 600">처음 10개 영점 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic; font-weight: 400">ρ<sub>n</sub> = ½ + iγ<sub>n</sub></span></span>
+<table style="border-collapse: collapse; font-size: 13px; width: 100%">
+<thead><tr><th scope="col" style="text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke1); font-weight: 600; color: var(--colorNeutralForeground2)">n</th><th scope="col" style="text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke1); font-weight: 600; color: var(--colorNeutralForeground2)">γ<sub>n</sub></th></tr></thead>
+<tbody style="font-family: Consolas, 'Courier New', monospace">
+<tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">1</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">14.1347</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">2</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">21.0220</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">3</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">25.0109</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">4</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">30.4249</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">5</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">32.9351</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">6</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">37.5862</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">7</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">40.9187</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">8</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">43.3271</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">9</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">48.0052</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">10</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">49.7738</td></tr>
+</tbody>
+</table>
+<span style="font-size: 12px; line-height: 16px; color: var(--colorNeutralForeground3)">Z(t) = e<sup>iθ(t)</sup> ζ(½ + it)는 실숫값 함수이므로, 부호가 바뀌는 지점이 곧 임계선 위의 영점입니다. 처음 10<sup>13</sup>개 영점이 임계선 위에 있음이 계산으로 확인되었습니다(2004).</span>
+</div>
+</m-expert>
+</aside>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="idea-h" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<m-basic><h2 id="idea-h" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">네 단계로 이해하기</h2></m-basic>
+<m-expert><h2 id="idea-h" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">핵심 구조</h2></m-expert>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<li style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: var(--colorBrandBackground2); color: var(--colorBrandForeground1); display: flex; align-items: center; justify-content: center; font-weight: 600">1</span>
+<m-basic><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">소수는 불규칙해 보인다</span><span style="color: var(--colorNeutralForeground2)">2, 3, 5, 7, 11, 13 … 다음 소수가 언제 나올지는 예측하기 어렵습니다. 하지만 '얼마나 많이' 있는지는 꽤 정확히 셀 수 있습니다.</span></div></m-basic>
+<m-expert><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">소수 정리</span><span style="color: var(--colorNeutralForeground2)">π(x) ~ x / log x (1896, 아다마르·드 라 발레 푸생). 증명의 핵심은 Re(s) = 1 위에 영점이 없다는 사실.</span></div></m-expert>
+</li>
+<li style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: var(--colorBrandBackground2); color: var(--colorBrandForeground1); display: flex; align-items: center; justify-content: center; font-weight: 600">2</span>
+<m-basic><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">소수를 하나로 묶는 함수</span><span style="color: var(--colorNeutralForeground2)">오일러는 1 + 1/2ˢ + 1/3ˢ + … 라는 합이 모든 소수에 대한 곱과 같다는 것을 발견했습니다. 이 함수가 제타 함수입니다.</span></div></m-basic>
+<m-expert><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">오일러 곱</span><span style="color: var(--colorNeutralForeground2)">Re(s) &gt; 1에서 Σ n<sup>−s</sup> = ∏<sub>p</sub> (1 − p<sup>−s</sup>)<sup>−1</sup>. 리만은 이를 s = 1의 단순극을 제외한 전 복소평면으로 해석적 연속.</span></div></m-expert>
+</li>
+<li style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: var(--colorBrandBackground2); color: var(--colorBrandForeground1); display: flex; align-items: center; justify-content: center; font-weight: 600">3</span>
+<m-basic><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">영점이 오차를 정한다</span><span style="color: var(--colorNeutralForeground2)">제타 함수가 0이 되는 지점 하나하나가 소수 개수의 '물결'을 만듭니다. 영점의 위치가 곧 예측이 얼마나 빗나가는지를 결정합니다.</span></div></m-basic>
+<m-expert><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">명시적 공식</span><span style="color: var(--colorNeutralForeground2)">ψ(x) = x − Σ<sub>ρ</sub> x<sup>ρ</sup>/ρ − log 2π − ½ log(1 − x<sup>−2</sup>). 각 비자명 영점 ρ가 크기 x<sup>Re ρ</sup>의 진동항을 기여.</span></div></m-expert>
+</li>
+<li style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="width: 28px; height: 28px; border-radius: 14px; background: var(--colorBrandBackground2); color: var(--colorBrandForeground1); display: flex; align-items: center; justify-content: center; font-weight: 600">4</span>
+<m-basic><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">한 줄 위라면, 오차는 최소</span><span style="color: var(--colorNeutralForeground2)">모든 영점이 정확히 한가운데 선 위에 있다면, 소수의 분포는 우리가 바랄 수 있는 가장 '정돈된' 상태가 됩니다. 이것이 리만 가설입니다.</span></div></m-basic>
+<m-expert><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">오차항과의 동치</span><span style="color: var(--colorNeutralForeground2)">RH ⇔ π(x) = Li(x) + O(√x log x) (폰 코흐, 1901). 함수방정식 ξ(s) = ξ(1 − s)에 의해 영점은 Re(s) = ½에 대해 대칭.</span></div></m-expert>
+</li>
+</ol>
+
+<m-expert>
+<fluent-accordion style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 4px 8px">
+<fluent-accordion-item size="large" expanded>
+<span slot="heading">정식 진술</span>
+<div style="display: flex; flex-direction: column; gap: 16px; padding: 4px 4px 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px">
+<div style="background: var(--colorNeutralBackground3); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: var(--colorNeutralForeground3)">정의 (Re s &gt; 1)</span><span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 20px; line-height: 30px">ζ(s) = Σ<sub>n≥1</sub> n<sup>−s</sup> = ∏<sub>p</sub> (1 − p<sup>−s</sup>)<sup>−1</sup></span></div>
+<div style="background: var(--colorNeutralBackground3); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; color: var(--colorNeutralForeground3)">완비 제타 함수와 함수방정식</span><span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 20px; line-height: 30px">ξ(s) = ½ s(s−1) π<sup>−s/2</sup> Γ(s/2) ζ(s),&#160; ξ(s) = ξ(1−s)</span></div>
+</div>
+<div style="background: var(--colorBrandBackground2); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; color: var(--colorBrandForeground1)">리만 가설</span><span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 22px; line-height: 32px">ζ(ρ) = 0,&#160; 0 &lt; Re ρ &lt; 1&#160; ⟹&#160; Re ρ = ½</span></div>
+</div>
+</fluent-accordion-item>
+</fluent-accordion>
+</m-expert>
+</section>
+
+<section aria-labelledby="primes-h" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px">
+<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 id="primes-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">소수 세기: 계단과 곡선</h2>
+<m-basic><p style="margin: 0; color: var(--colorNeutralForeground2); line-height: 22px">x 이하의 소수 개수는 소수를 만날 때마다 한 칸씩 오르는 계단입니다. 리만이 다듬은 매끄러운 곡선 Li(x)는 이 계단을 놀랍도록 가깝게 따라갑니다. 리만 가설이 참이라면, 둘의 차이는 언제나 대략 √x 정도를 넘지 않습니다.</p></m-basic>
+<m-expert><p style="margin: 0; color: var(--colorNeutralForeground2); line-height: 22px">π(x)와 로그 적분 Li(x) = ∫<sub>2</sub><sup>x</sup> dt / log t, 그리고 x / log x를 비교합니다. RH는 오차 |π(x) − Li(x)|가 O(√x log x)임과 동치이며, 무조건적으로 알려진 오차는 이보다 훨씬 큽니다.</p></m-expert>
+<div role="group" aria-label="x 범위" style="display: inline-flex; padding: 2px; gap: 2px; background: var(--colorNeutralBackground3); border: 1px solid var(--colorNeutralStroke2); border-radius: 6px; align-self: flex-start">
+<button type="button" aria-pressed="true" style="display: inline-flex; border: none; font-family: inherit; cursor: pointer; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 4px; background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1); font-weight: 600; font-size: 13px; box-shadow: var(--shadow2); text-decoration: none">x ≤ 10³</button>
+<button type="button" aria-pressed="false" style="display: inline-flex; border: none; background: transparent; font-family: inherit; cursor: pointer; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 4px; color: var(--colorNeutralForeground2); font-size: 13px; text-decoration: none">x ≤ 10⁶</button>
+<button type="button" aria-pressed="false" style="display: inline-flex; border: none; background: transparent; font-family: inherit; cursor: pointer; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 4px; color: var(--colorNeutralForeground2); font-size: 13px; text-decoration: none">x ≤ 10⁹</button>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li style="display: flex; align-items: center; gap: 10px"><svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true"><path d="M0 8 H9 V5 H18 V2 H28" fill="none" stroke="var(--colorNeutralForeground1)" stroke-width="2"></path></svg><span><b style="font-weight: 600">π(x)</b> 실제 소수 개수 · <span id="rz-lg-pi">π(1000) = 168</span></span></li>
+<li style="display: flex; align-items: center; gap: 10px"><svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" stroke="var(--colorBrandForeground1)" stroke-width="2.5"></line></svg><span><b style="font-weight: 600">Li(x)</b> 리만의 근사 · <span id="rz-lg-li">≈ 177</span></span></li>
+<li style="display: flex; align-items: center; gap: 10px"><svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" stroke="var(--colorPaletteDarkOrangeForeground1)" stroke-width="2" stroke-dasharray="5 3"></line></svg><span><b style="font-weight: 600">x / ln x</b> 가우스의 근사 · <span id="rz-lg-xl">≈ 145</span></span></li>
+</ul>
+</div>
+<figure style="margin: 0; flex: 2 1 520px; min-width: 0">
+<svg id="rz-svg-p" viewBox="0 0 600 290" style="width: 100%; height: auto; display: block" role="img" aria-label="x가 1000까지일 때 소수 개수 π(x)의 계단 그래프와 Li(x), x/ln x 곡선. Li(x)가 π(x)를 더 가깝게 따라간다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
+<g id="rz-p-grid" stroke="var(--colorNeutralStroke3)" stroke-width="1">$1 x2="588" y2="176"></line><line x1="48" y1="96" x2="588" y2="96"></line><line x1="48" y1="16" x2="588" y2="16"></line>
+</g>
+<line x1="48" y1="256" x2="588" y2="256" stroke="var(--colorNeutralForeground3)" stroke-width="1.5"></line>
+<line x1="48" y1="256" x2="48" y2="12" stroke="var(--colorNeutralForeground3)" stroke-width="1.5"></line>
+<path id="rz-p-xl" d="M49.6,252.4 L53.4,250.2 L58.8,247.1 L64.2,244.2 L69.6,241.5 L75.0,239.0 L80.4,236.5 L85.8,234.0 L91.2,231.7 L96.6,229.3 L102.0,227.0 L107.4,224.8 L112.8,222.6 L118.2,220.4 L123.6,218.2 L129.0,216.1 L134.4,214.0 L139.8,211.9 L145.2,209.8 L150.6,207.7 L156.0,205.7 L161.4,203.6 L166.8,201.6 L172.2,199.6 L177.6,197.6 L183.0,195.6 L188.4,193.7 L193.8,191.7 L199.2,189.7 L204.6,187.8 L210.0,185.9 L215.4,183.9 L220.8,182.0 L226.2,180.1 L231.6,178.2 L237.0,176.3 L242.4,174.5 L247.8,172.6 L253.2,170.7 L258.6,168.8 L264.0,167.0 L269.4,165.1 L274.8,163.3 L280.2,161.4 L285.6,159.6 L291.0,157.8 L296.4,156.0 L301.8,154.1 L307.2,152.3 L312.6,150.5 L318.0,148.7 L323.4,146.9 L328.8,145.1 L334.2,143.3 L339.6,141.6 L345.0,139.8 L350.4,138.0 L355.8,136.2 L361.2,134.5 L366.6,132.7 L372.0,130.9 L377.4,129.2 L382.8,127.4 L388.2,125.7 L393.6,123.9 L399.0,122.2 L404.4,120.5 L409.8,118.7 L415.2,117.0 L420.6,115.3 L426.0,113.5 L431.4,111.8 L436.8,110.1 L442.2,108.4 L447.6,106.7 L453.0,104.9 L458.4,103.2 L463.8,101.5 L469.2,99.8 L474.6,98.1 L480.0,96.4 L485.4,94.7 L490.8,93.0 L496.2,91.4 L501.6,89.7 L507.0,88.0 L512.4,86.3 L517.8,84.6 L523.2,82.9 L528.6,81.3 L534.0,79.6 L539.4,77.9 L544.8,76.3 L550.2,74.6 L555.6,72.9 L561.0,71.3 L566.4,69.6 L571.8,67.9 L577.2,66.3 L582.6,64.6 L588.0,63.0" fill="none" stroke="var(--colorPaletteDarkOrangeForeground1)" stroke-width="2" stroke-dasharray="6 4"></path>
+<path id="rz-p-li" d="M49.1,256.0 L53.4,249.2 L58.8,244.2 L64.2,240.0 L69.6,236.3 L75.0,232.8 L80.4,229.4 L85.8,226.2 L91.2,223.2 L96.6,220.2 L102.0,217.2 L107.4,214.4 L112.8,211.5 L118.2,208.8 L123.6,206.1 L129.0,203.4 L134.4,200.7 L139.8,198.1 L145.2,195.6 L150.6,193.0 L156.0,190.5 L161.4,188.0 L166.8,185.5 L172.2,183.0 L177.6,180.6 L183.0,178.2 L188.4,175.7 L193.8,173.4 L199.2,171.0 L204.6,168.6 L210.0,166.3 L215.4,164.0 L220.8,161.6 L226.2,159.3 L231.6,157.0 L237.0,154.8 L242.4,152.5 L247.8,150.2 L253.2,148.0 L258.6,145.7 L264.0,143.5 L269.4,141.3 L274.8,139.1 L280.2,136.9 L285.6,134.7 L291.0,132.5 L296.4,130.3 L301.8,128.1 L307.2,126.0 L312.6,123.8 L318.0,121.7 L323.4,119.5 L328.8,117.4 L334.2,115.3 L339.6,113.1 L345.0,111.0 L350.4,108.9 L355.8,106.8 L361.2,104.7 L366.6,102.6 L372.0,100.5 L377.4,98.4 L382.8,96.4 L388.2,94.3 L393.6,92.2 L399.0,90.2 L404.4,88.1 L409.8,86.1 L415.2,84.0 L420.6,82.0 L426.0,79.9 L431.4,77.9 L436.8,75.9 L442.2,73.9 L447.6,71.8 L453.0,69.8 L458.4,67.8 L463.8,65.8 L469.2,63.8 L474.6,61.8 L480.0,59.8 L485.4,57.8 L490.8,55.8 L496.2,53.8 L501.6,51.8 L507.0,49.9 L512.4,47.9 L517.8,45.9 L523.2,44.0 L528.6,42.0 L534.0,40.0 L539.4,38.1 L544.8,36.1 L550.2,34.2 L555.6,32.2 L561.0,30.3 L566.4,28.3 L571.8,26.4 L577.2,24.4 L582.6,22.5 L588.0,20.6" fill="none" stroke="var(--colorBrandForeground1)" stroke-width="2.5"></path>
+<path id="rz-p-pi" d="M48.0,256.0 H49.1 V254.7 H49.6 V253.3 H50.7 V252.0 H51.8 V250.7 H53.9 V249.3 H55.0 V248.0 H57.2 V246.7 H58.3 V245.3 H60.4 V244.0 H63.7 V242.7 H64.7 V241.3 H68.0 V240.0 H70.1 V238.7 H71.2 V237.3 H73.4 V236.0 H76.6 V234.7 H79.9 V233.3 H80.9 V232.0 H84.2 V230.7 H86.3 V229.3 H87.4 V228.0 H90.7 V226.7 H92.8 V225.3 H96.1 V224.0 H100.4 V222.7 H102.5 V221.3 H103.6 V220.0 H105.8 V218.7 H106.9 V217.3 H109.0 V216.0 H116.6 V214.7 H118.7 V213.3 H122.0 V212.0 H123.1 V210.7 H128.5 V209.3 H129.5 V208.0 H132.8 V206.7 H136.0 V205.3 H138.2 V204.0 H141.4 V202.7 H144.7 V201.3 H145.7 V200.0 H151.1 V198.7 H152.2 V197.3 H154.4 V196.0 H155.5 V194.7 H161.9 V193.3 H168.4 V192.0 H170.6 V190.7 H171.7 V189.3 H173.8 V188.0 H177.1 V186.7 H178.1 V185.3 H183.5 V184.0 H186.8 V182.7 H190.0 V181.3 H193.3 V180.0 H194.3 V178.7 H197.6 V177.3 H199.7 V176.0 H200.8 V174.7 H206.2 V173.3 H213.8 V172.0 H215.9 V170.7 H217.0 V169.3 H219.2 V168.0 H226.7 V166.7 H230.0 V165.3 H235.4 V164.0 H236.5 V162.7 H238.6 V161.3 H241.9 V160.0 H246.2 V158.7 H249.4 V157.3 H252.7 V156.0 H254.8 V154.7 H258.1 V153.3 H262.4 V152.0 H264.5 V150.7 H268.9 V149.3 H274.3 V148.0 H275.3 V146.7 H280.7 V145.3 H281.8 V144.0 H285.1 V142.7 H287.2 V141.3 H290.5 V140.0 H294.8 V138.7 H296.9 V137.3 H298.0 V136.0 H300.2 V134.7 H306.7 V133.3 H311.0 V132.0 H313.1 V130.7 H317.5 V129.3 H319.6 V128.0 H322.9 V126.7 H329.3 V125.3 H330.4 V124.0 H340.1 V122.7 H343.4 V121.3 H348.8 V120.0 H352.0 V118.7 H355.3 V117.3 H356.3 V116.0 H359.6 V114.7 H365.0 V113.3 H368.2 V112.0 H371.5 V110.7 H372.5 V109.3 H375.8 V108.0 H379.0 V106.7 H381.2 V105.3 H382.3 V104.0 H388.7 V102.7 H394.1 V101.3 H395.2 V100.0 H397.4 V98.7 H400.6 V97.3 H403.9 V96.0 H404.9 V94.7 H411.4 V93.3 H413.6 V92.0 H416.8 V90.7 H421.1 V89.3 H426.5 V88.0 H430.9 V86.7 H436.3 V85.3 H440.6 V84.0 H443.8 V82.7 H447.1 V81.3 H449.2 V80.0 H453.5 V78.7 H456.8 V77.3 H458.9 V76.0 H463.3 V74.7 H465.4 V73.3 H473.0 V72.0 H478.4 V70.7 H484.9 V69.3 H485.9 V68.0 H491.3 V66.7 H492.4 V65.3 H494.6 V64.0 H495.7 V62.7 H501.1 V61.3 H508.6 V60.0 H510.8 V58.7 H511.9 V57.3 H514.0 V56.0 H521.6 V54.7 H523.7 V53.3 H524.8 V52.0 H527.0 V50.7 H537.8 V49.3 H539.9 V48.0 H544.3 V46.7 H549.7 V45.3 H554.0 V44.0 H556.1 V42.7 H559.4 V41.3 H562.6 V40.0 H570.2 V38.7 H572.3 V37.3 H575.6 V36.0 H578.8 V34.7 H583.1 V33.3 H586.4 V32.0 H588.0" fill="none" stroke="var(--colorNeutralForeground1)" stroke-width="1.5"></path>
+<g id="rz-p-xt" font-size="11" fill="var(--colorNeutralForeground3)" text-anchor="middle">
+<text x="48" y="274">0</text><text x="156" y="274">200</text><text x="264" y="274">400</text><text x="372" y="274">600</text><text x="480" y="274">800</text><text x="588" y="274">1000</text>
+</g>
+<g id="rz-p-yt" font-size="11" fill="var(--colorNeutralForeground3)" text-anchor="end">$10</text><text x="40" y="180">60</text><text x="40" y="100">120</text><text x="40" y="20">180</text>
+</g>
+<text x="318" y="288" font-size="11" fill="var(--colorNeutralForeground2)" text-anchor="middle" font-style="italic">x</text>
+</svg>
+</figure>
+</div>
+</section>
+
+<section aria-labelledby="why-h" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<h2 id="why-h" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">왜 중요한가</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 600; font-size: 16px">소수 분포의 최선의 오차</span>
+<m-basic><span style="color: var(--colorNeutralForeground2)">리만 가설은 '소수 개수 예측이 얼마나 정확할 수 있는가'에 대한 가장 강한 답과 같은 말입니다.</span></m-basic>
+<m-expert><span style="color: var(--colorNeutralForeground2)">π(x), ψ(x)의 오차항, 짧은 구간의 소수 존재, 소수 간격의 상계가 모두 영점의 실수부 상한에 직접 의존합니다.</span></m-expert>
+</div>
+<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 600; font-size: 16px">수많은 정리의 전제</span>
+<m-basic><span style="color: var(--colorNeutralForeground2)">"리만 가설이 참이라면"으로 시작하는 정리가 아주 많습니다. 가설이 증명되면 이 결과들이 한꺼번에 확정됩니다.</span></m-basic>
+<m-expert><span style="color: var(--colorNeutralForeground2)">RH·일반화된 리만 가설(GRH)을 가정한 조건부 결과가 정수론 전반에 걸쳐 있으며, 반례가 나오면 그 결과들의 근거가 사라집니다.</span></m-expert>
+</div>
+<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-weight: 600; font-size: 16px">계산과 암호</span>
+<m-basic><span style="color: var(--colorNeutralForeground2)">큰 소수를 빠르게 찾고 판별하는 일은 인터넷 암호의 기초입니다. 일부 판별법의 속도 보장이 이 가설에 기대고 있습니다.</span></m-basic>
+<m-expert><span style="color: var(--colorNeutralForeground2)">GRH를 가정하면 밀러 판정법은 결정론적 다항 시간 소수 판정이 됩니다(무조건적 결과는 2002년 AKS).</span></m-expert>
+</div>
+</div>
+</section>
+
+<section id="timeline" aria-labelledby="tl-h" style="background: var(--colorNeutralBackground1); border-top: 1px solid var(--colorNeutralStroke2); border-bottom: 1px solid var(--colorNeutralStroke2)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-direction: column; gap: 24px">
+<h2 id="tl-h" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">타임라인</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px">
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorNeutralStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground3)">1737</span><span style="font-weight: 600">오일러 곱</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">합과 소수의 곱이 같음을 발견</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorBrandStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorBrandForeground1)">1859</span><span style="font-weight: 600">리만의 논문</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">8쪽짜리 논문에서 가설 제시</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorNeutralStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground3)">1896</span><span style="font-weight: 600">소수 정리 증명</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">아다마르, 드 라 발레 푸생</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorNeutralStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground3)">1900</span><span style="font-weight: 600">힐베르트 8번 문제</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">20세기의 과제로 선정</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorNeutralStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground3)">1914</span><span style="font-weight: 600">하디</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">임계선 위 영점이 무한히 많음</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorNeutralStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground3)">1942</span><span style="font-weight: 600">셀베르그</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">영점의 양의 비율이 임계선 위</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorBrandStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorBrandForeground1)">2000</span><span style="font-weight: 600">밀레니엄 문제</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">클레이 수학연구소 선정</span></li>
+<li style="display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorNeutralStroke1)"><span style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground3)">현재</span><span style="font-weight: 600">미해결</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">클레이 수학연구소 기준</span></li>
+</ol>
+</div>
+</section>
+
+<section id="refs" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 48px; display: flex; flex-direction: column; gap: 28px">
+<nav aria-label="이전·다음 문제" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<a href="__BASE__problems/poincare/" style="text-decoration: none; color: var(--colorNeutralForeground1); background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: var(--colorNeutralForeground3)">← 이전 문제</span><span style="font-weight: 600; font-size: 16px">푸앵카레 추측</span></a>
+<a href="__BASE__problems/yang-mills/" style="text-decoration: none; color: var(--colorNeutralForeground1); background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right"><span style="font-size: 12px; color: var(--colorNeutralForeground3)">다음 문제 →</span><span style="font-weight: 600; font-size: 16px">양–밀스 이론과 질량 간극</span></a>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 600">참고 자료</h2>
+<ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--colorNeutralForeground2)">
+<li><a href="https://www.claymath.org/millennium/riemann-hypothesis/" style="color: var(--colorBrandForegroundLink)">Clay Mathematics Institute — Riemann Hypothesis</a> (문제 진술·상태 기준)</li>
+<li>E. Bombieri, "Problems of the Millennium: the Riemann Hypothesis", 클레이 공식 문제 설명</li>
+<li>B. Riemann (1859), "Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"</li>
+<li>H. M. Edwards, <i>Riemann's Zeta Function</i> (1974)</li>
+</ul>
+</div>
+<span style="font-size: 12px; color: var(--colorNeutralForeground3)">시각화의 영점 값과 곡선은 실제 계산값입니다. 그림은 개념 설명용이며 증명이 아닙니다.</span>
+</section>
+</main>

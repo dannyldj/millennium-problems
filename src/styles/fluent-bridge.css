@@ -1,0 +1,8 @@
+/* Fluent 2 Web — bridges this system's font families (tokens.json type.families → --font-*) to the
+   CSS custom properties @fluentui/web-components reads. Every other variable the elements read
+   (colors, spacing, radii, shadows, type ramp, motion) comes straight from tokens.css. */
+:root {
+  --fontFamilyBase: var(--font-base);
+  --fontFamilyMonospace: var(--font-monospace);
+  --fontFamilyNumeric: var(--font-numeric);
+}

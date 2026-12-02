@@ -1,0 +1,66 @@
+---
+// 이전·다음 문제 버튼. 링크는 본문 하단 <nav aria-label="이전·다음 문제">에서 읽어 와 한 곳만 관리한다.
+// 하단 nav는 항상 둔다. 화면 양 옆 여백이 충분하면(≥1370px) 좌우에도 고정 버튼을 띄우되,
+// 하단 nav가 화면에 보이는 동안에는 숨긴다.
+interface Props { html: string }
+const base = import.meta.env.BASE_URL.replace(/[/]$/, '') + '/';
+const nav = Astro.props.html.match(/<nav aria-label="이전·다음 문제"[\s\S]*?<\/nav>/)?.[0] ?? '';
+const anchors = [...nav.matchAll(/<a href="([^"]+)"[\s\S]*?<span[^>]*>([^<]*)<\/span><span[^>]*>([^<]*)<\/span><\/a>/g)].map((m) => ({
+  href: m[1].replace('__BASE__', base), label: m[2], title: m[3],
+}));
+// 문제 목록(허브)으로 돌아가는 링크는 고정 버튼에서 제외한다 (첫·마지막 문제). 이전/다음은 라벨로 구분한다.
+const prev = anchors.find((a) => a.label.includes('이전 문제'));
+const next = anchors.find((a) => a.label.includes('다음 문제'));
+---
+{(prev || next) && (
+  <div class="problem-nav" aria-label="이전·다음 문제(고정)" role="navigation">
+    {prev && (
+      <a class="btn prev" href={prev.href} aria-label={`이전 문제: ${prev.title}`} title={`이전 문제: ${prev.title}`}>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" style="fill: none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6" /></svg>
+      </a>
+    )}
+    {next && (
+      <a class="btn next" href={next.href} aria-label={`다음 문제: ${next.title}`} title={`다음 문제: ${next.title}`}>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" style="fill: none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4 6 6-6 6" /></svg>
+      </a>
+    )}
+  </div>
+)}
+<style>
+  .problem-nav { display: none; }
+  /* 본문 1200px + 양옆 72px(버튼 48px + 여백 12px×2) + 스크롤바 여유 */
+  @media (min-width: 1370px) {
+    .problem-nav {
+      display: flex; justify-content: space-between; pointer-events: none;
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 1344px; z-index: 10;
+    }
+    .btn {
+      pointer-events: auto; box-sizing: border-box; margin: 0 12px; width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; text-decoration: none;
+      color: var(--colorNeutralForeground2); background: var(--colorNeutralBackground1);
+      border: 1px solid var(--colorNeutralStroke2); box-shadow: var(--shadow8);
+    }
+    .btn {
+      transition-property: opacity, visibility, background-color;
+      transition-duration: 150ms, 0s, 100ms;
+      transition-delay: 0s, 0s, 0s;
+    }
+    /* 하단 이전·다음 nav가 화면에 보이는 동안에는 숨긴다 (페이드 아웃이 끝난 뒤 visibility 전환) */
+    .problem-nav[data-hidden] .btn {
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition-delay: 0s, 150ms, 0s;
+    }
+    .btn.next:only-child { margin-left: auto; }
+    .btn:hover { background: var(--colorNeutralBackground1Hover); color: var(--colorNeutralForeground1); }
+    .btn:active { background: var(--colorNeutralBackground1Pressed); }
+    .btn:focus-visible { outline: 2px solid var(--colorStrokeFocus2); outline-offset: 2px; }
+  }
+</style>
+<script>
+  const bar = document.querySelector<HTMLElement>('.problem-nav');
+  const bottom = document.querySelector("nav[aria-label='이전·다음 문제']");
+  if (bar && bottom) {
+    new IntersectionObserver(([e]) => bar.toggleAttribute('data-hidden', e.isIntersecting)).observe(bottom);
+  }
+</script>

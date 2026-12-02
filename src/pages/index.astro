@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import html from '../fragments/index.html?raw';
+const base = import.meta.env.BASE_URL.replace(/[/]$/, '') + '/';
+---
+<Base title="7대 밀레니엄 난제 — 허브">
+  <SiteHeader showMode={false} />
+  <Fragment set:html={html.replaceAll('__BASE__', base)} />
+</Base>
