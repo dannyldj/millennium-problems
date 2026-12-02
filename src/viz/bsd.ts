@@ -1,6 +1,6 @@
 // BSD 페이지: 타원곡선 y² = x³ + ax + b 와 점 덧셈(현–접선 작도) 시각화.
 // 순수 함수(SVG/문구 문자열 반환) + 하단 DOM 바인딩. 점 연산은 BigInt 유리수로 정확히 계산한다.
-import { actionButton, bindSlider, bindSwitch, reducedMotion } from './controls';
+import { actionButton, bindSlider, bindSwitch, reducedMotion, whenFluentReady } from './controls';
 
 // ── 좌표 변환 (디자인과 동일: x ∈ [−2, 3.6] → 40..540, |y| ≤ 6.2 → 20..410) ──
 const X0 = -2, X1 = 3.6, YMAX = 6.2;
@@ -389,7 +389,7 @@ export function panelText(a: number, b: number): Panel {
 }
 
 // ── DOM 바인딩 ──
-if (typeof document !== 'undefined') {
+if (typeof document !== 'undefined') void whenFluentReady().then(() => {
   const B = 1; // 슬라이더는 a만 움직이고 b = 1 고정 (기본 그림 a = −1, b = 1)
   let a = -1;
   let on = true;
@@ -465,4 +465,4 @@ if (typeof document !== 'undefined') {
   });
   bindSlider('계수', (v) => { a = v; reset(); render(); }, (v) => `계수 a = ${sgn(v)}, b = ${B}`);
   bindSwitch('덧셈 작도', (v) => { on = v; render(); });
-}
+});

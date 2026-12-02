@@ -1,7 +1,7 @@
 // 나비에–스토크스 페이지: 원기둥 주위 흐름의 유선·속도 화살표.
 // 퍼텐셜 흐름 + 점소용돌이(램–오신 핵) 꼬리 모형을 해석적으로 만들고, 유선은 RK4로 적분한다.
 // 레이놀즈 수에 따라 정상 쌍소용돌이(Re < 47) → 카르만 소용돌이 거리 → 난류성 꼬리(Re ≳ 200)로 바뀐다.
-import { actionButton, bindSlider, bindSwitch, reducedMotion } from './controls';
+import { actionButton, bindSlider, bindSwitch, reducedMotion, whenFluentReady } from './controls';
 
 // ── 화면 기하 (viewBox 560×360, 프레임 x 20..540, y 20..340) ──
 const FX0 = 20;
@@ -346,4 +346,4 @@ function mount() {
   bindSwitch('속도 화살표', (on) => arrows.setAttribute('display', on ? 'inline' : 'none'));
 }
 
-if (typeof document !== 'undefined') mount();
+if (typeof document !== 'undefined') void whenFluentReady().then(mount);

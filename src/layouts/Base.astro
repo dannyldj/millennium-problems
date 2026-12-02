@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
-interface Props { title: string }
-const { title } = Astro.props;
+import { BASE } from '../data/problems';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
 ---
 <!doctype html>
 <html lang="ko" data-mode="basic">
@@ -9,6 +10,8 @@ const { title } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${BASE}favicon.svg`} />
     <script is:inline>
       // 저장된 테마/모드를 첫 페인트 전에 적용 (깜빡임 방지)
       try {
@@ -18,7 +21,7 @@ const { title } = Astro.props;
         if (m === 'expert' || m === 'basic') d.dataset.mode = m;
       } catch (e) {}
     </script>
-    <script is:inline src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/vendor/fluent/bundle.js`}></script>
+    <script is:inline src={`${BASE}vendor/fluent/bundle.js`}></script>
   </head>
   <body>
     <slot />

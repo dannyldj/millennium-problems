@@ -1,6 +1,6 @@
 // P 대 NP: 증가 곡선(n², n³, 2ⁿ)과 포함 관계 그림을 컨트롤에 연결한다.
 // 순수 함수(render*)는 DOM 없이 import 가능. DOM 바인딩은 파일 맨 아래.
-import { bindSegmented, bindSlider, bindSwitch } from './controls';
+import { bindSegmented, bindSlider, bindSwitch, whenFluentReady } from './controls';
 
 // 디자인의 SVG 좌표계 (viewBox 0 0 520 360)
 const X0 = 56;
@@ -119,7 +119,7 @@ export const expertCaption = (log: boolean) => `다항 시간 대 지수 시간 
 
 // ───────────────────────── DOM 바인딩 ─────────────────────────
 
-if (typeof document !== 'undefined') {
+if (typeof document !== 'undefined') void whenFluentReady().then(() => {
   const state = { n: 60, log: true, assume: 0 };
   const svg = document.getElementById('pnp-chart');
   const euler = document.getElementById('pnp-euler');
@@ -151,4 +151,4 @@ if (typeof document !== 'undefined') {
   bindSlider('문제 크기', (v) => { state.n = v; drawChart(); }, (v) => `문제 크기 n = ${v}`);
   bindSwitch('로그 눈금', (on) => { state.log = on; drawChart(); });
   bindSegmented('가정', (i) => { state.assume = i; drawAssumption(); });
-}
+});

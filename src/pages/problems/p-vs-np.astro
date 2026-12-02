@@ -2,12 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import ProblemNav from '../../components/ProblemNav.astro';
+import { BASE as base, getProblem } from '../../data/problems';
 import html from '../../fragments/p-vs-np.html?raw';
-const base = import.meta.env.BASE_URL.replace(/[/]$/, '') + '/';
 ---
-<Base title="P 대 NP 문제 — 밀레니엄 난제 시각화">
+<Base description={getProblem('p-vs-np').description} title="P 대 NP 문제 — 밀레니엄 난제 시각화">
   <SiteHeader showMode={true} />
   <Fragment set:html={html.replaceAll('__BASE__', base)} />
-  <ProblemNav html={html} />
+  <ProblemNav slug="p-vs-np" html={html} />
   <script>import '../../viz/p-vs-np';</script>
 </Base>
