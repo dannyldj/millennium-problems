@@ -48,15 +48,12 @@ export const EXAMPLES: Example[] = [
 const cellBase =
   'height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; ';
 
-const curRing = '; outline: 3px solid var(--colorPaletteDarkOrangeForeground1); outline-offset: 2px';
-
-/** 칸 하나의 스타일: 표시가 켜지면 (p,p) 칸을 강조, 아니면 값이 있는 칸은 모두 같은 모양. current면 지금 보는 사이클 테두리를 더한다. */
-function cellStyle(v: number, onDiag: boolean, showCycles: boolean, current = false): string {
+/** 칸 하나의 스타일: 표시가 켜지면 (p,p) 칸을 강조, 아니면 값이 있는 칸은 모두 같은 모양. */
+function cellStyle(v: number, onDiag: boolean, showCycles: boolean): string {
   if (onDiag && showCycles)
     return (
       cellBase +
-      'background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); font-weight: 600' +
-      (current ? curRing : '')
+      'background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); font-weight: 600'
     );
   if (v === 0) return cellBase + 'background: var(--colorNeutralBackground3); color: var(--colorNeutralForeground3)';
   return (
@@ -67,9 +64,8 @@ function cellStyle(v: number, onDiag: boolean, showCycles: boolean, current = fa
 
 /**
  * 호지 다이아몬드(격자) HTML. 행 = p+q, 열은 q-p로 좌우 대칭.
- * step이 주어지면 (p,p) 칸을 p = 0부터 step개만 강조하고 마지막 칸에 테두리를 둔다(null이면 전부).
  */
-export function diamondHtml(ex: Example, showCycles: boolean, step: number | null = null): string {
+export function diamondHtml(ex: Example, showCycles: boolean): string {
   const n = ex.dim;
   const size = 2 * n + 1;
   const cells: string[] = [];
@@ -80,14 +76,14 @@ export function diamondHtml(ex: Example, showCycles: boolean, step: number | nul
       const q = k - p;
       const col = n + 1 + (q - p);
       nums.push(ex.h[p][q]);
-      const diag = p === q && (step == null || p < step);
+      const diag = p === q;
       cells.push(
-        `<span ${diag && step != null && p === step - 1 ? 'data-current="1" ' : ''}style="grid-column: ${col}; grid-row: ${k + 1}; ${cellStyle(ex.h[p][q], diag, showCycles, diag && step != null && p === step - 1)}">${ex.h[p][q]}</span>`,
+        `<span style="grid-column: ${col}; grid-row: ${k + 1}; ${cellStyle(ex.h[p][q], diag, showCycles)}">${ex.h[p][q]}</span>`,
       );
     }
     rows.push(nums.join(', '));
   }
-  const label = `${ex.name}의 호지 다이아몬드. 위에서부터 ${rows.join('; ')}.${showCycles ? (step == null ? ' 가운데 대각선 칸이 강조되어 있다.' : ` 가운데 대각선 칸 ${n + 1}개 중 ${Math.min(step, n + 1)}개가 강조되어 있다.`) : ''}`;
+  const label = `${ex.name}의 호지 다이아몬드. 위에서부터 ${rows.join('; ')}.${showCycles ? ' 가운데 대각선 칸이 강조되어 있다.' : ''}`;
   return `<div role="img" aria-label="${label}" style="display: grid; grid-template-columns: repeat(${size}, minmax(0, 1fr)); grid-template-rows: repeat(${size}, 48px); gap: 6px; padding: 16px; background: var(--colorNeutralBackground2); border-radius: 8px">${cells.join('')}</div>`;
 }
 
@@ -100,32 +96,39 @@ export function noteExpert(showCycles: boolean): string {
   return showCycles ? `강조: ${hp('H<sup>p,p</sup>')}. 호지 류는 ${cls}에 놓입니다.` : `호지 류는 ${cls}에 놓입니다. 강조 표시는 꺼져 있습니다.`;
 }
 
-export function statusText(ex: Example, showCycles: boolean, step: number | null = null): string {
-  if (!showCycles) return '';
-  if (step == null || step < 1) return ex.status;
-  const p = Math.min(step, ex.dim + 1) - 1;
-  return `사이클 ${p + 1} / ${ex.dim + 1}: (${p},${p}) 칸, 호지 수 ${ex.h[p][p]}.`;
+export function statusText(ex: Example, showCycles: boolean): string {
+  return showCycles ? ex.status : '';
 }
+
+// ---- 토러스 위의 고리 (실행 버튼) ----
+/** 고리 a(관을 감는 고리), b(구멍을 도는 고리)를 차례로 강조한다. */
+export const LOOPS = [
+  { id: 'a', text: '고리 a: 관을 감는 작은 고리. 어떤 방법으로도 한 점으로 줄일 수 없습니다.' },
+  { id: 'b', text: '고리 b: 구멍을 도는 큰 고리. 이것도 한 점으로 줄일 수 없습니다.' },
+] as const;
 
 // ---- DOM 바인딩 ----
 function init() {
   let sel = 1;
   let cycles = true;
-  // step: 지금까지 드러낸 (p,p) 사이클 수. null이면 전부(기본 상태).
-  let step: number | null = null;
+  // step: 지금 보여 주는 고리 (0 = 기본 상태, 1 = a, 2 = b).
+  let step = 0;
   let phase: 'idle' | 'playing' | 'paused' | 'done' = 'idle';
   let timer: ReturnType<typeof setInterval> | undefined;
   const btn = actionButton();
+  const torus = document.getElementById('hodge-torus');
+  const loopStatus = document.getElementById('hodge-loop-status');
   const stop = () => {
     if (timer !== undefined) clearInterval(timer);
     timer = undefined;
   };
-  const reset = () => {
-    stop();
-    step = null;
-    phase = 'idle';
-    btn.pressed(false);
-    btn.set('고리 하나씩 보기', 'play');
+  const showLoop = () => {
+    const l = step >= 1 ? LOOPS[step - 1] : undefined;
+    if (torus) {
+      if (l) torus.setAttribute('data-focus', l.id);
+      else torus.removeAttribute('data-focus');
+    }
+    if (loopStatus) loopStatus.textContent = l ? l.text : '';
   };
   const set = (id: string, html: string) => {
     const el = document.getElementById(id);
@@ -133,17 +136,16 @@ function init() {
   };
   const render = () => {
     const ex = EXAMPLES[sel];
-    set('hodge-diamond', diamondHtml(ex, cycles, step));
+    set('hodge-diamond', diamondHtml(ex, cycles));
     set('hodge-cap-b', ex.basic);
     set('hodge-cap-e', `${ex.expert} ${hp('h<sup>p,q</sup>')}`);
     set('hodge-sub', `1-사이클과 ${ex.name}의 호지 수`);
     set('hodge-note-b', noteBasic(cycles));
     set('hodge-note-e', noteExpert(cycles));
     set('hodge-aside', ex.aside);
-    set('hodge-status', statusText(ex, cycles, step));
+    set('hodge-status', statusText(ex, cycles));
   };
   bindSegmented('예시 도형', (i) => {
-    if (i !== sel && phase !== 'idle') reset();
     sel = i;
     render();
   });
@@ -155,10 +157,10 @@ function init() {
   const finish = () => {
     stop();
     phase = 'done';
-    step = null;
+    step = 0;
     btn.pressed(false);
     btn.set('다시 보기', 'replay');
-    render();
+    showLoop();
   };
   const play = () => {
     stop();
@@ -166,11 +168,10 @@ function init() {
     btn.pressed(true);
     btn.set('일시정지', 'pause');
     timer = setInterval(() => {
-      const cur = step ?? 0;
-      if (cur >= EXAMPLES[sel].dim + 1) return finish();
-      step = cur + 1;
-      render();
-    }, 1000);
+      if (step >= LOOPS.length) return finish();
+      step += 1;
+      showLoop();
+    }, 1500);
   };
   btn.onClick(() => {
     if (phase === 'playing') {
@@ -183,7 +184,7 @@ function init() {
     if (phase === 'paused') return play();
     if (reducedMotion()) return finish();
     step = 1;
-    render();
+    showLoop();
     play();
   });
 }
