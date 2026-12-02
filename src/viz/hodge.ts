@@ -1,5 +1,5 @@
 // 호지 추측 페이지: 예시 도형별 호지 다이아몬드와 '대수적 사이클 표시' 스위치.
-import { actionButton, bindSegmented, bindSwitch, reducedMotion } from './controls';
+import { actionButton, bindSegmented, bindSwitch, reducedMotion, whenFluentReady } from './controls';
 
 export interface Example {
   name: string;
@@ -197,4 +197,4 @@ function init() {
   });
 }
 
-if (typeof document !== 'undefined') init();
+if (typeof document !== 'undefined') void whenFluentReady().then(init);

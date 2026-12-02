@@ -1,6 +1,6 @@
 // 리만 가설 페이지: 영점 지도(복소평면)·Hardy Z-함수는 높이 t 범위와 '자명한 영점' 스위치로,
 // 소수 세기 그래프는 x 범위 세그먼트로 구동된다. 위쪽은 SVG 문자열을 돌려주는 순수 함수, 아래쪽이 DOM 연결부.
-import { actionButton, bindSegmented, bindSlider, bindSwitch, reducedMotion } from './controls';
+import { actionButton, bindSegmented, bindSlider, bindSwitch, reducedMotion, whenFluentReady } from './controls';
 
 /* ───────────── 수학: 영점, Z(t) ───────────── */
 
@@ -495,7 +495,8 @@ function initPrimes() {
 }
 
 if (typeof document !== 'undefined') {
-  initPrimes();
-  // fluent 컴포넌트가 업그레이드된 뒤에야 slider.value / switch.checked 를 읽을 수 있다.
-  Promise.all([customElements.whenDefined('fluent-slider'), customElements.whenDefined('fluent-switch')]).then(initZeros);
+  void whenFluentReady().then(() => {
+    initPrimes();
+    initZeros();
+  });
 }

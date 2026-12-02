@@ -1,5 +1,7 @@
 // 양–밀스 페이지: 에너지 준위(질량 간극)와 가둠 퍼텐셜 그림. 순수 함수는 SVG 문자열을 돌려주고, 맨 아래에서 DOM에 연결한다.
 
+import { bindSegmented, bindSwitch, reducedMotion, whenFluentReady } from './controls';
+
 export type Focus = 'em' | 'qcd';
 export interface State {
   /** 강조할 힘: 전자기력(U(1), 간극 없음) 또는 강력(SU(3), 간극 있음) */
@@ -139,7 +141,7 @@ export function potentialSvg(st: State): string {
 
 // ── DOM 연결 (브라우저에서만 실행)
 if (typeof document !== 'undefined') {
-  void import('./controls').then(({ bindSegmented, bindSwitch, reducedMotion }) => {
+  void whenFluentReady().then(() => {
     const levels = document.getElementById('ym-levels');
     const potential = document.getElementById('ym-potential');
     if (!levels || !potential) return;
