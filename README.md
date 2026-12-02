@@ -18,7 +18,7 @@
 
 ## 기술 스택
 
-- [Astro](https://astro.build) (정적 출력) + MDX + React
+- [Astro](https://astro.build) (정적 출력) + MDX
 - KaTeX (`remark-math`, `rehype-katex`)로 수식 렌더링
 - Fluent 2 Web 디자인 토큰과 Fluent 웹 컴포넌트 (`public/vendor/fluent/bundle.js`)
 - 시각화는 프레임워크 없이 SVG 문자열을 만드는 TypeScript 모듈로 구현
@@ -46,9 +46,14 @@ npm run dev
 ```
 src/
   pages/            라우트 (index, problems/<slug>)
-  fragments/        페이지 본문 HTML 조각 (디자인에서 변환)
-  layouts/Base.astro  공통 레이아웃, 테마·모드 초기화
-  components/       SiteHeader, ProblemNav (이전/다음 문제 고정 버튼)
+  problems/         페이지 본문 MDX (<slug>.mdx, 허브는 hub.mdx). 글은 마크다운
+    parts/            시각화·그림 블록 (<slug>-viz.mdx 등, 디자인 마크업 그대로)
+  data/problems.ts  문제 순서와 제목 (이전/다음 링크, 허브 카드의 기준)
+  lib/base.ts       base 경로 헬퍼
+  layouts/Base.astro  공통 레이아웃, 테마·모드 초기화, KaTeX CSS
+  components/       SiteHeader, PrevNextNav (하단 이전/다음 카드), ProblemNav (고정 버튼)
+    page/             문제 페이지 레이아웃 (ProblemHero, Section, Step, Formula, FigureCard, WhyCard, Timeline, References …)
+    hub/              허브 레이아웃 (HubHero, ProblemCard, HubTimeline, HubFooter, 카드 아이콘)
   viz/              문제별 시각화와 컨트롤 바인딩
     controls.ts       슬라이더·스위치·세그먼트·실행 버튼 공통 헬퍼
   styles/           Fluent 테마 토큰, 전역 스타일
@@ -57,7 +62,24 @@ public/vendor/fluent/  Fluent 웹 컴포넌트 번들
 
 ### 동작 방식
 
-- **본문**: 각 문제 페이지는 `src/fragments/<slug>.html`을 그대로 렌더링합니다. 링크 앞에는 `__BASE__` 자리표시자를 두고 빌드 시 base 경로로 치환합니다.
+- **본문**: 각 문제 페이지는 `src/problems/<slug>.mdx`를 컴포넌트로 불러와 렌더링합니다. 배치는 `components/page/`의 컴포넌트가 맡고, 글은 마크다운으로 씁니다. 교양/전문 글은 `<Fragment slot="basic">` / `<Fragment slot="expert">` 안에 두며, 여는 태그 뒤와 닫는 태그 앞에 빈 줄을 둡니다.
+  ```mdx
+  <Step n={1} title="소수는 불규칙해 보인다" expertTitle="소수 정리">
+  <Fragment slot="basic">
+
+  2, 3, 5, 7, 11, 13 … 다음 소수가 언제 나올지는 예측하기 어렵습니다.
+
+  </Fragment>
+  <Fragment slot="expert">
+
+  $\pi(x) \sim x / \log x$ (1896, 아다마르·드 라 발레 푸생).
+
+  </Fragment>
+  </Step>
+  ```
+- **시각화·그림**: 컨트롤과 SVG가 있는 블록은 `src/problems/parts/`의 MDX 조각으로 두고 본문에서 `<Viz />`처럼 불러옵니다. 시각화 스크립트가 찾는 id·`data-*`·라벨이 들어 있으므로 고칠 때 이 값들을 유지해야 합니다.
+- **수식**: MDX 안의 `$…$`를 `remark-math`와 `rehype-katex`가 빌드할 때 KaTeX로 렌더링합니다(런타임 JS 없음). `.astro` 파일 안에서는 `$…$`가 렌더링되지 않으므로 수식이 들어간 블록은 MDX로 둡니다. 글자 그대로의 `$`는 `\$`로 씁니다. SVG 안의 라벨과 시각화 스크립트가 만드는 수식은 KaTeX를 쓰지 않습니다.
+- **MDX 작성 시 주의**: 줄 맨 앞의 `-`, `+`, `>`, `#`, `1. `은 마크다운 문법이 됩니다. 글 안의 `<글자`는 JSX로, `{` `}`는 식으로 읽히므로 수식 안에 넣거나 이스케이프합니다. HTML 블록을 열고 같은 줄에서 닫지 않을 때는 여는 태그 뒤에서 줄을 바꿉니다. 태그 없이 글자만 있는 줄은 `<p>`로 감싸지므로, HTML 안의 그런 텍스트는 `{'…'}`로 씁니다(실행 버튼 라벨).
 - **교양/전문 모드**: `<m-basic>`, `<m-expert>` 요소와 `html[data-mode]` 속성으로 보이는 내용을 전환합니다. 선택은 `localStorage`의 `mp-mode`에 저장됩니다.
 - **라이트/다크 테마**: `html[data-theme]`로 전환하고 `mp-theme`에 저장합니다. 저장된 값이 없으면 시스템 설정을 따릅니다.
 - **시각화**: `src/viz/<slug>.ts`가 SVG를 만드는 순수 함수와 DOM 바인딩(브라우저에서만 실행)을 함께 가집니다.

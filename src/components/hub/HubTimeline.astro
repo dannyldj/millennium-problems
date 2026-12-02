@@ -1,0 +1,21 @@
+---
+// 허브의 "2000년 이후" 연표. tone: brand(발표) / success(해결 인정) / 없음.
+interface Item { date: string; title: string; desc: string; tone?: 'brand' | 'success' }
+interface Props { items: Item[] }
+const BORDER = { brand: 'colorBrandStroke1', success: 'colorStatusSuccessBorderActive' } as const;
+const DATE = { brand: 'colorBrandForeground1', success: 'colorStatusSuccessForeground1' } as const;
+---
+<section id="timeline" aria-labelledby="timeline-h" style="background: var(--colorNeutralBackground1); border-top: 1px solid var(--colorNeutralStroke2); border-bottom: 1px solid var(--colorNeutralStroke2)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; display: flex; flex-direction: column; gap: 24px">
+<h2 id="timeline-h" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">2000년 이후</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 16px">
+{Astro.props.items.map((it) => (
+  <li style={`display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 3px solid var(--${it.tone ? BORDER[it.tone] : 'colorNeutralStroke1'})`}>
+    <span style={`font-size: 12px; font-weight: 600; color: var(--${it.tone ? DATE[it.tone] : 'colorNeutralForeground3'})`}>{it.date}</span>
+    <span style="font-weight: 600">{it.title}</span>
+    <span style="color: var(--colorNeutralForeground2)">{it.desc}</span>
+  </li>
+))}
+</ol>
+</div>
+</section>

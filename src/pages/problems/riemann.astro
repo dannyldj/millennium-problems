@@ -2,12 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import ProblemNav from '../../components/ProblemNav.astro';
-import { BASE as base, getProblem } from '../../data/problems';
-import html from '../../fragments/riemann.html?raw';
+import { getProblem } from '../../data/problems';
+import Content from '../../problems/riemann.mdx';
+const p = getProblem('riemann');
 ---
-<Base description={getProblem('riemann').description} title="리만 가설 — 밀레니엄 난제 시각화">
+<Base description={p.description} title={`${p.title} — 밀레니엄 난제 시각화`}>
   <SiteHeader showMode={true} />
-  <Fragment set:html={html.replaceAll('__BASE__', base)} />
-  <ProblemNav slug="riemann" html={html} />
+  <Content />
+  <ProblemNav slug="riemann" />
   <script>import '../../viz/riemann';</script>
 </Base>

@@ -2,12 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import ProblemNav from '../../components/ProblemNav.astro';
-import { BASE as base, getProblem } from '../../data/problems';
-import html from '../../fragments/poincare.html?raw';
+import { getProblem } from '../../data/problems';
+import Content from '../../problems/poincare.mdx';
+const p = getProblem('poincare');
 ---
-<Base description={getProblem('poincare').description} title="푸앵카레 추측 — 밀레니엄 난제 시각화">
+<Base description={p.description} title={`${p.title} — 밀레니엄 난제 시각화`}>
   <SiteHeader showMode={true} />
-  <Fragment set:html={html.replaceAll('__BASE__', base)} />
-  <ProblemNav slug="poincare" html={html} />
+  <Content />
+  <ProblemNav slug="poincare" />
   <script>import '../../viz/poincare';</script>
 </Base>

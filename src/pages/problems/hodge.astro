@@ -2,12 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import ProblemNav from '../../components/ProblemNav.astro';
-import { BASE as base, getProblem } from '../../data/problems';
-import html from '../../fragments/hodge.html?raw';
+import { getProblem } from '../../data/problems';
+import Content from '../../problems/hodge.mdx';
+const p = getProblem('hodge');
 ---
-<Base description={getProblem('hodge').description} title="호지 추측 — 밀레니엄 난제 시각화">
+<Base description={p.description} title={`${p.title} — 밀레니엄 난제 시각화`}>
   <SiteHeader showMode={true} />
-  <Fragment set:html={html.replaceAll('__BASE__', base)} />
-  <ProblemNav slug="hodge" html={html} />
+  <Content />
+  <ProblemNav slug="hodge" />
   <script>import '../../viz/hodge';</script>
 </Base>

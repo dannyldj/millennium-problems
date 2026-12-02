@@ -1,0 +1,20 @@
+---
+// 페이지 끝: 이전·다음 문제, 참고 자료(기본 슬롯의 마크다운 목록), 안내 문구.
+import PrevNextNav from '../PrevNextNav.astro';
+import type { Slug } from '../../data/problems';
+
+interface Props { slug: Slug; note: string }
+const { slug, note } = Astro.props;
+---
+<section id="refs" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 48px; display: flex; flex-direction: column; gap: 28px">
+<PrevNextNav slug={slug} />
+<div class="refs" style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 600">참고 자료</h2>
+<slot />
+</div>
+<span style="font-size: 12px; color: var(--colorNeutralForeground3)">{note}</span>
+</section>
+<style>
+  .refs :global(ul) { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; color: var(--colorNeutralForeground2); }
+  .refs :global(a) { color: var(--colorBrandForegroundLink); }
+</style>

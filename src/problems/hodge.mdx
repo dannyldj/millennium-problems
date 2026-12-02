@@ -1,0 +1,178 @@
+import ProblemHero from '../components/page/ProblemHero.astro';
+import Section from '../components/page/Section.astro';
+import Steps from '../components/page/Steps.astro';
+import Step from '../components/page/Step.astro';
+import Formal from '../components/page/Formal.astro';
+import FormulaGrid from '../components/page/FormulaGrid.astro';
+import Formula from '../components/page/Formula.astro';
+import FigureCard from '../components/page/FigureCard.astro';
+import WhyCards from '../components/page/WhyCards.astro';
+import WhyCard from '../components/page/WhyCard.astro';
+import Timeline from '../components/page/Timeline.astro';
+import References from '../components/page/References.astro';
+import Viz from './parts/hodge-viz.mdx';
+import SecAside from './parts/hodge-sec-aside.mdx';
+import SecFigure from './parts/hodge-sec-figure.mdx';
+
+<main>
+
+<ProblemHero
+  title="호지 추측"
+  english="Hodge Conjecture"
+  field="대수기하"
+  facts={[
+    { label: '제기', value: '1950', sub: 'W. 호지' },
+    { label: '클레이 선정', value: '2000', sub: '밀레니엄 문제' },
+    { label: '상태', value: '미해결', sub: '클레이 기준' },
+  ]}
+>
+<Fragment slot="basic">
+
+복잡한 도형의 '구멍 구조' 가운데 특별한 것들은, 모두 다항식으로 그린 단순한 조각들을 조합해 만들 수 있을까요?
+
+</Fragment>
+<Fragment slot="expert">
+
+비특이 사영 복소 대수다양체 위에서, 모든 호지 류는 대수적 사이클 류들의 유리계수 선형결합이다.
+
+</Fragment>
+</ProblemHero>
+
+<Viz />
+
+<Section id="idea-h" title="네 단계로 이해하기" expertTitle="핵심 구조">
+<Steps>
+<Step n={1} title="구멍으로 도형 분류하기" expertTitle="특이 코호몰로지">
+<Fragment slot="basic">
+
+도넛과 머그컵은 구멍이 하나라는 점에서 같습니다. 위상수학은 이런 '구멍 구조'를 코호몰로지라는 도구로 셉니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+$H^k(X, \mathbb{Q})$는 위상 불변량. 사이클의 호몰로지 류와 푸앵카레 쌍대로 대응.
+
+</Fragment>
+</Step>
+<Step n={2} title="다항식으로 만든 도형" expertTitle="호지 분해">
+<Fragment slot="basic">
+
+방정식으로 정의된 도형(대수다양체)에도 구멍 구조가 있고, 복소수 좌표 덕분에 더 섬세하게 나뉩니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+켈러 다양체에서 $H^k(X, \mathbb{C}) = \bigoplus H^{p,q}$, $H^{q,p} = \overline{H^{p,q}}$.
+
+</Fragment>
+</Step>
+<Step n={3} title="특별한 칸" expertTitle="사이클 류 사상">
+<Fragment slot="basic">
+
+그 가운데 '가운데 칸'에 놓이면서 유리수로 표현되는 것들을 호지 류라고 부릅니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+$\mathrm{cl} : Z^p(X) \otimes \mathbb{Q} \to H^{2p}(X, \mathbb{Q})$의 상은 항상 $\mathrm{Hdg}^p(X)$에 포함.
+
+</Fragment>
+</Step>
+<Step n={4} title="질문" expertTitle="추측과 반례">
+<Fragment slot="basic">
+
+이 특별한 류가 모두 도형 안의 다항식 조각에서 온다는 것이 호지 추측입니다. 위상(모양)과 대수(방정식)가 일치하느냐는 질문입니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+추측: $\mathrm{cl}$의 상이 $\mathrm{Hdg}^p$ 전체. 정수 계수 판본은 거짓(아티야–히르체브루흐 1962).
+
+</Fragment>
+</Step>
+</Steps>
+<Formal>
+<FormulaGrid>
+<Formula label="호지 분해">$\displaystyle H^k(X, \mathbb{C}) = \bigoplus_{p+q=k} H^{p,q}(X)$</Formula>
+<Formula label="호지 류">$\displaystyle \mathrm{Hdg}^p(X) = H^{2p}(X, \mathbb{Q}) \cap H^{p,p}(X)$</Formula>
+</FormulaGrid>
+<Formula claim label="호지 추측 (X 비특이 사영 복소 대수다양체)">$\displaystyle \mathrm{Hdg}^p(X) = \mathrm{cl}\left(Z^p(X) \otimes \mathbb{Q}\right)$</Formula>
+</Formal>
+</Section>
+
+<FigureCard id="sec-h" title="어디까지 알려졌나">
+<Fragment slot="basic">
+
+곡선과 곡면, 3차원까지는 이미 추측이 맞다는 것이 증명되었습니다. 처음으로 모르는 칸은 4차원 도형의 가운데입니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+$p = 0, n$은 자명, $p = 1$은 레프셰츠 (1,1) 정리, $p = n - 1$은 강 레프셰츠 정리로 따라옵니다. 첫 미해결 경우는 $n = 4,\ p = 2$.
+
+</Fragment>
+<SecAside slot="aside" />
+<SecFigure slot="figure" />
+</FigureCard>
+
+<Section id="why-h" title="왜 중요한가">
+<WhyCards>
+<WhyCard title="모양과 방정식을 잇는 다리">
+<Fragment slot="basic">
+
+도형의 '모양' 정보만으로 그 안에 숨은 방정식 구조를 알아낼 수 있느냐는, 기하학의 큰 그림에 관한 질문입니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+위상적 불변량(코호몰로지)과 대수적 대상(사이클)의 비교 정리. 성립하면 사이클 연구가 선형대수로 환원됩니다.
+
+</Fragment>
+</WhyCard>
+<WhyCard title="모티브 이론의 기초">
+<Fragment slot="basic">
+
+여러 수학 이론을 하나로 묶으려는 그로텐디크의 구상이 이 추측에 크게 기대고 있습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+그로텐디크의 표준 추측과 모티브 범주의 구성이 호지 추측과 밀접히 얽혀 있습니다.
+
+</Fragment>
+</WhyCard>
+<WhyCard title="수론과의 쌍둥이">
+<Fragment slot="basic">
+
+같은 질문을 소수의 세계로 옮긴 테이트 추측이 있어, 정수론과도 긴밀히 연결됩니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+테이트 추측($\ell$-진 코호몰로지의 갈루아 불변 류)과 평행 구조이며, 아벨 다양체 사례 연구가 서로 오갑니다.
+
+</Fragment>
+</WhyCard>
+</WhyCards>
+</Section>
+
+<Timeline items={[
+  { year: '1924', title: '레프셰츠', desc: '곡면의 (1,1) 정리' },
+  { year: '1941', title: '호지 이론', desc: '조화적분 이론 정립' },
+  { year: '1950', title: '추측 제기', desc: '국제수학자대회 발표', key: true },
+  { year: '1962', title: '아티야–히르체브루흐', desc: '정수 계수 판본 반례' },
+  { year: '1969', title: '그로텐디크', desc: '표준 추측 제안' },
+  { year: '2000', title: '밀레니엄 문제', desc: '클레이 수학연구소 선정', key: true },
+  { year: '현재', title: '미해결', desc: '클레이 수학연구소 기준' },
+]} />
+
+<References slug="hodge" note="도형 그림은 개념 설명용 스케치이며, 호지 수와 알려진 경우 표는 문헌의 결과를 옮긴 것입니다.">
+
+- [Clay Mathematics Institute — Hodge Conjecture](https://www.claymath.org/millennium/hodge-conjecture/) (문제 진술·상태 기준)
+- P. Deligne, "The Hodge Conjecture", 클레이 공식 문제 설명
+- W. V. D. Hodge (1950), "The topological invariants of algebraic varieties", ICM
+- C. Voisin, *Hodge Theory and Complex Algebraic Geometry*
+
+</References>
+
+</main>

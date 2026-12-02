@@ -1,0 +1,11 @@
+---
+// 본문 구역. 제목이 교양/전문에서 다르면 expertTitle을 준다(제목 요소와 id는 하나).
+interface Props { id: string; title: string; expertTitle?: string }
+const { id, title, expertTitle } = Astro.props;
+---
+<section aria-labelledby={id} style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<h2 id={id} style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">{expertTitle
+  ? <><m-basic>{title}</m-basic><m-expert>{expertTitle}</m-expert></>
+  : title}</h2>
+<slot />
+</section>

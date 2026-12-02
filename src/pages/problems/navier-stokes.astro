@@ -2,12 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import ProblemNav from '../../components/ProblemNav.astro';
-import { BASE as base, getProblem } from '../../data/problems';
-import html from '../../fragments/navier-stokes.html?raw';
+import { getProblem } from '../../data/problems';
+import Content from '../../problems/navier-stokes.mdx';
+const p = getProblem('navier-stokes');
 ---
-<Base description={getProblem('navier-stokes').description} title="나비에–스토크스 방정식 — 밀레니엄 난제 시각화">
+<Base description={p.description} title={`${p.title} — 밀레니엄 난제 시각화`}>
   <SiteHeader showMode={true} />
-  <Fragment set:html={html.replaceAll('__BASE__', base)} />
-  <ProblemNav slug="navier-stokes" html={html} />
+  <Content />
+  <ProblemNav slug="navier-stokes" />
   <script>import '../../viz/navier-stokes';</script>
 </Base>

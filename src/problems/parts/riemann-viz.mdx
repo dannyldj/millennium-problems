@@ -1,0 +1,121 @@
+<section aria-labelledby="viz-h" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px">
+<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; box-shadow: var(--shadow4); display: flex; flex-direction: column">
+<div style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--colorNeutralStroke2)">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 id="viz-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">영점 지도</h2>
+<m-basic><span style="color: var(--colorNeutralForeground3)">제타 함수가 0이 되는 곳을 복소평면 위에 찍었습니다</span></m-basic>
+<m-expert><span style="color: var(--colorNeutralForeground3)">0 ≤ t ≤ <span id="rz-sub-t">50</span> 구간의 영점 <span id="rz-sub-n">10</span>개와 Hardy Z-함수</span></m-expert>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center">
+<fluent-field label-position="before" style="width: 260px">
+<label slot="label">높이 t 범위: 0 – 50</label>
+<fluent-slider slot="input" min="10" max="100" step="10" value="50" size="small"></fluent-slider>
+</fluent-field>
+<fluent-field label-position="after">
+<label slot="label">자명한 영점</label>
+<fluent-switch slot="input" checked></fluent-switch>
+</fluent-field>
+<fluent-button appearance="primary">
+<svg slot="start" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M6 4.6v10.8c0 .8.9 1.2 1.5.8l8.1-5.4c.6-.4.6-1.2 0-1.6L7.5 3.8C6.9 3.4 6 3.8 6 4.6Z"></path></svg>
+{'영점 하나씩 보기'}
+</fluent-button>
+</div>
+</div>
+<div style="padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<figure style="margin: 0; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">복소평면 <span style="font-weight: 400">$s = \sigma + it$</span></figcaption>
+<svg id="rz-svg-c" viewBox="0 0 400 490" style="width: 100%; height: auto; display: block" role="img" aria-label="복소평면 위 리만 제타 함수의 영점. 비자명 영점 10개가 모두 Re(s)=1/2 직선 위에 있고, 자명한 영점은 음의 짝수 -2, -4에 있다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
+<g id="rz-c-grid" stroke="var(--colorNeutralStroke3)" stroke-width="1">
+<line x1="40" y1="364" x2="380" y2="364"></line><line x1="40" y1="278" x2="380" y2="278"></line><line x1="40" y1="192" x2="380" y2="192"></line><line x1="40" y1="106" x2="380" y2="106"></line><line x1="40" y1="20" x2="380" y2="20"></line>
+</g>
+<rect x="275.4" y="20" width="52.3" height="430" fill="var(--colorBrandBackground2)"></rect>
+<g id="rz-c-zl" stroke="var(--colorBrandStroke2)" stroke-width="1" stroke-dasharray="2 3">
+<line x1="40" y1="328.4" x2="380" y2="328.4"></line><line x1="40" y1="269.2" x2="380" y2="269.2"></line><line x1="40" y1="234.9" x2="380" y2="234.9"></line><line x1="40" y1="188.3" x2="380" y2="188.3"></line><line x1="40" y1="166.8" x2="380" y2="166.8"></line><line x1="40" y1="126.8" x2="380" y2="126.8"></line><line x1="40" y1="98.1" x2="380" y2="98.1"></line><line x1="40" y1="77.4" x2="380" y2="77.4"></line><line x1="40" y1="37.2" x2="380" y2="37.2"></line><line x1="40" y1="21.9" x2="380" y2="21.9"></line>
+</g>
+<line x1="40" y1="450" x2="384" y2="450" stroke="var(--colorNeutralForeground3)" stroke-width="1.5"></line>
+<line x1="275.4" y1="454" x2="275.4" y2="12" stroke="var(--colorNeutralForeground3)" stroke-width="1.5"></line>
+<line x1="301.5" y1="450" x2="301.5" y2="14" stroke="var(--colorBrandForeground1)" stroke-width="2" stroke-dasharray="6 4"></line>
+<g id="rz-c-dots" fill="var(--colorBrandForeground1)">
+<circle cx="301.5" cy="328.4" r="5.5"></circle><circle cx="301.5" cy="269.2" r="5.5"></circle><circle cx="301.5" cy="234.9" r="5.5"></circle><circle cx="301.5" cy="188.3" r="5.5"></circle><circle cx="301.5" cy="166.8" r="5.5"></circle><circle cx="301.5" cy="126.8" r="5.5"></circle><circle cx="301.5" cy="98.1" r="5.5"></circle><circle cx="301.5" cy="77.4" r="5.5"></circle><circle cx="301.5" cy="37.2" r="5.5"></circle><circle cx="301.5" cy="21.9" r="5.5"></circle>
+</g>
+<g id="rz-c-triv" fill="var(--colorNeutralBackground1)" stroke="var(--colorNeutralForeground2)" stroke-width="2">
+<circle cx="170.8" cy="450" r="5.5"></circle><circle cx="66.2" cy="450" r="5.5"></circle>
+</g>
+<path d="M322.7 445 L332.7 455 M332.7 445 L322.7 455" stroke="var(--colorNeutralForeground1)" stroke-width="2"></path>
+<g font-size="11" fill="var(--colorNeutralForeground3)" text-anchor="middle">
+<text x="66.2" y="470">−4</text><text x="170.8" y="470">−2</text><text x="275.4" y="470">0</text><text x="301.5" y="484" fill="var(--colorBrandForeground1)" font-weight="600">½</text><text x="327.7" y="470">1</text>
+</g>
+<g id="rz-c-yt" font-size="11" fill="var(--colorNeutralForeground3)" text-anchor="end">
+<text x="268" y="368">10</text><text x="268" y="282">20</text><text x="268" y="196">30</text><text x="268" y="110">40</text><text x="268" y="24">50</text>
+</g>
+<text x="388" y="446" font-size="12" fill="var(--colorNeutralForeground2)" text-anchor="end" font-style="italic">σ</text>
+<text x="282" y="12" font-size="12" fill="var(--colorNeutralForeground2)" font-style="italic">t</text>
+<g class="m-basic">
+<g font-size="12" fill="var(--colorNeutralForeground2)">
+<text data-rz-triv x="118.5" y="432" text-anchor="middle">자명한 영점</text>
+<text x="340" y="436" text-anchor="start" font-size="11">극</text>
+<text x="56" y="150" fill="var(--colorBrandForeground1)" font-weight="600">모든 영점이</text>
+<text x="56" y="168" fill="var(--colorBrandForeground1)" font-weight="600">이 한 줄 위에 있을까?</text>
+</g>
+<path d="M200 162 C236 162 262 166 294 178" fill="none" stroke="var(--colorBrandForeground1)" stroke-width="1.5"></path>
+<path d="M286 172 L295 178 L285 182" fill="none" stroke="var(--colorBrandForeground1)" stroke-width="1.5"></path>
+</g>
+<g class="m-expert">
+<g font-size="11" fill="var(--colorNeutralForeground2)">
+<text data-rz-triv x="118.5" y="432" text-anchor="middle">자명한 영점 s = −2n</text>
+<text x="340" y="436" text-anchor="start">극 s = 1</text>
+<text x="230" y="60" text-anchor="end" fill="var(--colorBrandForeground1)" font-weight="600">Re(s) = ½</text>
+<text x="230" y="76" text-anchor="end">임계 띠 0 &lt; Re(s) &lt; 1</text>
+</g>
+<g id="rz-c-gl" font-size="10" fill="var(--colorBrandForeground1)" font-style="italic"><text x="334" y="331.9">γ₁</text><text x="334" y="272.7">γ₂</text><text x="334" y="238.4">γ₃</text><text x="334" y="191.8">γ₄</text><text x="334" y="170.3">γ₅</text><text x="334" y="130.3">γ₆</text><text x="334" y="101.6">γ₇</text><text x="334" y="80.9">γ₈</text><text x="334" y="40.7">γ₉</text><text x="334" y="25.4">γ₁₀</text></g>
+</g>
+</svg>
+</figure>
+<figure style="margin: 0; flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<m-basic><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">임계선을 따라 올라가며 잰 함수 값</figcaption></m-basic>
+<m-expert><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">Hardy <span style="font-weight: 400">$Z(t)$</span>, <span style="font-weight: 400">$|Z(t)| = |\zeta(1/2 + it)|$</span></figcaption></m-expert>
+<svg id="rz-svg-z" viewBox="0 0 300 490" style="width: 100%; height: auto; display: block" role="img" aria-label="t가 0에서 50까지 증가할 때 Z(t)의 그래프. 곡선이 0을 지나는 높이가 왼쪽 영점의 높이와 일치한다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
+<g id="rz-z-grid" stroke="var(--colorNeutralStroke3)" stroke-width="1">
+<line x1="20" y1="364" x2="280" y2="364"></line><line x1="20" y1="278" x2="280" y2="278"></line><line x1="20" y1="192" x2="280" y2="192"></line><line x1="20" y1="106" x2="280" y2="106"></line><line x1="20" y1="20" x2="280" y2="20"></line>
+</g>
+<g id="rz-z-zl" stroke="var(--colorBrandStroke2)" stroke-width="1" stroke-dasharray="2 3">
+<line x1="20" y1="328.4" x2="280" y2="328.4"></line><line x1="20" y1="269.2" x2="280" y2="269.2"></line><line x1="20" y1="234.9" x2="280" y2="234.9"></line><line x1="20" y1="188.3" x2="280" y2="188.3"></line><line x1="20" y1="166.8" x2="280" y2="166.8"></line><line x1="20" y1="126.8" x2="280" y2="126.8"></line><line x1="20" y1="98.1" x2="280" y2="98.1"></line><line x1="20" y1="77.4" x2="280" y2="77.4"></line><line x1="20" y1="37.2" x2="280" y2="37.2"></line><line x1="20" y1="21.9" x2="280" y2="21.9"></line>
+</g>
+<line x1="150" y1="454" x2="150" y2="14" stroke="var(--colorNeutralForeground3)" stroke-width="1.5"></line>
+<line x1="20" y1="450" x2="280" y2="450" stroke="var(--colorNeutralForeground3)" stroke-width="1"></line>
+<path id="rz-z-path" d="M102.5,450.0 L103.4,449.1 L105.7,448.3 L108.8,447.4 L112.2,446.6 L115.4,445.7 L118.2,444.8 L120.7,444.0 L122.8,443.1 L124.6,442.3 L126.1,441.4 L127.3,440.5 L128.4,439.7 L129.3,438.8 L130.0,438.0 L130.6,437.1 L131.2,436.2 L131.6,435.4 L132.0,434.5 L132.2,433.7 L132.5,432.8 L132.6,431.9 L132.8,431.1 L132.8,430.2 L132.9,429.4 L132.9,428.5 L132.9,427.6 L132.8,426.8 L132.7,425.9 L132.6,425.1 L132.5,424.2 L132.3,423.3 L132.2,422.5 L132.0,421.6 L131.7,420.8 L131.5,419.9 L131.3,419.0 L131.0,418.2 L130.7,417.3 L130.4,416.5 L130.1,415.6 L129.7,414.7 L129.4,413.9 L129.0,413.0 L128.6,412.2 L128.2,411.3 L127.8,410.4 L127.4,409.6 L126.9,408.7 L126.5,407.9 L126.0,407.0 L125.5,406.1 L125.0,405.3 L124.5,404.4 L124.0,403.6 L123.4,402.7 L122.9,401.8 L122.4,401.0 L121.8,400.1 L121.2,399.3 L120.6,398.4 L120.0,397.5 L119.4,396.7 L118.8,395.8 L118.2,395.0 L117.6,394.1 L117.0,393.2 L116.3,392.4 L115.7,391.5 L115.0,390.7 L114.4,389.8 L113.7,388.9 L113.1,388.1 L112.4,387.2 L111.8,386.4 L111.2,385.5 L110.5,384.6 L109.9,383.8 L109.2,382.9 L108.6,382.1 L108.0,381.2 L107.4,380.3 L106.8,379.5 L106.2,378.6 L105.6,377.8 L105.1,376.9 L104.5,376.0 L104.0,375.2 L103.5,374.3 L103.0,373.5 L102.5,372.6 L102.1,371.7 L101.7,370.9 L101.3,370.0 L101.0,369.2 L100.7,368.3 L100.4,367.4 L100.1,366.6 L99.9,365.7 L99.8,364.9 L99.7,364.0 L99.6,363.1 L99.5,362.3 L99.6,361.4 L99.6,360.6 L99.8,359.7 L99.9,358.8 L100.2,358.0 L100.5,357.1 L100.8,356.3 L101.2,355.4 L101.7,354.5 L102.2,353.7 L102.8,352.8 L103.5,352.0 L104.3,351.1 L105.1,350.2 L106.0,349.4 L106.9,348.5 L107.9,347.7 L109.1,346.8 L110.2,345.9 L111.5,345.1 L112.8,344.2 L114.2,343.4 L115.7,342.5 L117.3,341.6 L118.9,340.8 L120.6,339.9 L122.4,339.1 L124.3,338.2 L126.2,337.3 L128.2,336.5 L130.3,335.6 L132.4,334.8 L134.6,333.9 L136.9,333.0 L139.2,332.2 L141.6,331.3 L144.1,330.5 L146.6,329.6 L149.1,328.7 L151.7,327.9 L154.3,327.0 L157.0,326.2 L159.7,325.3 L162.4,324.4 L165.1,323.6 L167.9,322.7 L170.6,321.9 L173.4,321.0 L176.2,320.1 L178.9,319.3 L181.7,318.4 L184.4,317.6 L187.1,316.7 L189.8,315.8 L192.4,315.0 L195.0,314.1 L197.5,313.3 L199.9,312.4 L202.3,311.5 L204.6,310.7 L206.9,309.8 L209.0,309.0 L211.1,308.1 L213.0,307.2 L214.9,306.4 L216.6,305.5 L218.2,304.7 L219.6,303.8 L221.0,302.9 L222.2,302.1 L223.2,301.2 L224.1,300.4 L224.8,299.5 L225.4,298.6 L225.8,297.8 L226.0,296.9 L226.1,296.1 L225.9,295.2 L225.6,294.3 L225.2,293.5 L224.5,292.6 L223.7,291.8 L222.6,290.9 L221.4,290.0 L220.0,289.2 L218.5,288.3 L216.7,287.5 L214.8,286.6 L212.7,285.7 L210.5,284.9 L208.1,284.0 L205.5,283.2 L202.8,282.3 L199.9,281.4 L197.0,280.6 L193.9,279.7 L190.6,278.9 L187.3,278.0 L183.9,277.1 L180.4,276.3 L176.8,275.4 L173.2,274.6 L169.5,273.7 L165.8,272.8 L162.0,272.0 L158.3,271.1 L154.5,270.3 L150.8,269.4 L147.1,268.5 L143.5,267.7 L139.9,266.8 L136.4,266.0 L133.1,265.1 L129.8,264.2 L126.6,263.4 L123.6,262.5 L120.7,261.7 L118.0,260.8 L115.5,259.9 L113.2,259.1 L111.0,258.2 L109.1,257.4 L107.4,256.5 L106.0,255.6 L104.8,254.8 L103.8,253.9 L103.1,253.1 L102.7,252.2 L102.6,251.3 L102.7,250.5 L103.1,249.6 L103.8,248.8 L104.8,247.9 L106.0,247.0 L107.5,246.2 L109.3,245.3 L111.4,244.5 L113.8,243.6 L116.4,242.7 L119.2,241.9 L122.3,241.0 L125.6,240.2 L129.1,239.3 L132.9,238.4 L136.8,237.6 L140.9,236.7 L145.1,235.9 L149.5,235.0 L154.0,234.1 L158.6,233.3 L163.3,232.4 L168.0,231.6 L172.8,230.7 L177.6,229.8 L182.3,229.0 L187.1,228.1 L191.8,227.3 L196.4,226.4 L200.8,225.5 L205.2,224.7 L209.4,223.8 L213.5,223.0 L217.4,222.1 L221.0,221.2 L224.4,220.4 L227.6,219.5 L230.5,218.7 L233.2,217.8 L235.5,216.9 L237.5,216.1 L239.2,215.2 L240.5,214.4 L241.5,213.5 L242.2,212.6 L242.5,211.8 L242.5,210.9 L242.1,210.1 L241.3,209.2 L240.2,208.3 L238.7,207.5 L236.9,206.6 L234.7,205.8 L232.2,204.9 L229.5,204.0 L226.4,203.2 L223.0,202.3 L219.4,201.5 L215.5,200.6 L211.5,199.7 L207.2,198.9 L202.8,198.0 L198.2,197.2 L193.5,196.3 L188.7,195.4 L183.9,194.6 L179.0,193.7 L174.2,192.9 L169.4,192.0 L164.6,191.1 L160.0,190.3 L155.4,189.4 L151.1,188.6 L146.9,187.7 L142.9,186.8 L139.2,186.0 L135.7,185.1 L132.5,184.3 L129.7,183.4 L127.1,182.5 L125.0,181.7 L123.2,180.8 L121.8,180.0 L120.7,179.1 L120.1,178.2 L119.9,177.4 L120.1,176.5 L120.8,175.7 L121.8,174.8 L123.3,173.9 L125.2,173.1 L127.4,172.2 L130.1,171.4 L133.1,170.5 L136.5,169.6 L140.2,168.8 L144.2,167.9 L148.4,167.1 L153.0,166.2 L157.7,165.3 L162.6,164.5 L167.7,163.6 L172.9,162.8 L178.2,161.9 L183.6,161.0 L188.9,160.2 L194.2,159.3 L199.4,158.5 L204.6,157.6 L209.5,156.7 L214.3,155.9 L218.9,155.0 L223.2,154.2 L227.2,153.3 L230.9,152.4 L234.3,151.6 L237.2,150.7 L239.8,149.9 L241.9,149.0 L243.5,148.1 L244.7,147.3 L245.4,146.4 L245.6,145.6 L245.3,144.7 L244.5,143.8 L243.3,143.0 L241.5,142.1 L239.2,141.3 L236.4,140.4 L233.2,139.5 L229.5,138.7 L225.4,137.8 L221.0,137.0 L216.1,136.1 L210.9,135.2 L205.4,134.4 L199.7,133.5 L193.7,132.7 L187.5,131.8 L181.2,130.9 L174.8,130.1 L168.3,129.2 L161.9,128.4 L155.5,127.5 L149.1,126.6 L142.9,125.8 L136.9,124.9 L131.1,124.1 L125.6,123.2 L120.3,122.3 L115.4,121.5 L110.9,120.6 L106.8,119.8 L103.1,118.9 L99.8,118.0 L97.1,117.2 L94.9,116.3 L93.1,115.5 L91.9,114.6 L91.2,113.7 L91.1,112.9 L91.5,112.0 L92.4,111.2 L93.7,110.3 L95.6,109.4 L98.0,108.6 L100.7,107.7 L103.9,106.9 L107.5,106.0 L111.3,105.1 L115.5,104.3 L120.0,103.4 L124.6,102.6 L129.4,101.7 L134.3,100.8 L139.2,100.0 L144.2,99.1 L149.1,98.3 L153.9,97.4 L158.5,96.5 L163.0,95.7 L167.2,94.8 L171.1,94.0 L174.6,93.1 L177.8,92.2 L180.5,91.4 L182.8,90.5 L184.6,89.7 L185.8,88.8 L186.5,87.9 L186.7,87.1 L186.3,86.2 L185.3,85.4 L183.7,84.5 L181.5,83.6 L178.8,82.8 L175.5,81.9 L171.7,81.1 L167.4,80.2 L162.5,79.3 L157.3,78.5 L151.6,77.6 L145.6,76.8 L139.2,75.9 L132.6,75.0 L125.8,74.2 L118.8,73.3 L111.7,72.5 L104.5,71.6 L97.4,70.7 L90.4,69.9 L83.5,69.0 L76.9,68.2 L70.4,67.3 L64.3,66.4 L58.6,65.6 L53.3,64.7 L48.5,63.9 L44.2,63.0 L40.4,62.1 L37.2,61.3 L34.7,60.4 L32.8,59.6 L31.5,58.7 L30.9,57.8 L31.0,57.0 L31.8,56.1 L33.2,55.3 L35.3,54.4 L38.1,53.5 L41.4,52.7 L45.3,51.8 L49.8,51.0 L54.7,50.1 L60.1,49.2 L65.9,48.4 L72.1,47.5 L78.5,46.7 L85.2,45.8 L92.0,44.9 L98.9,44.1 L105.8,43.2 L112.7,42.4 L119.5,41.5 L126.2,40.6 L132.6,39.8 L138.7,38.9 L144.4,38.1 L149.7,37.2 L154.6,36.3 L159.0,35.5 L162.8,34.6 L166.1,33.8 L168.8,32.9 L170.8,32.0 L172.3,31.2 L173.0,30.3 L173.2,29.5 L172.6,28.6 L171.5,27.7 L169.8,26.9 L167.5,26.0 L164.6,25.2 L161.3,24.3 L157.5,23.4 L153.3,22.6 L148.8,21.7 L144.0,20.9 L138.9,20.0" fill="none" stroke="var(--colorBrandForeground1)" stroke-width="2" stroke-linejoin="round"></path>
+<g id="rz-z-dots" fill="var(--colorBrandForeground1)">
+<circle cx="150" cy="328.4" r="3.5"></circle><circle cx="150" cy="269.2" r="3.5"></circle><circle cx="150" cy="234.9" r="3.5"></circle><circle cx="150" cy="188.3" r="3.5"></circle><circle cx="150" cy="166.8" r="3.5"></circle><circle cx="150" cy="126.8" r="3.5"></circle><circle cx="150" cy="98.1" r="3.5"></circle><circle cx="150" cy="77.4" r="3.5"></circle><circle cx="150" cy="37.2" r="3.5"></circle><circle cx="150" cy="21.9" r="3.5"></circle>
+</g>
+<g font-size="11" fill="var(--colorNeutralForeground3)" text-anchor="middle">
+<text x="20" y="470">−4</text><text x="150" y="470">0</text><text x="280" y="470">+4</text>
+</g>
+<g class="m-basic">
+<text x="158" y="484" font-size="11" fill="var(--colorNeutralForeground2)">0을 지나는 곳 = 영점</text>
+</g>
+</svg>
+</figure>
+<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<m-basic>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="6" fill="var(--colorBrandForeground1)"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">비자명 영점</span><span style="color: var(--colorNeutralForeground2)">지금까지 컴퓨터로 확인한 10조 개가 넘는 영점이 모두 점선 위에 있었습니다. 하지만 '모두'라는 증명은 아직 없습니다.</span></div></div>
+<div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">자명한 영점</span><span style="color: var(--colorNeutralForeground2)">−2, −4, −6 … 처럼 음의 짝수에 있는, 이미 다 밝혀진 영점입니다.</span></div></div>
+<div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="2" y="2" width="12" height="12" rx="2" fill="var(--colorBrandBackground2)" stroke="var(--colorBrandStroke2)"></rect></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">임계 띠</span><span style="color: var(--colorNeutralForeground2)">흥미로운 영점이 모두 이 좁은 띠 안에 있다는 것까지는 증명됐습니다. 문제는 띠 한가운데 선 위에 '정확히' 있느냐입니다.</span></div></div>
+</div>
+</m-basic>
+<m-expert>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-weight: 600">처음 10개 영점 <span style="font-weight: 400">$\rho_n = 1/2 + i\gamma_n$</span></span>
+<table style="border-collapse: collapse; font-size: 13px; width: 100%">
+<thead><tr><th scope="col" style="text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke1); font-weight: 600; color: var(--colorNeutralForeground2)">n</th><th scope="col" style="text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke1); font-weight: 600; color: var(--colorNeutralForeground2)">γ<sub>n</sub></th></tr></thead>
+<tbody style="font-family: Consolas, 'Courier New', monospace">
+<tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">1</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">14.1347</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">2</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">21.0220</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">3</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">25.0109</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">4</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">30.4249</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">5</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">32.9351</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">6</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">37.5862</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">7</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">40.9187</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">8</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">43.3271</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">9</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">48.0052</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">10</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">49.7738</td></tr>
+</tbody>
+</table>
+<span style="font-size: 12px; line-height: 16px; color: var(--colorNeutralForeground3)">Z(t) = e<sup>iθ(t)</sup> ζ(½ + it)는 실숫값 함수이므로, 부호가 바뀌는 지점이 곧 임계선 위의 영점입니다. 처음 10<sup>13</sup>개 영점이 임계선 위에 있음이 계산으로 확인되었습니다(2004).</span>
+</div>
+</m-expert>
+</aside>
+</div>
+</div>
+</section>

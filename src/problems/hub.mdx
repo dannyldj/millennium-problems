@@ -1,0 +1,77 @@
+import HubHero from '../components/hub/HubHero.astro';
+import ProblemList from '../components/hub/ProblemList.astro';
+import ProblemCard from '../components/hub/ProblemCard.astro';
+import HubTimeline from '../components/hub/HubTimeline.astro';
+import HubFooter from '../components/hub/HubFooter.astro';
+
+<main>
+
+<HubHero>
+
+2000년 5월 24일, 클레이 수학연구소는 수학의 대표적인 미해결 문제 일곱 개를 선정하고 각 문제에 100만 달러의 상금을 걸었습니다. 각 문제의 내용과 현재 상태를 시각화와 함께 정리했습니다.
+
+</HubHero>
+
+<ProblemList>
+
+<ProblemCard slug="bsd" field="정수론" english="Birch and Swinnerton-Dyer Conjecture" origin="기원 1965 · 버치, 스위너턴다이어">
+
+타원곡선 위 유리점들이 이루는 군의 크기(랭크)와 L-함수가 $s = 1$에서 보이는 거동 사이의 관계를 다룹니다.
+
+</ProblemCard>
+
+<ProblemCard slug="hodge" field="대수기하" english="Hodge Conjecture" origin="기원 1950 · 윌리엄 호지">
+
+복소 대수다양체의 특정 코호몰로지 류가 모두 대수적 사이클로 표현되는지를 묻습니다.
+
+</ProblemCard>
+
+<ProblemCard slug="navier-stokes" field="편미분방정식" english="Navier–Stokes Existence and Smoothness" origin="기원 1934 · 장 르레">
+
+3차원 유체의 운동을 기술하는 방정식이 언제나 매끄러운 전역 해를 갖는지를 묻습니다.
+
+</ProblemCard>
+
+<ProblemCard slug="p-vs-np" field="계산복잡도" english="P vs NP Problem" origin="기원 1971 · 스티븐 쿡">
+
+빠르게 검증할 수 있는 문제가 모두 빠르게 풀 수 있는 문제인지, 즉 $\mathrm{P} = \mathrm{NP}$인지를 묻습니다.
+
+</ProblemCard>
+
+<ProblemCard slug="poincare" field="위상수학" english="Poincaré Conjecture" origin="기원 1904 · 해결 2003 페렐만" solved>
+
+단일연결인 닫힌 3차원 다양체가 3차원 구면과 같은지를 묻습니다. 2003년 페렐만이 증명했습니다.
+
+</ProblemCard>
+
+<ProblemCard slug="riemann" field="해석적 정수론" english="Riemann Hypothesis" origin="기원 1859 · 베른하르트 리만">
+
+리만 제타 함수의 비자명 영점이 모두 실수부가 $1/2$인 직선 위에 있는지를 묻습니다.
+
+</ProblemCard>
+
+<ProblemCard slug="yang-mills" field="수리물리" english="Yang–Mills Existence and Mass Gap" origin="기원 1954 · 양전닝, 로버트 밀스">
+
+양자 양–밀스 이론이 수학적으로 존재하며 양의 질량 간극을 갖는지를 묻습니다.
+
+</ProblemCard>
+
+</ProblemList>
+
+<HubTimeline items={[
+  { date: '2000. 5. 24', title: '파리에서 7문제 발표', desc: '클레이 수학연구소, 문제당 상금 100만 달러', tone: 'brand' },
+  { date: '2002 – 2003', title: '페렐만의 논문 세 편', desc: '리치 흐름으로 푸앵카레 추측 증명을 arXiv에 공개' },
+  { date: '2006', title: '필즈상 수상 거부', desc: '증명 검증이 학계에서 마무리되던 해' },
+  { date: '2010. 3', title: '첫 밀레니엄 상 수여', desc: '연구소가 해결을 공식 인정, 페렐만은 상금 거절', tone: 'success' },
+  { date: '현재', title: '6문제 미해결', desc: '연구소 공식 목록 기준' },
+]} />
+
+<HubFooter>
+
+문제 진술·상금·해결 상태는 클레이 수학연구소(claymath.org) 공식 자료를 따릅니다.
+
+시각화는 개념을 돕기 위한 그림이며, 증명이나 반례가 아닙니다.
+
+</HubFooter>
+
+</main>

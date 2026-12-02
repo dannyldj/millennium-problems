@@ -1,0 +1,177 @@
+import ProblemHero from '../components/page/ProblemHero.astro';
+import Section from '../components/page/Section.astro';
+import Steps from '../components/page/Steps.astro';
+import Step from '../components/page/Step.astro';
+import Formal from '../components/page/Formal.astro';
+import FormulaGrid from '../components/page/FormulaGrid.astro';
+import Formula from '../components/page/Formula.astro';
+import FigureCard from '../components/page/FigureCard.astro';
+import WhyCards from '../components/page/WhyCards.astro';
+import WhyCard from '../components/page/WhyCard.astro';
+import Timeline from '../components/page/Timeline.astro';
+import References from '../components/page/References.astro';
+import Viz from './parts/navier-stokes-viz.mdx';
+import SecFigure from './parts/navier-stokes-sec-figure.mdx';
+
+<main>
+
+<ProblemHero
+  title="나비에–스토크스 방정식"
+  english="Navier–Stokes Existence and Smoothness"
+  field="편미분방정식"
+  facts={[
+    { label: '제기', value: '1934', sub: 'J. 르레' },
+    { label: '클레이 선정', value: '2000', sub: '밀레니엄 문제' },
+    { label: '상태', value: '미해결', sub: '클레이 기준' },
+  ]}
+>
+<Fragment slot="basic">
+
+물과 공기의 흐름을 설명하는 방정식은 200년 가까이 쓰여 왔습니다. 그런데 3차원에서 이 방정식의 해가 언제나 매끄럽게 존재하는지는 아직 아무도 증명하지 못했습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+$\mathbb{R}^3$(또는 주기적 영역)에서 매끄럽고 충분히 빨리 감소하는 초기 속도장에 대해, 비압축성 나비에–스토크스 방정식의 전역적 매끄러운 해가 존재하는가, 혹은 유한 시간에 폭발하는가.
+
+</Fragment>
+</ProblemHero>
+
+<Viz />
+
+<Section id="idea-h" title="네 단계로 이해하기" expertTitle="핵심 구조">
+<Steps>
+<Step n={1} title="유체에 뉴턴 법칙을" expertTitle="방정식">
+<Fragment slot="basic">
+
+물 한 방울에도 '힘 = 질량 × 가속도'를 적용하고, 물의 양이 보존된다는 조건을 더하면 이 방정식이 됩니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+$\partial_t u + (u \cdot \nabla) u = -\nabla p + \nu \Delta u$, $\nabla \cdot u = 0$. 비선형 항 $(u \cdot \nabla) u$가 모든 어려움의 근원.
+
+</Fragment>
+</Step>
+<Step n={2} title="끈적임과 소용돌이" expertTitle="에너지 부등식">
+<Fragment slot="basic">
+
+점성은 흐름을 매끄럽게 펴고, 소용돌이는 흐름을 꼬고 늘립니다. 둘의 줄다리기가 흐름의 모양을 결정합니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+$\tfrac12 \|u(t)\|^2 + \nu \int_0^t \|\nabla u\|^2 \le \tfrac12 \|u_0\|^2$. 에너지는 유계이지만 정칙성을 보장하기엔 약함.
+
+</Fragment>
+</Step>
+<Step n={3} title="2차원은 안전" expertTitle="약해와 부분 정칙성">
+<Fragment slot="basic">
+
+평면 위 흐름에서는 해가 언제나 매끄럽게 유지된다는 것이 이미 증명되었습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+르레–호프 약해는 전역 존재. 유일성과 매끄러움은 미해결. CKN: 특이점 집합의 1차원 포물 하우스도르프 측도는 0.
+
+</Fragment>
+</Step>
+<Step n={4} title="3차원의 문제" expertTitle="초임계성">
+<Fragment slot="basic">
+
+3차원에서는 소용돌이가 스스로 늘어나며 점점 세질 수 있습니다. 이것이 유한한 시간 안에 무한대가 될 수 있는지가 질문입니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+스케일링 $u_\lambda(x, t) = \lambda u(\lambda x, \lambda^2 t)$ 아래 에너지는 초임계. 2016년 타오는 평균화된 방정식에서 폭발을 구성.
+
+</Fragment>
+</Step>
+</Steps>
+<Formal>
+<FormulaGrid>
+<Formula label="방정식 (x ∈ ℝ³, t ≥ 0)">$\displaystyle \partial_t u + (u \cdot \nabla) u = \nu \Delta u - \nabla p + f,\quad \nabla \cdot u = 0$</Formula>
+<Formula label="물리적으로 타당한 해">$\displaystyle u, p \in C^\infty(\mathbb{R}^3 \times [0, \infty)),\allowbreak\quad \int |u(x, t)|^2\, dx \lt C$</Formula>
+</FormulaGrid>
+<Formula claim label="클레이 진술 (A)">$\nu \gt 0,\ f = 0$, 매끄럽고 빠르게 감소하는 $u_0$에 대해 위의 해가 존재함을 보여라 — 또는 (C) 폭발 예를 제시하라</Formula>
+</Formal>
+</Section>
+
+<FigureCard id="sec-h" title="무엇이 알려져 있나">
+<Fragment slot="basic">
+
+조건을 조금씩 약하게 하면 증명된 결과가 많습니다. 빠진 것은 마지막 줄, 3차원의 일반적인 경우 하나입니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+표의 위 다섯 줄은 확립된 결과입니다. 클레이 문제는 마지막 줄의 긍정(A·B) 또는 부정(C·D)을 요구합니다.
+
+</Fragment>
+<SecFigure slot="figure" />
+</FigureCard>
+
+<Section id="why-h" title="왜 중요한가">
+<WhyCards>
+<WhyCard title="세상을 계산하는 방정식">
+<Fragment slot="basic">
+
+날씨 예보, 비행기 설계, 혈액 흐름 시뮬레이션이 모두 이 방정식을 풀어서 이루어집니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+CFD 전반의 지배 방정식. 이론적 정칙성은 수치 해법의 수렴성·신뢰성 분석의 출발점입니다.
+
+</Fragment>
+</WhyCard>
+<WhyCard title="난류의 수수께끼">
+<Fragment slot="basic">
+
+소용돌이가 겹겹이 쪼개지는 난류는 물리학의 오랜 미해결 문제이고, 이 질문은 그 수학적 핵심과 닿아 있습니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+폭발 가능성은 에너지 캐스케이드와 소산 구조의 이해와 직결됩니다.
+
+</Fragment>
+</WhyCard>
+<WhyCard title="모델의 한계">
+<Fragment slot="basic">
+
+만약 해가 폭발한다면, 이 방정식이 어느 순간 물리 현상을 제대로 설명하지 못한다는 뜻이 됩니다.
+
+</Fragment>
+<Fragment slot="expert">
+
+폭발은 연속체 가정의 한계를 시사하며, 정칙성은 모델의 수학적 완결성을 보장합니다.
+
+</Fragment>
+</WhyCard>
+</WhyCards>
+</Section>
+
+<Timeline items={[
+  { year: '1822', title: '나비에', desc: '점성 유체 방정식 유도' },
+  { year: '1845', title: '스토크스', desc: '현대적 형태로 정리' },
+  { year: '1934', title: '르레', desc: '약해의 존재 증명', key: true },
+  { year: '1951', title: '호프', desc: '유계 영역으로 확장' },
+  { year: '1982', title: 'CKN', desc: '부분 정칙성 정리' },
+  { year: '2000', title: '밀레니엄 문제', desc: '클레이 수학연구소 선정', key: true },
+  { year: '2016', title: '타오', desc: '평균화된 방정식의 폭발' },
+  { year: '현재', title: '미해결', desc: '클레이 수학연구소 기준' },
+]} />
+
+<References slug="navier-stokes" note="유선 그림은 이상 흐름의 실제 계산값이고, 시간 그래프는 개념도입니다. 그림은 개념 설명용이며 증명이 아닙니다.">
+
+- [Clay Mathematics Institute — Navier–Stokes Equation](https://www.claymath.org/millennium/navier-stokes-equation/) (문제 진술·상태 기준)
+- C. Fefferman, "Existence and Smoothness of the Navier–Stokes Equation", 클레이 공식 문제 설명
+- J. Leray (1934), "Sur le mouvement d'un liquide visqueux emplissant l'espace", Acta Math.
+- L. Caffarelli, R. Kohn, L. Nirenberg (1982), CPAM
+
+</References>
+
+</main>

@@ -1,0 +1,49 @@
+<section aria-labelledby="viz-h" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px">
+<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; box-shadow: var(--shadow4); display: flex; flex-direction: column">
+<div style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--colorNeutralStroke2)">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 id="viz-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">질량 간극 보기</h2>
+<m-basic><span style="color: var(--colorNeutralForeground3)">에너지 계단의 빈틈과, 떼어낼수록 세지는 힘</span></m-basic>
+<m-expert><span style="color: var(--colorNeutralForeground3)">스펙트럼 간극과 가둠</span></m-expert>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center">
+<div role="group" aria-label="비교 대상" style="display: inline-flex; padding: 2px; gap: 2px; background: var(--colorNeutralBackground3); border: 1px solid var(--colorNeutralStroke2); border-radius: 6px">
+<button type="button" aria-pressed="false" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: none; border-radius: 4px; background: transparent; color: var(--colorNeutralForeground2); font-family: inherit; font-size: 13px; cursor: pointer">전자기력</button>
+<button type="button" aria-pressed="true" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: none; border-radius: 4px; background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1); font-family: inherit; font-weight: 600; font-size: 13px; box-shadow: var(--shadow2); cursor: pointer">강력</button>
+</div>
+<fluent-field label-position="after">
+<label slot="label">들뜬 상태 표시</label>
+<fluent-switch slot="input" checked></fluent-switch>
+</fluent-field>
+</div>
+</div>
+<div style="padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<figure style="margin: 0; flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<m-basic><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">에너지 계단에 생긴 빈틈</figcaption></m-basic>
+<m-expert><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">스펙트럼과 질량 간극</figcaption></m-expert>
+<svg viewBox="0 0 520 360" style="width: 100%; height: auto; display: block" role="img" aria-label="에너지 준위 비교. 전자기력은 바닥 상태 바로 위부터 에너지가 연속으로 이어지지만, 양–밀스 이론은 바닥 상태와 첫 들뜬 상태 사이에 간극 Δ가 있다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
+<rect x="56" y="30" width="168" height="300" rx="6" fill="var(--colorNeutralBackground2)"></rect>
+<rect x="296" y="30" width="168" height="300" rx="6" fill="var(--colorNeutralBackground2)"></rect>
+<g id="ym-levels"></g>
+<line x1="40" y1="330" x2="40" y2="30" stroke="var(--colorNeutralForeground3)" stroke-width="1.5"></line><path d="M35 40 L40 30 L45 40" fill="none" stroke="var(--colorNeutralForeground3)" stroke-width="1.5"></path>
+<text x="34" y="24" font-size="11" fill="var(--colorNeutralForeground2)">에너지</text>
+</svg>
+</figure>
+<figure style="margin: 0; flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<m-basic><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">떼어낼수록 세지는 힘 (개념도)</figcaption></m-basic>
+<m-expert><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">가둠 퍼텐셜 (개념도)</figcaption></m-expert>
+<svg viewBox="0 0 300 360" style="width: 100%; height: auto; display: block" role="img" aria-label="두 입자 사이 거리에 따른 퍼텐셜 에너지 개념도. 전자기력은 멀어질수록 0에 가까워지지만, 강력은 멀어질수록 직선으로 계속 커진다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
+<line x1="40" y1="180.0" x2="290" y2="180.0" stroke="var(--colorNeutralForeground3)" stroke-width="1.5"></line>
+<line x1="40" y1="330" x2="40" y2="30" stroke="var(--colorNeutralForeground3)" stroke-width="1.5"></line>
+<g id="ym-potential"></g>
+<text x="165" y="198.0" font-size="11" text-anchor="middle" fill="var(--colorNeutralForeground2)">입자 사이 거리 r</text>
+<text x="46" y="26" font-size="11" fill="var(--colorNeutralForeground2)">퍼텐셜 에너지</text>
+</svg>
+</figure>
+<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<m-basic><div style="display: flex; flex-direction: column; gap: 16px"><div style="display: flex; gap: 12px"><svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true" style="flex: none; margin-top: 2px"><line x1="0" y1="8" x2="28" y2="8" stroke="var(--colorPaletteDarkOrangeForeground1)" stroke-width="2.5"></line></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">간극이 없는 경우</span><span style="color: var(--colorNeutralForeground2)">빛의 입자(광자)는 질량이 없어서, 아주 작은 에너지로도 만들어 낼 수 있습니다.</span></div></div><div style="display: flex; gap: 12px"><svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true" style="flex: none; margin-top: 2px"><line x1="0" y1="8" x2="28" y2="8" stroke="var(--colorBrandForeground1)" stroke-width="2.5"></line></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">간극이 있는 경우</span><span style="color: var(--colorNeutralForeground2)">원자핵을 묶는 힘에서는 가장 가벼운 입자도 일정한 질량을 갖습니다. 바닥 상태 바로 위에 빈 구간이 생깁니다.</span></div></div><div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">질문</span><span style="color: var(--colorNeutralForeground2)">이 이론을 수학적으로 엄밀하게 세우고, 빈 구간이 반드시 있다는 것을 증명할 수 있을까요?</span></div></div></div></m-basic>
+<m-expert><div style="display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 600">양–밀스 작용</span><span style="font-size: 17px; line-height: 26px">$\displaystyle S[A] = \frac{1}{4g^2} \int \operatorname{tr}(F \wedge \star F),\quad F = dA + A \wedge A$</span><span style="font-weight: 600">질량 간극</span><span style="font-size: 17px; line-height: 26px">$\displaystyle \operatorname{spec}(H) \subset \{0\} \cup [\Delta, \infty),\quad \Delta \gt 0$</span><span style="font-size: 12px; line-height: 16px; color: var(--colorNeutralForeground3)">비가환 게이지군에서는 A ∧ A 항 때문에 글루온끼리 상호작용합니다. 왼쪽 들뜬 준위 배치는 개념도입니다.</span></div></m-expert>
+</aside>
+</div>
+</div>
+</section>

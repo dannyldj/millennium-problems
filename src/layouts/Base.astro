@@ -1,6 +1,7 @@
 ---
+import 'katex/dist/katex.min.css';
 import '../styles/global.css';
-import { BASE } from '../data/problems';
+import { base } from '../lib/base';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 ---
@@ -11,7 +12,7 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="icon" type="image/svg+xml" href={`${BASE}favicon.svg`} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <script is:inline>
       // 저장된 테마/모드를 첫 페인트 전에 적용 (깜빡임 방지)
       try {
@@ -21,7 +22,7 @@ const { title, description } = Astro.props;
         if (m === 'expert' || m === 'basic') d.dataset.mode = m;
       } catch (e) {}
     </script>
-    <script is:inline src={`${BASE}vendor/fluent/bundle.js`}></script>
+    <script is:inline src={`${base}vendor/fluent/bundle.js`}></script>
   </head>
   <body>
     <slot />

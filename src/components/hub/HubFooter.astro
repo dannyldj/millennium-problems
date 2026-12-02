@@ -1,0 +1,9 @@
+---
+// 허브 맨 아래 출처·안내 문구. 기본 슬롯의 마크다운 문단을 한 줄씩 나란히 둔다.
+---
+<footer id="about" class="about" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; color: var(--colorNeutralForeground3); font-size: 12px; line-height: 18px">
+<slot />
+</footer>
+<style>
+  .about :global(p) { margin: 0; }
+</style>

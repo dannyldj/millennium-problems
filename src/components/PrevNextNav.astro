@@ -1,0 +1,26 @@
+---
+// 본문 하단의 이전·다음 문제 카드. 순서는 src/data/problems.ts에서 온다.
+// 가운데 문제는 두 카드를 격자로, 첫·마지막 문제는 남은 카드 하나를 해당 쪽으로 붙인다.
+import { neighbors, problemHref, type Slug } from '../data/problems';
+
+interface Props { slug: Slug }
+const { prev, next } = neighbors(Astro.props.slug);
+const both = !!(prev && next);
+const card =
+  'text-decoration: none; color: var(--colorNeutralForeground1); background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 16px 20px; display: flex; flex-direction: column; gap: 4px';
+const half = 'flex: 0 1 calc(50% - 8px); min-width: 260px; ';
+const navStyle = both
+  ? 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px'
+  : `display: flex; flex-wrap: wrap; gap: 16px; justify-content: ${next ? 'flex-end' : 'flex-start'}`;
+const prefix = both ? '' : half;
+const label = 'font-size: 12px; color: var(--colorNeutralForeground3)';
+const title = 'font-weight: 600; font-size: 16px';
+---
+<nav aria-label="이전·다음 문제" style={navStyle}>
+  {prev && (
+    <a href={problemHref(prev.slug)} style={prefix + card}><span style={label}>← 이전 문제</span><span style={title}>{prev.title}</span></a>
+  )}
+  {next && (
+    <a href={problemHref(next.slug)} style={`${prefix}${card}; align-items: flex-end; text-align: right`}><span style={label}>다음 문제 →</span><span style={title}>{next.title}</span></a>
+  )}
+</nav>

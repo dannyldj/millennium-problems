@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import { BASE as base, HUB_DESCRIPTION } from '../data/problems';
-import html from '../fragments/index.html?raw';
+import { HUB_DESCRIPTION } from '../data/problems';
+import Content from '../problems/hub.mdx';
 ---
 <Base description={HUB_DESCRIPTION} title="7대 밀레니엄 난제 — 허브">
   <SiteHeader showMode={false} />
-  <Fragment set:html={html.replaceAll('__BASE__', base)} />
+  <Content />
 </Base>
