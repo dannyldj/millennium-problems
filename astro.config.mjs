@@ -4,9 +4,10 @@ import react from '@astrojs/react';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
-// 루트 경로(/)에서 서비스합니다. 사이트 주소는 배포 시 SITE 환경변수로 주입합니다(워크플로 참고).
+// 개발 서버는 루트(/), 배포 빌드는 워크플로가 주입하는 BASE(예: /millennium-problems)를 사용합니다.
 export default defineConfig({
   site: process.env.SITE ?? 'https://example.github.io',
+  base: process.env.BASE ?? '/',
   integrations: [mdx(), react()],
   markdown: {
     remarkPlugins: [remarkMath],
