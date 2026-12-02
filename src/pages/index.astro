@@ -1,9 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { HUB_DESCRIPTION } from '../data/problems';
 import Content from '../problems/hub.mdx';
 ---
-<Base title="7대 밀레니엄 난제 — 허브">
+<Base description={HUB_DESCRIPTION} title="7대 밀레니엄 난제 — 허브">
   <SiteHeader showMode={false} />
   <Content />
 </Base>

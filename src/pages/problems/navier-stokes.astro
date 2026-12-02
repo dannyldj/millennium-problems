@@ -2,9 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import ProblemNav from '../../components/ProblemNav.astro';
+import { getProblem } from '../../data/problems';
 import Content from '../../problems/navier-stokes.mdx';
+const p = getProblem('navier-stokes');
 ---
-<Base title="나비에–스토크스 방정식 — 밀레니엄 난제 시각화">
+<Base description={p.description} title={`${p.title} — 밀레니엄 난제 시각화`}>
   <SiteHeader showMode={true} />
   <Content />
   <ProblemNav slug="navier-stokes" />

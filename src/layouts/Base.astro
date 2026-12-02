@@ -2,8 +2,8 @@
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import { base } from '../lib/base';
-interface Props { title: string }
-const { title } = Astro.props;
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
 ---
 <!doctype html>
 <html lang="ko" data-mode="basic">
@@ -11,6 +11,8 @@ const { title } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <script is:inline>
       // 저장된 테마/모드를 첫 페인트 전에 적용 (깜빡임 방지)
       try {

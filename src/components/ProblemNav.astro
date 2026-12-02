@@ -2,12 +2,11 @@
 // 이전·다음 문제 고정 버튼. 순서는 하단 카드(PrevNextNav)와 같은 src/data/problems.ts를 따른다.
 // 하단 nav는 항상 둔다. 화면 양 옆 여백이 충분하면(≥1370px) 좌우에도 고정 버튼을 띄우되,
 // 하단 nav가 화면에 보이는 동안에는 숨긴다.
-import { base } from '../lib/base';
-import { neighbors, type Slug } from '../data/problems';
+import { neighbors, problemHref, type Slug } from '../data/problems';
 
 interface Props { slug: Slug }
 const n = neighbors(Astro.props.slug);
-const link = (p: (typeof n)['prev']) => p && { href: `${base}problems/${p.slug}/`, title: p.title };
+const link = (p: (typeof n)['prev']) => p && { href: problemHref(p.slug), title: p.title };
 const prev = link(n.prev);
 const next = link(n.next);
 ---

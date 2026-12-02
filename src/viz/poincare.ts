@@ -1,6 +1,6 @@
 // 푸앵카레 추측 페이지: 도형(구/토러스)과 시간 t로 두 그림(고무줄 테스트, 리치 흐름 개념도)을 그린다.
 // 순수 함수는 SVG 문자열을 반환하고, 맨 아래 바인딩 부분만 DOM을 건드린다.
-import { actionButton, bindSegmented, bindSlider, field } from './controls';
+import { actionButton, bindSegmented, bindSlider, field, whenFluentReady } from './controls';
 
 export type Shape = 'sphere' | 'torus';
 export type Mode = 'basic' | 'expert';
@@ -262,4 +262,4 @@ function init() {
   btn.pressed(false);
 }
 
-if (typeof document !== 'undefined') init();
+if (typeof document !== 'undefined') void whenFluentReady().then(init);

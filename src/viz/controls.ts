@@ -1,5 +1,17 @@
 // 시각화 공통 컨트롤 바인딩. 디자인의 fluent-slider / fluent-switch / 세그먼트 버튼 그룹을 연결한다.
 
+/**
+ * 페이지에 있는 fluent-* 요소가 모두 업그레이드될 때까지 기다린다.
+ * 업그레이드 전에는 slider.value / switch.checked 를 읽을 수 없으므로 각 시각화는 이 뒤에 컨트롤을 연결한다.
+ * (지금은 bundle.js가 head에서 동기 로드돼 즉시 끝나지만, defer·모듈 로드로 바뀌어도 안전하다.)
+ */
+export function whenFluentReady(): Promise<void> {
+  const pending = new Set(
+    [...document.querySelectorAll(':not(:defined)')].map((el) => el.localName).filter((n) => n.startsWith('fluent-')),
+  );
+  return Promise.all([...pending].map((n) => customElements.whenDefined(n))).then(() => undefined);
+}
+
 /** label 텍스트가 prefix로 시작하는 fluent-field를 찾는다. */
 export function field(prefix: string): HTMLElement {
   const f = [...document.querySelectorAll<HTMLElement>('fluent-field')].find((el) =>

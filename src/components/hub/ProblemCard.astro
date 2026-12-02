@@ -1,7 +1,6 @@
 ---
 // 허브의 문제 카드. 제목은 src/data/problems.ts, 설명은 기본 슬롯의 마크다운.
-import { base } from '../../lib/base';
-import { PROBLEMS, type Slug } from '../../data/problems';
+import { getProblem, problemHref, type Slug } from '../../data/problems';
 import Bsd from './icons/bsd.astro';
 import Hodge from './icons/hodge.astro';
 import NavierStokes from './icons/navier-stokes.astro';
@@ -14,7 +13,7 @@ const ICONS = { bsd: Bsd, hodge: Hodge, 'navier-stokes': NavierStokes, 'p-vs-np'
 
 interface Props { slug: Slug; field: string; english: string; origin: string; solved?: boolean }
 const { slug, field, english, origin, solved = false } = Astro.props;
-const title = PROBLEMS.find((p) => p.slug === slug)!.title;
+const title = getProblem(slug).title;
 const Icon = ICONS[slug];
 ---
 <article class="problem-card" style={`background: var(--colorNeutralBackground1); border: 1px solid var(--${solved ? 'colorStatusSuccessBorder1' : 'colorNeutralStroke2'}); border-radius: 8px; box-shadow: var(--shadow2); padding: 16px; display: flex; flex-direction: column; gap: 12px`}>
@@ -27,7 +26,7 @@ const Icon = ICONS[slug];
   ? <fluent-badge appearance="filled" color="success">해결</fluent-badge>
   : <fluent-badge appearance="tint" color="subtle">미해결</fluent-badge>}<fluent-badge appearance="outline" color="informative">{field}</fluent-badge></div>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<h3 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600"><a class="card-link" href={`${base}problems/${slug}/`}>{title}</a></h3>
+<h3 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600"><a class="card-link" href={problemHref(slug)}>{title}</a></h3>
 <span style="font-size: 12px; color: var(--colorNeutralForeground3)">{english}</span>
 </div>
 <slot />

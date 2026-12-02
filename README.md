@@ -86,19 +86,6 @@ public/vendor/fluent/  Fluent 웹 컴포넌트 번들
 - **실행 버튼**: 시스템의 모션 줄이기 설정(`prefers-reduced-motion`)이 켜져 있으면 애니메이션 대신 최종 상태를 바로 보여 줍니다.
 - **이전/다음 문제**: 화면 폭이 1370px 이상이면 좌우에 고정 버튼이 나타나고, 본문 하단의 이전/다음 영역이 보이면 숨겨집니다.
 
-## 배포와 base 경로
-
-- 개발 서버는 루트(`/`)에서 동작합니다.
-- 배포 빌드는 워크플로가 `BASE=/<저장소 이름>`과 `SITE=https://<소유자>.github.io`를 주입해 `https://<소유자>.github.io/<저장소 이름>/` 아래에서 동작합니다. 저장소 이름이 바뀌어도 코드를 고칠 필요가 없습니다.
-- 로컬에서 배포와 같은 경로로 확인하려면 다음처럼 빌드합니다.
-
-```sh
-BASE=/millennium-problems npm run build
-npm run preview
-```
-
-PowerShell에서는 `$env:BASE = '/millennium-problems'`를 먼저 지정하세요.
-
 ## 기여 방식 (GitHub flow)
 
 `main`은 보호되어 있어 직접 push할 수 없습니다.

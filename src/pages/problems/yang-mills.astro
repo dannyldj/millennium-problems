@@ -2,9 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import ProblemNav from '../../components/ProblemNav.astro';
+import { getProblem } from '../../data/problems';
 import Content from '../../problems/yang-mills.mdx';
+const p = getProblem('yang-mills');
 ---
-<Base title="양–밀스 이론과 질량 간극 — 밀레니엄 난제 시각화">
+<Base description={p.description} title={`${p.title} — 밀레니엄 난제 시각화`}>
   <SiteHeader showMode={true} />
   <Content />
   <ProblemNav slug="yang-mills" />

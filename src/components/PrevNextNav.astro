@@ -1,8 +1,7 @@
 ---
 // 본문 하단의 이전·다음 문제 카드. 순서는 src/data/problems.ts에서 온다.
 // 가운데 문제는 두 카드를 격자로, 첫·마지막 문제는 남은 카드 하나를 해당 쪽으로 붙인다.
-import { base } from '../lib/base';
-import { neighbors, type Slug } from '../data/problems';
+import { neighbors, problemHref, type Slug } from '../data/problems';
 
 interface Props { slug: Slug }
 const { prev, next } = neighbors(Astro.props.slug);
@@ -19,9 +18,9 @@ const title = 'font-weight: 600; font-size: 16px';
 ---
 <nav aria-label="이전·다음 문제" style={navStyle}>
   {prev && (
-    <a href={`${base}problems/${prev.slug}/`} style={prefix + card}><span style={label}>← 이전 문제</span><span style={title}>{prev.title}</span></a>
+    <a href={problemHref(prev.slug)} style={prefix + card}><span style={label}>← 이전 문제</span><span style={title}>{prev.title}</span></a>
   )}
   {next && (
-    <a href={`${base}problems/${next.slug}/`} style={`${prefix}${card}; align-items: flex-end; text-align: right`}><span style={label}>다음 문제 →</span><span style={title}>{next.title}</span></a>
+    <a href={problemHref(next.slug)} style={`${prefix}${card}; align-items: flex-end; text-align: right`}><span style={label}>다음 문제 →</span><span style={title}>{next.title}</span></a>
   )}
 </nav>

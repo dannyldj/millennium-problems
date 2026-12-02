@@ -2,9 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import ProblemNav from '../../components/ProblemNav.astro';
+import { getProblem } from '../../data/problems';
 import Content from '../../problems/hodge.mdx';
+const p = getProblem('hodge');
 ---
-<Base title="호지 추측 — 밀레니엄 난제 시각화">
+<Base description={p.description} title={`${p.title} — 밀레니엄 난제 시각화`}>
   <SiteHeader showMode={true} />
   <Content />
   <ProblemNav slug="hodge" />

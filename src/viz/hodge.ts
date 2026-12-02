@@ -1,5 +1,5 @@
 // 호지 추측 페이지: 예시 도형별 호지 다이아몬드와 '대수적 사이클 표시' 스위치.
-import { actionButton, bindSegmented, bindSwitch, reducedMotion } from './controls';
+import { actionButton, bindSegmented, bindSwitch, reducedMotion, whenFluentReady } from './controls';
 
 export interface Example {
   name: string;
@@ -181,12 +181,20 @@ function init() {
       btn.set('계속 보기', 'play');
       return;
     }
+    if (reducedMotion()) {
+      // 모션 감소: 타이머 없이 클릭할 때마다 다음 고리로 넘어가고, 마지막 고리 다음에는 기본 모습으로 돌아간다.
+      if (step >= LOOPS.length) return finish();
+      step += 1;
+      phase = 'paused';
+      btn.pressed(false);
+      btn.set(step < LOOPS.length ? '다음 고리' : '처음으로', step < LOOPS.length ? 'play' : 'replay');
+      return showLoop();
+    }
     if (phase === 'paused') return play();
-    if (reducedMotion()) return finish();
     step = 1;
     showLoop();
     play();
   });
 }
 
-if (typeof document !== 'undefined') init();
+if (typeof document !== 'undefined') void whenFluentReady().then(init);
