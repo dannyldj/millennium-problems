@@ -139,23 +139,15 @@ export function potentialSvg(st: State): string {
 
 // ── DOM 연결 (브라우저에서만 실행)
 if (typeof document !== 'undefined') {
-  void import('./controls').then(({ actionButton, bindSegmented, bindSwitch, reducedMotion }) => {
+  void import('./controls').then(({ bindSegmented, bindSwitch, reducedMotion }) => {
     const levels = document.getElementById('ym-levels');
     const potential = document.getElementById('ym-potential');
     if (!levels || !potential) return;
-    const st: State = { focus: 'qcd', excited: true, gap: false, pulse: !reducedMotion() };
-    const btn = actionButton();
-    btn.pressed(false);
+    const st: State = { focus: 'qcd', excited: true, gap: true, pulse: !reducedMotion() }; // 질량 간극은 항상 강조
     const render = () => {
       levels.innerHTML = levelsSvg(st);
       potential.innerHTML = potentialSvg(st);
     };
-    btn.onClick(() => {
-      st.gap = !st.gap;
-      btn.pressed(!!st.gap);
-      btn.set(st.gap ? '강조 해제' : '간극 강조', 'play');
-      render();
-    });
     bindSegmented('비교 대상', (i) => {
       st.focus = i === 0 ? 'em' : 'qcd';
       render();
