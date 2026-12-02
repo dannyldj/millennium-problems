@@ -6,6 +6,10 @@ export interface State {
   focus: Focus;
   /** 들뜬 상태 표시 여부 */
   excited: boolean;
+  /** 질량 간극 Δ 강조 여부 */
+  gap?: boolean;
+  /** 강조 표시에 은은한 맥동을 줄지 (모션 감소 설정이면 false) */
+  pulse?: boolean;
 }
 
 const MATH = "'Cambria Math', 'Times New Roman', serif";
@@ -22,10 +26,12 @@ const EM_COUNT = 35; // 전자기력: 바닥 바로 위에서부터 빽빽이 �
 const EM_STEP = 8.4;
 
 const f1 = (n: number) => n.toFixed(1);
+const pulseAnim = (on: boolean | undefined, attr: string, vals: string) =>
+  on ? `<animate attributeName="${attr}" values="${vals}" dur="2.4s" repeatCount="indefinite"></animate>` : '';
 const wrap = (on: boolean, body: string) => `<g opacity="${on ? 1 : DIM}">${body}</g>`;
 
 /** 전자기력 패널(연속 스펙트럼). excited가 꺼지면 바닥 바로 위 첫 준위만 남긴다. */
-export function emPanel(focused: boolean, excited: boolean): string {
+export function emPanel(focused: boolean, excited: boolean, gap = false, pulse = false): string {
   const n = excited ? EM_COUNT : 1;
   let s = '';
   for (let i = 0; i < n; i++) {
@@ -43,23 +49,44 @@ export function emPanel(focused: boolean, excited: boolean): string {
       `<g class="m-basic" font-size="11" font-weight="600" fill="${EM}" text-anchor="middle"><text x="260" y="${f1(GROUND - 4)}">간극 없음</text></g>` +
       `<text class="m-expert" x="260" y="${f1(GROUND - 4)}" font-size="16" font-style="italic" font-family="${MATH}" text-anchor="middle" fill="${EM}">Δ = 0</text>`;
   }
+  // 간극 강조: 전자기력에는 간극이 없음을 정직하게 보여 준다 (바닥에서 곧바로 연속 스펙트럼)
+  if (focused && gap) {
+    s +=
+      `<rect x="62" y="${f1(GROUND - 8.4 * 3)}" width="156" height="${f1(8.4 * 3)}" rx="3" fill="${EM}" fill-opacity="0.2">${pulseAnim(pulse, 'fill-opacity', '0.12;0.32;0.12')}</rect>` +
+      `<line x1="70" y1="${GROUND}" x2="210" y2="${GROUND}" stroke="${EM}" stroke-width="4"></line>` +
+      `<g class="m-basic" font-size="12" font-weight="600" fill="${EM}" text-anchor="middle"><text x="140" y="${f1(GROUND + 18)}">바닥에서 바로 이어짐: 간극 0</text></g>` +
+      `<g class="m-expert" font-size="12" font-weight="600" fill="${EM}" text-anchor="middle" font-family="${MATH}" font-style="italic"><text x="140" y="${f1(GROUND + 18)}">Δ = 0 (연속 스펙트럼이 0에서 시작)</text></g>`;
+  }
   return wrap(focused, s);
 }
 
 /** 강력 패널(간극 Δ와 이산 준위). excited가 꺼지면 가장 낮은 준위만 남긴다. */
-export function qcdPanel(focused: boolean, excited: boolean): string {
+export function qcdPanel(focused: boolean, excited: boolean, gap = false, pulse = false): string {
   const levels = excited ? QCD_LEVELS : QCD_LEVELS.slice(0, 1);
   const first = QCD_LEVELS[0][0];
   const mid = (first + GROUND) / 2;
+  const hl = focused && gap;
   let s = '';
-  for (const [y, op] of levels) {
-    s += `<line x1="310" y1="${f1(y)}" x2="450" y2="${f1(y)}" stroke="${QCD}" stroke-width="2" stroke-opacity="${op.toFixed(2)}"></line>`;
+  // 간극 강조: 바닥과 첫 들뜬 준위 사이를 띠로 칠한다
+  if (hl) {
+    s += `<rect x="302" y="${f1(first)}" width="156" height="${f1(GROUND - first)}" rx="3" fill="${QCD}" fill-opacity="0.18">${pulseAnim(pulse, 'fill-opacity', '0.1;0.3;0.1')}</rect>`;
   }
+  levels.forEach(([y, op], i) => {
+    const o = hl && i > 0 ? op * 0.6 : op;
+    s += `<line x1="310" y1="${f1(y)}" x2="450" y2="${f1(y)}" stroke="${QCD}" stroke-width="2" stroke-opacity="${o.toFixed(2)}"></line>`;
+  });
   s += `<line x1="310" y1="${GROUND}" x2="450" y2="${GROUND}" stroke="var(--colorNeutralForeground1)" stroke-width="3"></line>`;
   // 간극 화살표 Δ
   s += `<line x1="480" y1="${f1(GROUND - 4)}" x2="480" y2="${f1(first + 4)}" stroke="var(--colorNeutralForeground2)" stroke-width="1.5"></line>`;
   s += `<path d="M475 ${f1(first + 10)} L480 ${f1(first + 2)} L485 ${f1(first + 10)} M475 ${f1(GROUND - 10)} L480 ${f1(GROUND - 2)} L485 ${f1(GROUND - 10)}" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="1.5"></path>`;
-  s += `<text x="492" y="${f1(mid + 5)}" font-size="16" font-style="italic" font-family="${MATH}" fill="var(--colorNeutralForeground1)">Δ</text>`;
+  if (hl) {
+    s += `<line x1="480" y1="${f1(GROUND - 4)}" x2="480" y2="${f1(first + 4)}" stroke="${QCD}" stroke-width="3"></line>`;
+    s += `<path d="M474 ${f1(first + 11)} L480 ${f1(first + 1)} L486 ${f1(first + 11)} M474 ${f1(GROUND - 11)} L480 ${f1(GROUND - 1)} L486 ${f1(GROUND - 11)}" fill="none" stroke="${QCD}" stroke-width="3"></path>`;
+  }
+  s += `<text x="492" y="${f1(mid + 5)}" font-size="${hl ? 22 : 16}" font-style="italic" font-family="${MATH}"${hl ? ' font-weight="700"' : ''} fill="${hl ? QCD : 'var(--colorNeutralForeground1)'}">Δ</text>`;
+  if (hl) {
+    s += `<g class="m-basic" font-size="11" font-weight="600" fill="${QCD}" text-anchor="end"><text x="458" y="${f1(first + 16)}">질량 간극 Δ &gt; 0</text></g>`;
+  }
   s += `<text x="380" y="352" font-size="13" font-weight="600" text-anchor="middle" fill="${QCD}">강력 (글루온)</text>`;
   s +=
     `<g class="m-basic" font-size="11" fill="var(--colorNeutralForeground2)" text-anchor="middle"><text x="380" y="${f1(GROUND - 8)}">진공</text><text x="380" y="${f1(mid)}">빈 구간</text></g>` +
@@ -69,7 +96,7 @@ export function qcdPanel(focused: boolean, excited: boolean): string {
 
 /** 에너지 준위 비교 그림의 동적 레이어. */
 export function levelsSvg(st: State): string {
-  return emPanel(st.focus === 'em', st.excited) + qcdPanel(st.focus === 'qcd', st.excited);
+  return emPanel(st.focus === 'em', st.excited, !!st.gap, !!st.pulse) + qcdPanel(st.focus === 'qcd', st.excited, !!st.gap, !!st.pulse);
 }
 
 // ── 퍼텐셜 (개념도): 좌표 x = 40 + u, u는 거리 r에 비례. y는 0선(180) 기준 아래가 음수 에너지.
@@ -112,15 +139,23 @@ export function potentialSvg(st: State): string {
 
 // ── DOM 연결 (브라우저에서만 실행)
 if (typeof document !== 'undefined') {
-  void import('./controls').then(({ bindSegmented, bindSwitch }) => {
+  void import('./controls').then(({ actionButton, bindSegmented, bindSwitch, reducedMotion }) => {
     const levels = document.getElementById('ym-levels');
     const potential = document.getElementById('ym-potential');
     if (!levels || !potential) return;
-    const st: State = { focus: 'qcd', excited: true };
+    const st: State = { focus: 'qcd', excited: true, gap: false, pulse: !reducedMotion() };
+    const btn = actionButton();
+    btn.pressed(false);
     const render = () => {
       levels.innerHTML = levelsSvg(st);
       potential.innerHTML = potentialSvg(st);
     };
+    btn.onClick(() => {
+      st.gap = !st.gap;
+      btn.pressed(!!st.gap);
+      btn.set(st.gap ? '강조 해제' : '간극 강조', 'play');
+      render();
+    });
     bindSegmented('비교 대상', (i) => {
       st.focus = i === 0 ? 'em' : 'qcd';
       render();

@@ -1,6 +1,6 @@
 // BSD 페이지: 타원곡선 y² = x³ + ax + b 와 점 덧셈(현–접선 작도) 시각화.
 // 순수 함수(SVG/문구 문자열 반환) + 하단 DOM 바인딩. 점 연산은 BigInt 유리수로 정확히 계산한다.
-import { bindSlider, bindSwitch } from './controls';
+import { actionButton, bindSlider, bindSwitch, reducedMotion } from './controls';
 
 // ── 좌표 변환 (디자인과 동일: x ∈ [−2, 3.6] → 40..540, |y| ≤ 6.2 → 20..410) ──
 const X0 = -2, X1 = 3.6, YMAX = 6.2;
@@ -197,7 +197,7 @@ export function scene(a: number, b: number): Scene {
 }
 
 /** 동적 레이어(곡선·직선·점·라벨)의 SVG 내용. */
-export function figureSvg(a: number, b: number, on: boolean): string {
+export function figureSvg(a: number, b: number, on: boolean, bare = false): string {
   const D = disc4(a, b);
   const { cons, extras, cands } = scene(a, b);
   const BR = 'var(--colorBrandForeground1)', OR = 'var(--colorPaletteDarkOrangeForeground1)';
@@ -211,7 +211,7 @@ export function figureSvg(a: number, b: number, on: boolean): string {
   let labels = '';
   let coords = '';
   let hint = '';
-  if (cons && on) {
+  if (cons && on && !bare) {
     const { P, Q, R, S } = cons;
     const same = peq(P, Q);
     // 직선
@@ -253,7 +253,7 @@ export function figureSvg(a: number, b: number, on: boolean): string {
     if (S && inView(S)) coords += `<text x="${n1(cx(S) + 12)}" y="${n1(cy(S) + 34)}">${ptxt(S)}</text>`;
     hint = '두 점을 잇는 직선 → 세 번째 점 → 뒤집기';
     if (same && cons.slope) hint = '접선 → 세 번째 점 → 뒤집기';
-  } else {
+  } else if (!bare) {
     // 작도 끔: 정수점만
     for (const e of cands) {
       s += `<circle cx="${n1(cx(e))}" cy="${n1(cy(e))}" r="6" fill="${BR}"></circle>`;
@@ -270,6 +270,68 @@ export function figureSvg(a: number, b: number, on: boolean): string {
   s += `<g class="m-basic" font-size="12" fill="var(--colorNeutralForeground2)">`;
   if (hint) s += `<text x="${hintX}" y="359.7">${hint}</text>`;
   s += `</g>`;
+  return s;
+}
+
+// ── 배수 만들기 (P, 2P, 3P …) ──
+export const MAX_MULT = 8;
+
+/** P에서 시작해 P, 2P, … 를 만든 목록. 무한원점 O가 되면 거기서 멈춘다(마지막 원소 null). */
+export function multiplesOf(P: NonNullable<Pt>, a: number, count = MAX_MULT): Pt[] {
+  const out: Pt[] = [P];
+  while (out.length < count) {
+    const last = out[out.length - 1];
+    if (!last) break;
+    out.push(addPts(last, P, a));
+  }
+  return out;
+}
+
+const compact = (p: NonNullable<Pt>) => {
+  const t = ptxt(p);
+  return t.length <= 22 ? t : `(${fnum(p.x).toFixed(2)}, ${fnum(p.y).toFixed(2)}) ≈`;
+};
+
+/** 배수 점들·최근 한 단계의 작도·목록. m[0] = P, m[k] = (k+1)P (null = O). */
+export function multiplesSvg(a: number, m: Pt[], on: boolean): string {
+  const BR = 'var(--colorBrandForeground1)', OR = 'var(--colorPaletteDarkOrangeForeground1)';
+  const cx = (p: NonNullable<Pt>) => PX(fnum(p.x)), cy = (p: NonNullable<Pt>) => PY(fnum(p.y));
+  const k = m.length - 1;
+  const name = (i: number) => (i === 0 ? 'P' : `${i + 1}P`);
+  let s = '';
+  const P = m[0];
+  if (!P) return s;
+  if (on && k >= 1) {
+    const prev = m[k - 1]!;
+    const c = construct(prev, P, a);
+    if (c.slope) {
+      const xs = [prev.x, P.x, ...(c.R ? [c.R.x] : [])].map(fnum);
+      const l = clipLine(fnum(prev.x), fnum(prev.y), fnum(c.slope), Math.min(...xs) - 0.9, Math.max(...xs) + 1.4);
+      s += `<line x1="${n1(l.x1)}" y1="${n1(l.y1)}" x2="${n1(l.x2)}" y2="${n1(l.y2)}" stroke="${OR}" stroke-width="2"></line>`;
+    } else {
+      s += `<line x1="${n1(cx(prev))}" y1="20.0" x2="${n1(cx(prev))}" y2="410.0" stroke="${OR}" stroke-width="2"></line>`;
+    }
+    if (c.R && c.S && inView(c.R)) {
+      s += `<line x1="${n1(cx(c.R))}" y1="${n1(cy(c.R))}" x2="${n1(cx(c.S))}" y2="${n1(cy(c.S))}" stroke="var(--colorNeutralForeground2)" stroke-width="1.5" stroke-dasharray="4 3"></line>`;
+      s += `<circle cx="${n1(cx(c.R))}" cy="${n1(cy(c.R))}" r="5" fill="var(--colorNeutralBackground1)" stroke="${OR}" stroke-width="2"></circle>`;
+    }
+  }
+  let labels = '';
+  m.forEach((p, i) => {
+    if (!p || !inView(p)) return;
+    const latest = i === k;
+    s += `<circle cx="${n1(cx(p))}" cy="${n1(cy(p))}" r="${latest ? 7 : 6}" fill="${latest ? OR : BR}"></circle>`;
+    labels += `<text x="${n1(cx(p) + 10)}" y="${n1(cy(p) - 10)}" fill="${latest ? OR : BR}">${name(i)}</text>`;
+  });
+  s += `<g font-size="13" font-weight="600">${labels}</g>`;
+  // 목록
+  let list = '';
+  m.forEach((p, i) => {
+    const latest = i === k;
+    const txt = p ? `${name(i)} = ${compact(p)}${inView(p) ? '' : ' (화면 밖)'}` : `${name(i)} = O (무한원점)`;
+    list += `<text x="52" y="${40 + 17 * i}"${latest ? ` fill="${OR}" font-weight="600"` : ''}>${txt}</text>`;
+  });
+  s += `<g font-size="12" fill="var(--colorNeutralForeground2)">${list}</g>`;
   return s;
 }
 
@@ -331,17 +393,76 @@ if (typeof document !== 'undefined') {
   const B = 1; // 슬라이더는 a만 움직이고 b = 1 고정 (기본 그림 a = −1, b = 1)
   let a = -1;
   let on = true;
+  let mults: Pt[] | null = null; // 지금까지 만든 P, 2P, …
+  let playing = false;
+  let timer = 0;
+  const btn = actionButton();
+  const IDLE = '2P, 3P … 만들기';
   const set = (key: string, txt: string) =>
     document.querySelectorAll<HTMLElement>(`[data-bsd="${key}"]`).forEach((el) => (el.textContent = txt));
   const render = () => {
     const dyn = document.getElementById('bsd-dyn');
     if (!dyn) return;
-    dyn.innerHTML = figureSvg(a, B, on);
-    document.getElementById('bsd-fig')?.setAttribute('aria-label', ariaLabel(a, B, on));
+    dyn.innerHTML = figureSvg(a, B, on, !!mults) + (mults ? multiplesSvg(a, mults, on) : '');
+    const fig = document.getElementById('bsd-fig');
+    let label = ariaLabel(a, B, on);
+    if (mults) {
+      const last = mults.length - 1;
+      label = `타원곡선 ${eqText(a, B).replaceAll(' ', '')}. 점 P를 거듭 더해 ${mults.length}P까지 만든 모습${mults[last] ? '' : ' (마지막은 무한원점 O)'}.`;
+    }
+    fig?.setAttribute('aria-label', label);
     const p = panelText(a, B);
     set('eq', p.eq); set('ab', p.ab); set('disc', p.disc); set('nt', p.nt);
     set('concl', p.concl); set('note', p.note); set('pts-basic', p.ptsBasic);
   };
-  bindSlider('계수', (v) => { a = v; render(); }, (v) => `계수 a = ${sgn(v)}, b = ${B}`);
+  const stop = () => {
+    clearInterval(timer);
+    playing = false;
+  };
+  const finish = () => {
+    stop();
+    btn.set('다시 보기', 'replay');
+  };
+  const reset = () => {
+    stop();
+    mults = null;
+    btn.set(IDLE, 'play');
+  };
+  const done = () => !!mults && (mults.length >= MAX_MULT || mults[mults.length - 1] === null);
+  const tick = () => {
+    if (!mults) return;
+    const last = mults[mults.length - 1];
+    mults = [...mults, last ? addPts(last, mults[0], a) : null];
+    render();
+    if (done()) finish();
+  };
+  const start = () => {
+    const P = scene(a, B).cons?.P;
+    if (!P) return; // 특이곡선이거나 점이 없으면 작동하지 않는다
+    mults = [P];
+    if (reducedMotion()) {
+      mults = multiplesOf(P, a);
+      render();
+      finish();
+      return;
+    }
+    playing = true;
+    btn.set('일시정지', 'pause');
+    render();
+    timer = window.setInterval(tick, 1000);
+  };
+  btn.onClick(() => {
+    if (playing) {
+      stop();
+      btn.set('계속하기', 'play');
+    } else if (mults && !done()) {
+      playing = true;
+      btn.set('일시정지', 'pause');
+      timer = window.setInterval(tick, 1000);
+    } else {
+      start();
+    }
+  });
+  bindSlider('계수', (v) => { a = v; reset(); render(); }, (v) => `계수 a = ${sgn(v)}, b = ${B}`);
   bindSwitch('덧셈 작도', (v) => { on = v; render(); });
 }

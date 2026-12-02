@@ -1,6 +1,6 @@
 // 리만 가설 페이지: 영점 지도(복소평면)·Hardy Z-함수는 높이 t 범위와 '자명한 영점' 스위치로,
 // 소수 세기 그래프는 x 범위 세그먼트로 구동된다. 위쪽은 SVG 문자열을 돌려주는 순수 함수, 아래쪽이 DOM 연결부.
-import { bindSegmented, bindSlider, bindSwitch } from './controls';
+import { actionButton, bindSegmented, bindSlider, bindSwitch, reducedMotion } from './controls';
 
 /* ───────────── 수학: 영점, Z(t) ───────────── */
 
@@ -125,14 +125,20 @@ export interface PlaneLayers {
   trivial: string;
 }
 
-/** 복소평면 그림(400×490)의 가변 레이어. */
-export function planeLayers(T: number): PlaneLayers {
-  const zs = zerosUpTo(T);
+/** 복소평면 그림(400×490)의 가변 레이어. count가 주어지면 아래에서부터 그 개수만큼만 드러내고 마지막 영점을 강조한다. */
+export function planeLayers(T: number, count: number | null = null): PlaneLayers {
+  const all = zerosUpTo(T);
+  const zs = count == null ? all : all.slice(0, count);
+  const cur = count == null ? -1 : zs.length - 1;
   const zy = zs.map((g) => yOfT(g, T));
   let lastLabel = Infinity;
   let labels = '';
   zs.forEach((g, i) => {
     const y = zy[i];
+    if (i === cur) {
+      labels += `<text x="334" y="${num(y + 3.5)}" font-weight="600">γ${sub(i + 1)} = ${g.toFixed(3)}</text>`;
+      return;
+    }
     if (lastLabel - y < 11) return; // 겹치는 라벨은 생략
     lastLabel = y;
     labels += `<text x="334" y="${num(y + 3.5)}">γ${sub(i + 1)}</text>`;
@@ -140,7 +146,13 @@ export function planeLayers(T: number): PlaneLayers {
   return {
     grid: hLines(ticks(T).map((t) => yOfT(t, T)), 40, 380),
     zeroLines: hLines(zy, 40, 380),
-    dots: zy.map((y) => `<circle cx="301.5" cy="${num(y)}" r="5.5"></circle>`).join(''),
+    dots: zy
+      .map((y, i) =>
+        i === cur
+          ? `<circle cx="301.5" cy="${num(y)}" r="7.5" stroke="var(--colorPaletteDarkOrangeForeground1)" stroke-width="3" data-current="1"></circle>`
+          : `<circle cx="301.5" cy="${num(y)}" r="5.5"></circle>`,
+      )
+      .join(''),
     yTicks: ticks(T)
       .map((t) => `<text x="268" y="${num(yOfT(t, T) + 4)}">${t}</text>`)
       .join(''),
@@ -177,12 +189,20 @@ export function zPath(T: number): string {
   return d;
 }
 
-export function zLayers(T: number) {
-  const zy = zerosUpTo(T).map((g) => yOfT(g, T));
+export function zLayers(T: number, count: number | null = null) {
+  const all = zerosUpTo(T).map((g) => yOfT(g, T));
+  const zy = count == null ? all : all.slice(0, count);
+  const cur = count == null ? -1 : zy.length - 1;
   return {
     grid: hLines(ticks(T).map((t) => yOfT(t, T)), 20, 280),
     zeroLines: hLines(zy, 20, 280),
-    dots: zy.map((y) => `<circle cx="150" cy="${num(y)}" r="3.5"></circle>`).join(''),
+    dots: zy
+      .map((y, i) =>
+        i === cur
+          ? `<circle cx="150" cy="${num(y)}" r="6" stroke="var(--colorPaletteDarkOrangeForeground1)" stroke-width="2.5" data-current="1"></circle>`
+          : `<circle cx="150" cy="${num(y)}" r="3.5"></circle>`,
+      )
+      .join(''),
   };
 }
 
@@ -376,10 +396,18 @@ const text = (id: string, v: string) => {
 };
 
 function initZeros() {
-  const state = { T: 50, trivial: true };
+  // step: 지금까지 드러낸 영점 수. null이면 전부 보여 준다(기본 상태).
+  const state = { T: 50, trivial: true, step: null as number | null };
+  const btn = actionButton();
+  let phase: 'idle' | 'playing' | 'paused' | 'done' = 'idle';
+  let timer: ReturnType<typeof setInterval> | undefined;
+  const stop = () => {
+    if (timer !== undefined) clearInterval(timer);
+    timer = undefined;
+  };
   const render = () => {
     const { T, trivial } = state;
-    const p = planeLayers(T);
+    const p = planeLayers(T, state.step);
     html('rz-c-grid', p.grid);
     html('rz-c-zl', p.zeroLines);
     html('rz-c-dots', p.dots);
@@ -388,7 +416,7 @@ function initZeros() {
     html('rz-c-triv', trivial ? p.trivial : '');
     document.querySelectorAll<SVGElement>('[data-rz-triv]').forEach((el) => (el.style.display = trivial ? '' : 'none'));
     attr('rz-svg-c', 'aria-label', planeLabel(T, trivial));
-    const z = zLayers(T);
+    const z = zLayers(T, state.step);
     html('rz-z-grid', z.grid);
     html('rz-z-zl', z.zeroLines);
     html('rz-z-dots', z.dots);
@@ -408,6 +436,44 @@ function initZeros() {
   bindSwitch('자명한 영점', (on) => {
     state.trivial = on;
     render();
+  });
+
+  const finish = () => {
+    stop();
+    phase = 'done';
+    state.step = null;
+    btn.pressed(false);
+    btn.set('다시 보기', 'replay');
+    render();
+  };
+  const tick = () => {
+    const n = zerosUpTo(state.T).length;
+    const cur = state.step ?? 0;
+    if (cur >= n) return finish();
+    state.step = cur + 1;
+    render();
+  };
+  const play = () => {
+    stop();
+    phase = 'playing';
+    btn.pressed(true);
+    btn.set('일시정지', 'pause');
+    timer = setInterval(tick, 1000);
+  };
+  btn.onClick(() => {
+    if (phase === 'playing') {
+      stop();
+      phase = 'paused';
+      btn.pressed(false);
+      btn.set('계속 보기', 'play');
+      return;
+    }
+    if (phase === 'paused') return play();
+    // idle / done: 처음부터
+    if (reducedMotion() || zerosUpTo(state.T).length < 1) return finish();
+    state.step = 1;
+    render();
+    play();
   });
 }
 

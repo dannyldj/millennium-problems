@@ -1,7 +1,7 @@
 // 나비에–스토크스 페이지: 원기둥 주위 흐름의 유선·속도 화살표.
 // 퍼텐셜 흐름 + 점소용돌이(램–오신 핵) 꼬리 모형을 해석적으로 만들고, 유선은 RK4로 적분한다.
 // 레이놀즈 수에 따라 정상 쌍소용돌이(Re < 47) → 카르만 소용돌이 거리 → 난류성 꼬리(Re ≳ 200)로 바뀐다.
-import { bindSlider, bindSwitch } from './controls';
+import { actionButton, bindSlider, bindSwitch, reducedMotion } from './controls';
 
 // ── 화면 기하 (viewBox 560×360, 프레임 x 20..540, y 20..340) ──
 const FX0 = 20;
@@ -77,7 +77,8 @@ function bubblePair(lrD: number): Vortex[] {
   return make((lo + hi) / 2);
 }
 
-export function buildModel(re: number): Model {
+/** ph ∈ [0,1): 재생 위상. 0이면 기본(정지) 그림이고, 1은 0과 같은 모양(한 주기)이다. */
+export function buildModel(re: number, ph = 0): Model {
   const lrD = bubbleLength(re);
   const st = strouhal(re);
   const vortices = bubblePair(lrD);
@@ -91,15 +92,18 @@ export function buildModel(re: number): Model {
     const h = 0.28 * lambda * (0.6 + 0.4 * a);
     const rc0 = 0.28 * D;
     const g0 = 2 * Math.PI * rc0 * 0.65 * a;
+    // 위상 ph만큼 소용돌이가 반 파장 흘러간다. 새 소용돌이는 s = 0 에서 서서히 생겨나고(k = 0), ph = 1 이면 ph = 0 과 같은 배열이 된다.
     for (let k = 0; ; k++) {
-      const x = x0 + (0.3 + k * 0.5) * lambda;
+      const x = x0 + (0.3 + (k - 1 + ph) * 0.5) * lambda;
       if (x > xMax + 0.6 * lambda) break;
       const s = x - x0;
-      const up = k % 2 === 0;
+      const born = Math.min(1, s / (0.3 * lambda));
+      if (born <= 0) continue;
+      const up = k % 2 === 1;
       vortices.push({
         x,
         y: (up ? 1 : -1) * 0.5 * h,
-        g: (up ? -1 : 1) * g0 * Math.exp(-s / (6 * D)),
+        g: (up ? -1 : 1) * g0 * Math.exp(-s / (6 * D)) * born,
         rc: rc0 * Math.sqrt(1 + s / (2.5 * D)),
       });
     }
@@ -115,7 +119,10 @@ export function buildModel(re: number): Model {
       const y = (rnd() + rnd() + rnd() - 1.5) * 1.6 * sigma;
       const g = (rnd() < 0.5 ? -1 : 1) * 2 * Math.PI * (4 + 7 * rnd()) * (0.25 + 0.35 * rnd());
       const rc = 4 + 7 * rnd();
-      if (i < n) vortices.push({ x, y: Math.max(-HALF_H + 10, Math.min(HALF_H - 10, y)), g, rc });
+      // 작은 소용돌이는 제자리 근처에서 맴돈다(ph = 0 이면 원래 자리).
+      const wob = (f: (a: number) => number) => 7 * (f(2 * Math.PI * (ph + i / 16)) - f(2 * Math.PI * (i / 16)));
+      const yy = Math.max(-HALF_H + 10, Math.min(HALF_H - 10, y + wob(Math.cos)));
+      if (i < n) vortices.push({ x: x + wob(Math.sin), y: yy, g, rc });
     }
   }
   return { re, vortices, lrD, st };
@@ -229,6 +236,11 @@ export function regimeText(m: Model): { basic: string; expert: string; aria: str
 }
 
 // ── DOM 바인딩 ──
+const PHASE_PER_SEC = 0.6; // 재생 속도: 1초에 0.6주기(꼬리 소용돌이가 반 파장 × 0.6 흘러간다)
+const DASH_PX_PER_SEC = 70; // 유선 점선이 흘러가는 속도
+const DASH = [10, 8];
+const SNAPSHOT_STEP = 0.37; // 모션 감소 설정: 클릭 한 번에 건너뛰는 위상
+
 function mount() {
   const svg = document.getElementById('ns-flow');
   const stream = document.getElementById('ns-stream');
@@ -238,19 +250,98 @@ function mount() {
   const te = document.getElementById('ns-regime-e');
   if (!svg || !stream || !arrows || !vort) return;
 
+  let re = 0;
+  let ph = 0; // 재생 위상 [0,1)
+  let m = buildModel(60, 0);
+  let playing = false;
+  let raf = 0;
+  let last = 0;
+  let lastStream = 0;
+  let clock = 0; // 점선 이동용 누적 시간(초)
+
+  const drawStream = () => (stream.innerHTML = streamlinesSvg(m));
+  const drawLight = () => {
+    arrows.innerHTML = arrowsSvg(m);
+    vort.innerHTML = vorticesSvg(m);
+  };
+  const drawText = () => {
+    const t = regimeText(m);
+    if (tb) tb.textContent = t.basic;
+    if (te) te.textContent = t.expert;
+    svg.setAttribute('aria-label', `원기둥을 지나는 흐름의 유선 (Re = ${re}). ${t.aria}`);
+  };
+  const setDash = (on: boolean) => {
+    if (on) {
+      stream.setAttribute('stroke-dasharray', DASH.join(' '));
+      stream.setAttribute('stroke-dashoffset', String(-((clock * DASH_PX_PER_SEC) % (DASH[0] + DASH[1]))));
+    } else {
+      stream.removeAttribute('stroke-dasharray');
+      stream.removeAttribute('stroke-dashoffset');
+    }
+  };
+
+  const btn = actionButton();
+  const stop = () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    playing = false;
+    btn.pressed(false);
+    btn.set('흐름 재생', 'play');
+    setDash(false);
+  };
+  const tick = (now: number) => {
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    clock += dt;
+    ph = (ph + dt * PHASE_PER_SEC) % 1;
+    m = buildModel(re, ph);
+    drawLight();
+    setDash(true);
+    // 유선은 적분 비용이 커서 약 15fps로만 다시 그린다.
+    if (now - lastStream >= 66) {
+      lastStream = now;
+      drawStream();
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  const play = () => {
+    if (playing) return;
+    playing = true;
+    btn.pressed(true);
+    btn.set('일시정지', 'pause');
+    last = performance.now();
+    lastStream = 0;
+    raf = requestAnimationFrame(tick);
+  };
+  btn.onClick(() => {
+    if (reducedMotion()) {
+      // 연속 애니메이션 대신 더 나중 시점의 정지 그림 한 장.
+      ph = (ph + SNAPSHOT_STEP) % 1;
+      m = buildModel(re, ph);
+      drawStream();
+      drawLight();
+      return;
+    }
+    if (playing) stop();
+    else play();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && playing) stop();
+  });
+
   bindSlider(
     '레이놀즈',
-    (re) => {
-      const m = buildModel(re);
-      stream.innerHTML = streamlinesSvg(m);
-      arrows.innerHTML = arrowsSvg(m);
-      vort.innerHTML = vorticesSvg(m);
-      const t = regimeText(m);
-      if (tb) tb.textContent = t.basic;
-      if (te) te.textContent = t.expert;
-      svg.setAttribute('aria-label', `원기둥을 지나는 흐름의 유선 (Re = ${re}). ${t.aria}`);
+    (v) => {
+      re = v;
+      m = buildModel(re, ph);
+      drawText();
+      // 재생 중이면 다음 프레임이 그리므로 중복 렌더를 피한다.
+      if (!playing) {
+        drawStream();
+        drawLight();
+      }
     },
-    (re) => `레이놀즈 수 Re = ${re}`,
+    (v) => `레이놀즈 수 Re = ${v}`,
   );
   bindSwitch('속도 화살표', (on) => arrows.setAttribute('display', on ? 'inline' : 'none'));
 }
