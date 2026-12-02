@@ -44,26 +44,27 @@
 <figure style="margin: 0; flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <m-basic><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">도넛 위의 고리</figcaption></m-basic>
 <m-expert><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">토러스 위의 1-사이클</figcaption></m-expert>
-<svg viewBox="0 0 520 340" style="width: 100%; height: auto; display: block" role="img" aria-label="토러스(도넛 모양) 위의 두 고리. 관을 감는 작은 고리 a와 구멍을 도는 큰 고리 b는 어떤 방법으로도 한 점으로 줄일 수 없다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
+<svg id="hodge-torus" viewBox="0 0 520 340" style="width: 100%; height: auto; display: block" role="img" aria-label="토러스(도넛 모양) 위의 두 고리. 관을 감는 작은 고리 a와 구멍을 도는 큰 고리 b는 어떤 방법으로도 한 점으로 줄일 수 없다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
 <ellipse cx="260" cy="170" rx="220" ry="120" fill="var(--colorNeutralBackground3)" stroke="var(--colorNeutralForeground2)" stroke-width="2"></ellipse>
 <path d="M160 168 Q260 228 360 168" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></path>
 <path d="M180 180 Q260 132 340 180" fill="var(--colorNeutralBackground1)" stroke="var(--colorNeutralForeground2)" stroke-width="2"></path>
-<ellipse cx="260" cy="170" rx="160" ry="78" fill="none" stroke="var(--colorPaletteDarkOrangeForeground1)" stroke-width="2.5" stroke-dasharray="7 5"></ellipse>
-<path d="M260 248 C236 252 236 286 260 290" fill="none" stroke="var(--colorBrandForeground1)" stroke-width="3"></path>
-<path d="M260 248 C284 252 284 286 260 290" fill="none" stroke="var(--colorBrandForeground1)" stroke-width="2" stroke-dasharray="3 4"></path>
+<ellipse class="loop loop-b" cx="260" cy="170" rx="160" ry="78" fill="none" stroke="var(--colorPaletteDarkOrangeForeground1)" stroke-width="2.5" stroke-dasharray="7 5"></ellipse>
+<path class="loop loop-a" d="M260 248 C236 252 236 286 260 290" fill="none" stroke="var(--colorBrandForeground1)" stroke-width="3"></path>
+<path class="loop loop-a" d="M260 248 C284 252 284 286 260 290" fill="none" stroke="var(--colorBrandForeground1)" stroke-width="2" stroke-dasharray="3 4"></path>
 <g font-size="15" font-weight="600" font-style="italic" font-family="'Cambria Math', 'Times New Roman', serif">
-<text x="290" y="276" fill="var(--colorBrandForeground1)">a</text>
-<text x="430" y="122" fill="var(--colorPaletteDarkOrangeForeground1)">b</text>
+<text class="loop loop-a" x="290" y="276" fill="var(--colorBrandForeground1)">a</text>
+<text class="loop loop-b" x="430" y="122" fill="var(--colorPaletteDarkOrangeForeground1)">b</text>
 </g>
 <g class="m-basic" font-size="12" fill="var(--colorNeutralForeground2)">
-<text x="300" y="312">관을 감는 고리</text>
-<text x="400" y="96">구멍을 도는 고리</text>
+<text class="loop loop-a" x="300" y="312">관을 감는 고리</text>
+<text class="loop loop-b" x="400" y="96">구멍을 도는 고리</text>
 </g>
 <g class="m-expert" font-size="12" fill="var(--colorNeutralForeground2)">
 <text x="300" y="312">[a], [b] ∈ H₁(T², ℤ) ≅ ℤ²</text>
 <text x="24" y="28">복소 토러스 ℂ/Λ: 1차원 대수다양체(타원곡선)</text>
 </g>
 </svg>
+<span id="hodge-loop-status" aria-live="polite" style="font-size: 12px; color: var(--colorNeutralForeground2); min-height: 18px"></span>
 </figure>
 <figure style="margin: 0; flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <m-basic><figcaption id="hodge-cap-b" style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">K3 곡면의 '구멍 지도'</figcaption></m-basic>

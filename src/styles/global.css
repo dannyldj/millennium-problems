@@ -32,3 +32,10 @@ fluent-accordion { box-sizing: border-box; max-width: 100%; }
 .problem-card:has(.card-link:focus-visible) { outline: 2px solid var(--colorStrokeFocus2); outline-offset: 2px; }
 .problem-card .card-link:focus-visible { outline: none; }
 @media (prefers-reduced-motion: reduce) { .problem-card { transition: none; } .problem-card:hover { transform: none; } }
+
+/* 호지: 실행 버튼이 토러스 위의 고리를 하나씩 강조 (data-focus가 없으면 기본 모습) */
+#hodge-torus .loop { transition: opacity 200ms ease, stroke-width 200ms ease; }
+#hodge-torus[data-focus='a'] .loop-b, #hodge-torus[data-focus='b'] .loop-a { opacity: 0.2; }
+#hodge-torus[data-focus='a'] path.loop-a { stroke-width: 6; }
+#hodge-torus[data-focus='b'] ellipse.loop-b { stroke-width: 6; }
+#hodge-torus[data-focus='a'] text.loop-a, #hodge-torus[data-focus='b'] text.loop-b { font-weight: 700; }
