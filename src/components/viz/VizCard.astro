@@ -1,0 +1,36 @@
+---
+// 시각화 카드: 머리말(제목·부제·컨트롤)과 본문(그림·설명 열).
+// subtitle 슬롯에는 <m-basic><span>…</span></m-basic> / <m-expert><span>…</span></m-expert> 부제를,
+// controls 슬롯에는 슬라이더·스위치·세그먼트·실행 버튼을, 기본 슬롯에는 VizFigure / VizAside를 넣는다.
+interface Props { title: string; id?: string }
+const { title, id = 'viz-h' } = Astro.props;
+---
+<section aria-labelledby={id} class="viz">
+<div class="card">
+<div class="head">
+<div class="titles">
+<h2 id={id} class="title">{title}</h2>
+<slot name="subtitle" />
+</div>
+<div class="controls">
+<slot name="controls" />
+</div>
+</div>
+<div class="body">
+<slot />
+</div>
+</div>
+</section>
+<style>
+  .viz { max-width: 1200px; margin: 0 auto; padding: 0 32px 40px; }
+  .card { background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; box-shadow: var(--shadow4); display: flex; flex-direction: column; }
+  .head { padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--colorNeutralStroke2); }
+  .titles { display: flex; flex-direction: column; gap: 2px; }
+  .title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
+  /* 부제 span (안쪽 span은 건드리지 않도록 m-basic / m-expert의 직계 자식만) */
+  .titles > :global(m-basic > span), .titles > :global(m-expert > span) { color: var(--colorNeutralForeground3); }
+  .controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+  /* 라벨이 앞에 붙는 필드(슬라이더)는 폭을 고정한다 */
+  .controls > :global(fluent-field[label-position='before']) { width: 260px; }
+  .body { padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+</style>

@@ -44,20 +44,17 @@ export function bindSwitch(prefix: string, cb: (on: boolean) => void) {
   run();
 }
 
-/** 세그먼트 버튼 그룹([role=group][aria-label=name]): 선택 시 aria-pressed와 활성/비활성 인라인 스타일을 맞바꾸고 cb(index) 호출. */
+/**
+ * 세그먼트 버튼 그룹([role=group][aria-label=name]): 선택 시 aria-pressed를 맞바꾸고 cb(index) 호출.
+ * 활성/비활성 모양은 [aria-pressed="true"] 상태에 따라 CSS(components/viz/Segmented.astro)가 정한다.
+ */
 export function bindSegmented(name: string, cb: (i: number) => void) {
   const g = document.querySelector<HTMLElement>(`[role="group"][aria-label="${name}"]`);
   if (!g) throw new Error(`segmented group not found: ${name}`);
   const btns = [...g.querySelectorAll<HTMLButtonElement>('button')];
   const on = btns.find((b) => b.getAttribute('aria-pressed') === 'true') ?? btns[0];
-  const off = btns.find((b) => b !== on)!;
-  const styleOn = on.getAttribute('style')!;
-  const styleOff = off.getAttribute('style')!;
   const select = (i: number) => {
-    btns.forEach((b, j) => {
-      b.setAttribute('aria-pressed', String(i === j));
-      b.setAttribute('style', i === j ? styleOn : styleOff);
-    });
+    btns.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
     cb(i);
   };
   btns.forEach((b, i) => b.addEventListener('click', () => select(i)));

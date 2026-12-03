@@ -1,13 +1,15 @@
-<section aria-labelledby="viz-h" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px">
-<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; box-shadow: var(--shadow4); display: flex; flex-direction: column">
-<div style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--colorNeutralStroke2)">
-<div style="display: flex; flex-direction: column; gap: 2px">
-<h2 id="viz-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">유리점 만들기</h2>
-<m-basic><span style="color: var(--colorNeutralForeground3)">직선 하나로 두 점에서 새 점을 만들어 냅니다</span></m-basic>
-<m-expert><span style="color: var(--colorNeutralForeground3)">곡선 E : <span data-bsd="eq">y² = x³ − x + 1</span> 위의 군 연산</span></m-expert>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center">
-<fluent-field label-position="before" style="width: 260px">
+import VizCard from '../../../components/viz/VizCard.astro';
+import VizFigure from '../../../components/viz/VizFigure.astro';
+import VizAside from '../../../components/viz/VizAside.astro';
+import LegendItem from '../../../components/viz/LegendItem.astro';
+
+<VizCard title="유리점 만들기">
+<Fragment slot="subtitle">
+<m-basic><span>직선 하나로 두 점에서 새 점을 만들어 냅니다</span></m-basic>
+<m-expert><span>곡선 E : <span data-bsd="eq">y² = x³ − x + 1</span> 위의 군 연산</span></m-expert>
+</Fragment>
+<Fragment slot="controls">
+<fluent-field label-position="before">
 <label slot="label">계수 a = −1, b = 1</label>
 <fluent-slider slot="input" min="-3" max="3" step="1" value="-1" size="small"></fluent-slider>
 </fluent-field>
@@ -19,24 +21,20 @@
 <svg slot="start" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M6 4.6v10.8c0 .8.9 1.2 1.5.8l8.1-5.4c.6-.4.6-1.2 0-1.6L7.5 3.8C6.9 3.4 6 3.8 6 4.6Z"></path></svg>
 {'2P, 3P … 만들기'}
 </fluent-button>
-</div>
-</div>
-<div style="padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<figure style="margin: 0; flex: 2 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<m-basic><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">타원곡선 위의 점 더하기</figcaption></m-basic>
-<m-expert><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">현–접선 작도: $P + Q = -R$</figcaption></m-expert>
-<svg id="bsd-fig" viewBox="0 0 560 440" style="width: 100%; height: auto; display: block" role="img" aria-label="타원곡선 y²=x³−x+1. 유리점 P(−1,1)과 Q(0,1)을 잇는 직선이 곡선과 R(1,1)에서 다시 만나고, R을 x축에 대해 뒤집은 (1,−1)이 P+Q이다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
+</Fragment>
+<VizFigure flex="2 1 480px">
+<m-basic><figcaption>타원곡선 위의 점 더하기</figcaption></m-basic>
+<m-expert><figcaption>현–접선 작도: $P + Q = -R$</figcaption></m-expert>
+<svg id="bsd-fig" viewBox="0 0 560 440" class="chart-svg" role="img" aria-label="타원곡선 y²=x³−x+1. 유리점 P(−1,1)과 Q(0,1)을 잇는 직선이 곡선과 R(1,1)에서 다시 만나고, R을 x축에 대해 뒤집은 (1,−1)이 P+Q이다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
 <g stroke="var(--colorNeutralStroke3)" stroke-width="1"><line x1="129.3" y1="20.0" x2="129.3" y2="410.0"></line><line x1="307.9" y1="20.0" x2="307.9" y2="410.0"></line><line x1="397.1" y1="20.0" x2="397.1" y2="410.0"></line><line x1="486.4" y1="20.0" x2="486.4" y2="410.0"></line><line x1="40.0" y1="340.8" x2="540.0" y2="340.8"></line><line x1="40.0" y1="277.9" x2="540.0" y2="277.9"></line><line x1="40.0" y1="152.1" x2="540.0" y2="152.1"></line><line x1="40.0" y1="89.2" x2="540.0" y2="89.2"></line></g>
 <line x1="40.0" y1="215.0" x2="540.0" y2="215.0" stroke="var(--colorNeutralForeground3)" stroke-width="1.5"></line>
 <line x1="218.6" y1="20.0" x2="218.6" y2="410.0" stroke="var(--colorNeutralForeground3)" stroke-width="1.5"></line>
 <g font-size="11" fill="var(--colorNeutralForeground3)" text-anchor="middle"><text x="129.3" y="231.0">−1</text><text x="307.9" y="231.0">1</text><text x="397.1" y="231.0">2</text><text x="486.4" y="231.0">3</text><text x="210.6" y="344.8" text-anchor="end">−4</text><text x="210.6" y="281.9" text-anchor="end">−2</text><text x="210.6" y="156.1" text-anchor="end">2</text><text x="210.6" y="93.2" text-anchor="end">4</text></g>
 <g id="bsd-dyn"></g>
 </svg>
-</figure>
-<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<m-basic><div style="display: flex; flex-direction: column; gap: 16px"><div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="6" fill="var(--colorBrandForeground1)"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">유리점</span><span style="color: var(--colorNeutralForeground2)">좌표가 모두 분수(유리수)인 점입니다. 이 곡선에는 <span data-bsd="pts-basic">P, Q, (3, 5)</span> 같은 점이 있습니다.</span></div></div><div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="6" fill="var(--colorPaletteDarkOrangeForeground1)"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">점의 덧셈</span><span style="color: var(--colorNeutralForeground2)">두 유리점을 직선으로 이으면 세 번째 교점도 유리점입니다. 이를 뒤집은 점을 두 점의 '합'으로 정합니다.</span></div></div><div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">끝없이 생겨날까?</span><span style="color: var(--colorNeutralForeground2)">덧셈을 반복해 유리점이 무한히 생기는 곡선도 있고, 몇 개에서 멈추는 곡선도 있습니다. 어느 쪽인지 미리 아는 방법이 문제입니다.</span></div></div></div></m-basic>
-<m-expert><div style="display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 600">곡선 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">E : <span data-bsd="eq">y² = x³ − x + 1</span></span></span><table style="border-collapse: collapse; font-size: 13px; width: 100%"><tbody><tr><th scope="row" style="text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); font-weight: 600; color: var(--colorNeutralForeground2)">계수</th><td style="padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); font-family: 'Cambria Math', 'Times New Roman', serif" data-bsd="ab">a = −1, b = 1</td></tr><tr><th scope="row" style="text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); font-weight: 600; color: var(--colorNeutralForeground2)">판별식 Δ</th><td style="padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); font-family: 'Cambria Math', 'Times New Roman', serif" data-bsd="disc">−16(4a³ + 27b²) = −368</td></tr><tr><th scope="row" style="text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); font-weight: 600; color: var(--colorNeutralForeground2)">비틀림 아닌 점</th><td style="padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); font-family: 'Cambria Math', 'Times New Roman', serif" data-bsd="nt">(3, 5)</td></tr><tr><th scope="row" style="text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); font-weight: 600; color: var(--colorNeutralForeground2)">결론</th><td style="padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); font-family: 'Cambria Math', 'Times New Roman', serif" data-bsd="concl">rank E(ℚ) ≥ 1</td></tr></tbody></table><span style="font-size: 12px; line-height: 16px; color: var(--colorNeutralForeground3)" data-bsd="note">나겔–루츠 정리에 따르면 비틀림 점은 정수 좌표이고 y = 0이거나 y²이 4a³ + 27b² = 23을 나눕니다. (3, 5)는 y = 5이므로 무한 위수의 점이고, 따라서 랭크는 1 이상입니다.</span></div></m-expert>
-</aside>
-</div>
-</div>
-</section>
+</VizFigure>
+<VizAside>
+<m-basic><div><LegendItem title="유리점"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" slot="icon"><circle cx="8" cy="8" r="6" fill="var(--colorBrandForeground1)"></circle></svg>좌표가 모두 분수(유리수)인 점입니다. 이 곡선에는 <span data-bsd="pts-basic">P, Q, (3, 5)</span> 같은 점이 있습니다.</LegendItem><LegendItem title="점의 덧셈"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" slot="icon"><circle cx="8" cy="8" r="6" fill="var(--colorPaletteDarkOrangeForeground1)"></circle></svg>두 유리점을 직선으로 이으면 세 번째 교점도 유리점입니다. 이를 뒤집은 점을 두 점의 '합'으로 정합니다.</LegendItem><LegendItem title="끝없이 생겨날까?"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" slot="icon"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></circle></svg>덧셈을 반복해 유리점이 무한히 생기는 곡선도 있고, 몇 개에서 멈추는 곡선도 있습니다. 어느 쪽인지 미리 아는 방법이 문제입니다.</LegendItem></div></m-basic>
+<m-expert><div><span class="text-strong">곡선 <span class="math-italic">E : <span data-bsd="eq">y² = x³ − x + 1</span></span></span><table class="viz-table viz-table-kv"><tbody><tr><th scope="row">계수</th><td data-bsd="ab">a = −1, b = 1</td></tr><tr><th scope="row">판별식 Δ</th><td data-bsd="disc">−16(4a³ + 27b²) = −368</td></tr><tr><th scope="row">비틀림 아닌 점</th><td data-bsd="nt">(3, 5)</td></tr><tr><th scope="row">결론</th><td data-bsd="concl">rank E(ℚ) ≥ 1</td></tr></tbody></table><span class="footnote" data-bsd="note">나겔–루츠 정리에 따르면 비틀림 점은 정수 좌표이고 y = 0이거나 y²이 4a³ + 27b² = 23을 나눕니다. (3, 5)는 y = 5이므로 무한 위수의 점이고, 따라서 랭크는 1 이상입니다.</span></div></m-expert>
+</VizAside>
+</VizCard>

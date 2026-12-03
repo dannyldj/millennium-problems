@@ -1,13 +1,16 @@
-<section aria-labelledby="viz-h" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px">
-<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; box-shadow: var(--shadow4); display: flex; flex-direction: column">
-<div style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--colorNeutralStroke2)">
-<div style="display: flex; flex-direction: column; gap: 2px">
-<h2 id="viz-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">시간이 얼마나 걸릴까</h2>
-<m-basic><span style="color: var(--colorNeutralForeground3)">확인하는 시간과 푸는 시간, 그리고 두 가지 세계</span></m-basic>
-<m-expert><span style="color: var(--colorNeutralForeground3)">증가율 비교와 복잡도 류의 포함 관계</span></m-expert>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center">
-<fluent-field label-position="before" style="width: 260px">
+import VizCard from '../../../components/viz/VizCard.astro';
+import VizFigure from '../../../components/viz/VizFigure.astro';
+import VizAside from '../../../components/viz/VizAside.astro';
+import LegendItem from '../../../components/viz/LegendItem.astro';
+import Segmented from '../../../components/viz/Segmented.astro';
+
+<VizCard title="시간이 얼마나 걸릴까">
+<Fragment slot="subtitle">
+<m-basic><span>확인하는 시간과 푸는 시간, 그리고 두 가지 세계</span></m-basic>
+<m-expert><span>증가율 비교와 복잡도 류의 포함 관계</span></m-expert>
+</Fragment>
+<Fragment slot="controls">
+<fluent-field label-position="before">
 <label slot="label">문제 크기 n = 60</label>
 <fluent-slider slot="input" min="10" max="100" step="10" value="60" size="small"></fluent-slider>
 </fluent-field>
@@ -15,17 +18,12 @@
 <label slot="label">로그 눈금</label>
 <fluent-switch slot="input" checked></fluent-switch>
 </fluent-field>
-<div role="group" aria-label="가정" style="display: inline-flex; padding: 2px; gap: 2px; background: var(--colorNeutralBackground3); border: 1px solid var(--colorNeutralStroke2); border-radius: 6px">
-<button type="button" aria-pressed="true" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: none; border-radius: 4px; background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1); font-family: inherit; font-weight: 600; font-size: 13px; box-shadow: var(--shadow2); cursor: pointer">P ≠ NP</button>
-<button type="button" aria-pressed="false" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: none; border-radius: 4px; background: transparent; color: var(--colorNeutralForeground2); font-family: inherit; font-size: 13px; cursor: pointer">P = NP</button>
-</div>
-</div>
-</div>
-<div style="padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<figure style="margin: 0; flex: 2 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<m-basic><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">검증은 빠르고, 풀이는 느리다</figcaption></m-basic>
-<m-expert><figcaption data-pnp-caption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">다항 시간 대 지수 시간 (로그 눈금)</figcaption></m-expert>
-<svg id="pnp-chart" viewBox="0 0 520 360" style="width: 100%; height: auto; display: block" role="img" aria-label="문제 크기 n이 1에서 60까지 커질 때 필요한 계산 단계 수(로그 눈금). n²과 n³은 완만하게, 2의 n제곱은 급격히 증가한다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
+<Segmented label="가정" options={['P ≠ NP', 'P = NP']} selected={0} />
+</Fragment>
+<VizFigure flex="2 1 420px">
+<m-basic><figcaption>검증은 빠르고, 풀이는 느리다</figcaption></m-basic>
+<m-expert><figcaption data-pnp-caption>다항 시간 대 지수 시간 (로그 눈금)</figcaption></m-expert>
+<svg id="pnp-chart" viewBox="0 0 520 360" class="chart-svg" role="img" aria-label="문제 크기 n이 1에서 60까지 커질 때 필요한 계산 단계 수(로그 눈금). n²과 n³은 완만하게, 2의 n제곱은 급격히 증가한다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
 <g stroke="var(--colorNeutralStroke3)" stroke-width="1"><line x1="56" y1="271.7" x2="496" y2="271.7"></line><line x1="56" y1="223.3" x2="496" y2="223.3"></line><line x1="56" y1="175.0" x2="496" y2="175.0"></line><line x1="56" y1="126.7" x2="496" y2="126.7"></line><line x1="56" y1="78.3" x2="496" y2="78.3"></line><line x1="56" y1="30.0" x2="496" y2="30.0"></line></g>
 <line x1="56" y1="175.0" x2="496" y2="175.0" stroke="var(--colorNeutralForeground3)" stroke-width="1" stroke-dasharray="4 4"></line>
 <line x1="56" y1="54.2" x2="496" y2="54.2" stroke="var(--colorNeutralForeground3)" stroke-width="1" stroke-dasharray="4 4"></line>
@@ -41,29 +39,27 @@
 <g font-size="11" fill="var(--colorNeutralForeground3)" text-anchor="end"><text x="48" y="324.0">10<tspan dy="-5" font-size="8">0</tspan></text><text x="48" y="227.3">10<tspan dy="-5" font-size="8">6</tspan></text><text x="48" y="130.7">10<tspan dy="-5" font-size="8">12</tspan></text><text x="48" y="34.0">10<tspan dy="-5" font-size="8">18</tspan></text></g>
 <text x="276" y="356" font-size="11" text-anchor="middle" fill="var(--colorNeutralForeground2)">문제 크기 n</text>
 </svg>
-</figure>
-<figure style="margin: 0; flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<m-basic><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">문제들의 지도: 두 가지 세계</figcaption></m-basic>
-<m-expert><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">복잡도 류의 포함 관계</figcaption></m-expert>
-<div id="pnp-euler" role="img" aria-label="두 가지 경우의 포함 관계 그림. P와 NP가 다르면 P와 NP-완전 문제가 NP 안에서 분리되고, 같으면 하나로 합쳐진다." style="display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 12px">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">P ≠ NP일 때</span>
-<div style="position: relative; height: 170px; border-radius: 8px; background: var(--colorNeutralBackground2)">
-<div style="position: absolute; left: 4%; top: 10px; width: 92%; height: 150px; border-radius: 50%; background: var(--colorNeutralBackground1); border: 2px solid var(--colorNeutralStroke1); display: flex; align-items: center; justify-content: center; "><span style="font-weight: 600; font-size: 13px; color: var(--colorNeutralForeground2); text-align: center"></span></div>
-<span style="position: absolute; left: 44%; top: 20px; font-size: 13px; font-weight: 600; color: var(--colorNeutralForeground2)">NP</span>
-<div style="position: absolute; left: 12%; top: 46px; width: 40%; height: 90px; border-radius: 50%; background: var(--colorBrandBackground2); border: 2px solid var(--colorBrandStroke1); display: flex; align-items: center; justify-content: center; "><span style="font-weight: 600; font-size: 13px; color: var(--colorBrandForeground1); text-align: center">P<br /><span style="font-weight: 400; font-size: 11px">빨리 풀림</span></span></div>
-<div style="position: absolute; left: 60%; top: 46px; width: 32%; height: 90px; border-radius: 50%; background: var(--colorPaletteDarkOrangeBackground1); border: 2px solid var(--colorPaletteDarkOrangeBorder2); display: flex; align-items: center; justify-content: center; "><span style="font-weight: 600; font-size: 13px; color: var(--colorPaletteDarkOrangeForeground2); text-align: center">NP-완전</span></div>
+</VizFigure>
+<VizFigure flex="1 1 280px">
+<m-basic><figcaption>문제들의 지도: 두 가지 세계</figcaption></m-basic>
+<m-expert><figcaption>복잡도 류의 포함 관계</figcaption></m-expert>
+<div id="pnp-euler" role="img" aria-label="두 가지 경우의 포함 관계 그림. P와 NP가 다르면 P와 NP-완전 문제가 NP 안에서 분리되고, 같으면 하나로 합쳐진다." class="euler">
+<div class="euler-panel">
+<span class="euler-label">P ≠ NP일 때</span>
+<div class="euler-box" data-pnp-box>
+<div class="euler-set euler-np"><span></span></div>
+<span class="euler-np-label">NP</span>
+<div class="euler-set euler-p"><span>P<br /><span class="euler-note">빨리 풀림</span></span></div>
+<div class="euler-set euler-npc"><span>NP-완전</span></div>
 </div></div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">P = NP일 때</span>
-<div style="position: relative; height: 170px; border-radius: 8px; background: var(--colorNeutralBackground2)">
-<div style="position: absolute; left: 10%; top: 16px; width: 80%; height: 138px; border-radius: 50%; background: var(--colorBrandBackground2); border: 2px solid var(--colorBrandStroke1); display: flex; align-items: center; justify-content: center; "><span style="font-weight: 600; font-size: 13px; color: var(--colorBrandForeground1); text-align: center">P = NP = NP-완전<br /><span style="font-weight: 400; font-size: 11px">(자명한 문제 제외)</span></span></div>
+<div class="euler-panel">
+<span class="euler-label">P = NP일 때</span>
+<div class="euler-box" data-pnp-box>
+<div class="euler-set euler-merged"><span>P = NP = NP-완전<br /><span class="euler-note">(자명한 문제 제외)</span></span></div>
 </div></div></div>
-</figure>
-<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<m-basic><div style="display: flex; flex-direction: column; gap: 16px"><div style="display: flex; gap: 12px"><svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true" style="flex: none; margin-top: 2px"><line x1="0" y1="8" x2="28" y2="8" stroke="var(--colorBrandForeground1)" stroke-width="2.5"></line></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">확인하기</span><span style="color: var(--colorNeutralForeground2)">스도쿠 답을 받으면 칸마다 규칙만 확인하면 됩니다. 칸이 늘어도 일이 완만하게 늘어납니다.</span></div></div><div style="display: flex; gap: 12px"><svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true" style="flex: none; margin-top: 2px"><line x1="0" y1="8" x2="28" y2="8" stroke="var(--colorPaletteDarkOrangeForeground1)" stroke-width="2.5"></line></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">풀기</span><span style="color: var(--colorNeutralForeground2)">알려진 일반적인 방법은 가능성을 하나하나 따져야 해서, 크기가 조금만 커져도 일이 폭발적으로 늘어납니다.</span></div></div><div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">질문</span><span style="color: var(--colorNeutralForeground2)">확인이 빠른 문제는 사실 모두 빨리 푸는 방법이 있는데 우리가 못 찾은 것일까요?</span></div></div></div></m-basic>
-<m-expert><div style="display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 600">정의</span><span style="font-size: 15px; line-height: 24px">$\displaystyle \mathrm{P} = \bigcup_k \mathrm{TIME}(n^k)$<br  />$L \in \mathrm{NP} \iff \exists$ 다항 시간 $V,\ \exists k :$<br  />$x \in L \iff \exists w,\ |w| \le |x|^k,\ V(x, w) = 1$</span><span style="font-size: 12px; line-height: 16px; color: var(--colorNeutralForeground3)">P ⊆ NP는 자명합니다. 쿡–레빈 정리에 의해 SAT가 NP-완전이므로, SAT ∈ P이면 P = NP입니다.</span></div></m-expert>
-</aside>
-</div>
-</div>
-</section>
+</VizFigure>
+<VizAside>
+<m-basic><div><LegendItem title="확인하기"><svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true" slot="icon"><line x1="0" y1="8" x2="28" y2="8" stroke="var(--colorBrandForeground1)" stroke-width="2.5"></line></svg>스도쿠 답을 받으면 칸마다 규칙만 확인하면 됩니다. 칸이 늘어도 일이 완만하게 늘어납니다.</LegendItem><LegendItem title="풀기"><svg width="28" height="16" viewBox="0 0 28 16" aria-hidden="true" slot="icon"><line x1="0" y1="8" x2="28" y2="8" stroke="var(--colorPaletteDarkOrangeForeground1)" stroke-width="2.5"></line></svg>알려진 일반적인 방법은 가능성을 하나하나 따져야 해서, 크기가 조금만 커져도 일이 폭발적으로 늘어납니다.</LegendItem><LegendItem title="질문"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" slot="icon"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></circle></svg>확인이 빠른 문제는 사실 모두 빨리 푸는 방법이 있는데 우리가 못 찾은 것일까요?</LegendItem></div></m-basic>
+<m-expert><div><span class="text-strong">정의</span><span class="formula-15">$\displaystyle \mathrm{P} = \bigcup_k \mathrm{TIME}(n^k)$<br  />$L \in \mathrm{NP} \iff \exists$ 다항 시간 $V,\ \exists k :$<br  />$x \in L \iff \exists w,\ |w| \le |x|^k,\ V(x, w) = 1$</span><span class="footnote">P ⊆ NP는 자명합니다. 쿡–레빈 정리에 의해 SAT가 NP-완전이므로, SAT ∈ P이면 P = NP입니다.</span></div></m-expert>
+</VizAside>
+</VizCard>

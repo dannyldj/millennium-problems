@@ -50,16 +50,17 @@ src/
   content/
     hub.mdx           허브 본문 (index.astro가 직접 import)
     problems/         문제 본문 MDX (<slug>.mdx, 컬렉션 항목). 글은 마크다운
-      parts/            시각화·그림 블록 (<slug>-viz.mdx 등, 디자인 마크업 그대로, 컬렉션 항목 아님)
+      parts/            시각화·그림 블록 (<slug>-viz.mdx 등, 컬렉션 항목 아님)
   data/problems.ts  문제 순서와 제목 (이전/다음 링크, 허브 카드의 기준)
   lib/base.ts       base 경로 헬퍼
   layouts/Base.astro  공통 레이아웃, 테마·모드 초기화, KaTeX CSS
   components/       SiteHeader, PrevNextNav (하단 이전/다음 카드), ProblemNav (고정 버튼)
     page/             문제 페이지 레이아웃 (ProblemHero, Section, Step, Formula, FigureCard, WhyCard, Timeline, References …)
     hub/              허브 레이아웃 (HubHero, ProblemCard, HubTimeline, HubFooter, 카드 아이콘)
+    viz/              시각화 카드 (VizCard, VizFigure, VizAside, LegendItem, Segmented)
   viz/              문제별 시각화와 컨트롤 바인딩
     controls.ts       슬라이더·스위치·세그먼트·실행 버튼 공통 헬퍼
-  styles/           Fluent 테마 토큰, 전역 스타일
+  styles/           Fluent 테마 토큰, 전역 스타일, 본문 MDX용 클래스 (content.css)
 public/vendor/fluent/  Fluent 웹 컴포넌트 번들
 ```
 
@@ -80,7 +81,7 @@ public/vendor/fluent/  Fluent 웹 컴포넌트 번들
   </Fragment>
   </Step>
   ```
-- **시각화·그림**: 컨트롤과 SVG가 있는 블록은 `src/content/problems/parts/`의 MDX 조각(컬렉션 항목이 아님)으로 두고 본문에서 `<Viz />`처럼 불러옵니다. 시각화 스크립트가 찾는 id·`data-*`·라벨이 들어 있으므로 고칠 때 이 값들을 유지해야 합니다.
+- **시각화·그림**: 컨트롤과 SVG가 있는 블록은 `src/content/problems/parts/`의 MDX 조각(컬렉션 항목이 아님)으로 두고 본문에서 `<Viz />`처럼 불러옵니다. 시각화 스크립트가 찾는 id·`data-*`·라벨이 들어 있으므로 고칠 때 이 값들을 유지해야 합니다. 카드 틀(머리말·컨트롤·그림 열·설명 열·범례)과 세그먼트 버튼은 `components/viz/`의 컴포넌트로, 나머지 모양은 `src/styles/content.css`의 클래스로 지정하고 인라인 `style`은 쓰지 않습니다(막대 길이처럼 값 자체가 데이터인 경우만 `style="--w: 66%"` 같은 사용자 정의 속성). 세그먼트 버튼의 선택 모양은 `aria-pressed` 상태로 CSS가 정하고, `bindSegmented`는 `aria-pressed`만 바꿉니다.
 - **수식**: MDX 안의 `$…$`를 `remark-math`와 `rehype-katex`가 빌드할 때 KaTeX로 렌더링합니다(런타임 JS 없음). `.astro` 파일 안에서는 `$…$`가 렌더링되지 않으므로 수식이 들어간 블록은 MDX로 둡니다. 글자 그대로의 `$`는 `\$`로 씁니다. SVG 안의 라벨과 시각화 스크립트가 만드는 수식은 KaTeX를 쓰지 않습니다.
 - **MDX 작성 시 주의**: 줄 맨 앞의 `-`, `+`, `>`, `#`, `1. `은 마크다운 문법이 됩니다. 글 안의 `<글자`는 JSX로, `{` `}`는 식으로 읽히므로 수식 안에 넣거나 이스케이프합니다. HTML 블록을 열고 같은 줄에서 닫지 않을 때는 여는 태그 뒤에서 줄을 바꿉니다. 태그 없이 글자만 있는 줄은 `<p>`로 감싸지므로, HTML 안의 그런 텍스트는 `{'…'}`로 씁니다(실행 버튼 라벨).
 - **교양/전문 모드**: `<m-basic>`, `<m-expert>` 요소와 `html[data-mode]` 속성으로 보이는 내용을 전환합니다. 선택은 `localStorage`의 `mp-mode`에 저장됩니다.

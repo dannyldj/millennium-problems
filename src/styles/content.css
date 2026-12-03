@@ -1,0 +1,103 @@
+/*
+ * 본문 MDX(src/content/problems/parts/*.mdx)에서 쓰는 전역 클래스.
+ * 반복되는 구조(시각화 카드·세그먼트·그림 열·설명 열·범례)는 components/viz/의 컴포넌트가 맡고,
+ * 여기에는 MDX가 직접 쓰는 글자 모양과 문제별 그림 블록의 배치만 둔다.
+ * 컴포넌트의 스코프 클래스(.title, .card, .formula, .note …)와 겹치지 않는 이름을 쓴다.
+ */
+
+/* ── 공통 ── */
+.chart-svg { width: 100%; height: auto; display: block; }
+.text-strong { font-weight: 600; }
+.text-regular { font-weight: 400; }
+.text-secondary { font-size: 13px; color: var(--colorNeutralForeground2); }
+.text-caption { font-size: 12px; color: var(--colorNeutralForeground3); }
+.math-italic { font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic; }
+
+/* 시각화 설명 열(전문)의 수식 줄: 크기는 수식마다 다르다 */
+.formula-15 { font-size: 15px; line-height: 24px; }
+.formula-16 { font-size: 16px; line-height: 24px; }
+.formula-16-loose { font-size: 16px; line-height: 26px; }
+.formula-17 { font-size: 17px; line-height: 26px; }
+.formula-18 { font-size: 18px; line-height: 28px; }
+/* 시각화 설명 열 끝의 작은 주석 */
+.footnote { font-size: 12px; line-height: 16px; color: var(--colorNeutralForeground3); }
+/* 그림 아래 상태 문구 (live는 비어 있어도 한 줄 높이를 잡아 둔다) */
+.viz-status { font-size: 12px; color: var(--colorNeutralForeground2); }
+.viz-status-live { min-height: 18px; }
+
+/* 시각화 설명 열의 작은 표 */
+.viz-table { border-collapse: collapse; font-size: 13px; width: 100%; }
+/* 항목–값 표 (버치–스위너턴다이어) */
+.viz-table-kv th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); font-weight: 600; color: var(--colorNeutralForeground2); }
+.viz-table-kv td { padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); font-family: 'Cambria Math', 'Times New Roman', serif; }
+/* 영점 목록 (리만): 마지막 열은 오른쪽 정렬 숫자 */
+.viz-table-zeros th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke1); font-weight: 600; color: var(--colorNeutralForeground2); }
+.viz-table-zeros tbody { font-family: Consolas, 'Courier New', monospace; }
+.viz-table-zeros td { padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); }
+.viz-table-zeros th:last-child, .viz-table-zeros td:last-child { text-align: right; }
+
+/* ── FigureCard(“어디까지 알려졌나” 등)의 오른쪽 그림 열 ── */
+.figure-col { flex: 2 1 520px; min-width: 0; }
+figure.figure-col, .figure-col > figure { margin: 0; }
+
+/* 범례 목록 (FigureCard aside 슬롯) */
+.key-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.key-list > li { display: flex; align-items: center; gap: 10px; }
+.key-icon { flex: none; margin-top: 2px; }
+.swatch { width: 28px; height: 16px; border-radius: 3px; }
+.swatch-proved { background: var(--colorStatusSuccessBackground2); }
+.swatch-open { border: 2px dashed var(--colorNeutralStroke1); box-sizing: border-box; }
+
+/* 호지: 차원 n × 여차원 p 증명 현황 격자 */
+.proof-grid { display: grid; grid-template-columns: 72px repeat(6, minmax(0, 1fr)); gap: 6px; align-items: center; }
+.proof-col-head { font-size: 12px; color: var(--colorNeutralForeground3); text-align: center; }
+.proof-row-head { font-size: 13px; font-weight: 600; color: var(--colorNeutralForeground2); display: flex; align-items: center; }
+.proof-cell { height: 40px; border-radius: 4px; background: var(--colorStatusSuccessBackground2); color: var(--colorStatusSuccessForeground2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; }
+.proof-cell-open { background: var(--colorNeutralBackground1); border: 2px dashed var(--colorNeutralStroke1); color: var(--colorNeutralForeground1); }
+/* 호지 다이아몬드: 격자 크기(--size)와 칸 위치(--col, --row)만 요소마다 다르다. 빌드 마크업과 viz/hodge.ts가 같은 클래스를 쓴다. */
+.hodge-grid { display: grid; grid-template-columns: repeat(var(--size), minmax(0, 1fr)); grid-template-rows: repeat(var(--size), 48px); gap: 6px; padding: 16px; background: var(--colorNeutralBackground2); border-radius: 8px; }
+.hodge-cell { grid-column: var(--col); grid-row: var(--row); height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.hodge-cell-value { background-color: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke1); color: var(--colorNeutralForeground1); font-weight: 600; }
+.hodge-cell-zero { background-color: var(--colorNeutralBackground3); color: var(--colorNeutralForeground3); }
+.hodge-cell-cycle { background-color: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); font-weight: 600; }
+
+/* 나비에–스토크스: 알려진 결과 표 (열: 상황 · 알려진 결과 · 상태) */
+.table-scroll { overflow-x: auto; }
+.status-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.status-table th { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--colorNeutralStroke1); color: var(--colorNeutralForeground2); font-weight: 600; }
+.status-table td { padding: 10px 12px; border-bottom: 1px solid var(--colorNeutralStroke3); }
+.status-table td:first-child { font-weight: 600; }
+.status-table td:nth-child(2) { color: var(--colorNeutralForeground2); }
+.status-table th:last-child, .status-table td:last-child { text-align: right; }
+
+/* P 대 NP: NP-완전 문제 카드 */
+.np-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 12px; }
+.np-card { background: var(--colorNeutralBackground2); border-radius: 6px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.np-card-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* 푸앵카레: 차원별 해결 시기 막대 (막대 길이는 --w) */
+.dim-timeline { display: flex; flex-direction: column; gap: 14px; }
+.dim-row { display: grid; grid-template-columns: 96px minmax(0, 1fr) 140px; gap: 12px; align-items: center; }
+.dim-row-axis { align-items: normal; }
+.dim-track { height: 20px; background: var(--colorNeutralBackground3); border-radius: 4px; position: relative; }
+.dim-fill { position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); border-radius: 4px; background: var(--colorNeutralStroke1); }
+.dim-fill-done { background: var(--colorStatusSuccessBackground3); }
+.dim-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--colorNeutralForeground3); }
+
+/* P 대 NP 시각화: 두 가지 세계의 포함 관계 그림 (#pnp-euler, 패널은 p-vs-np.ts가 강조) */
+.euler { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 12px; }
+.euler-panel { display: flex; flex-direction: column; gap: 6px; }
+.euler-label { font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2); }
+.euler-box { position: relative; height: 170px; border-radius: 8px; background: var(--colorNeutralBackground2); }
+.euler-set { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.euler-set > span { font-weight: 600; font-size: 13px; text-align: center; }
+.euler-np { left: 4%; top: 10px; width: 92%; height: 150px; background: var(--colorNeutralBackground1); border: 2px solid var(--colorNeutralStroke1); }
+.euler-np > span { color: var(--colorNeutralForeground2); }
+.euler-p, .euler-merged { background: var(--colorBrandBackground2); border: 2px solid var(--colorBrandStroke1); }
+.euler-p > span, .euler-merged > span { color: var(--colorBrandForeground1); }
+.euler-p { left: 12%; top: 46px; width: 40%; height: 90px; }
+.euler-merged { left: 10%; top: 16px; width: 80%; height: 138px; }
+.euler-npc { left: 60%; top: 46px; width: 32%; height: 90px; background: var(--colorPaletteDarkOrangeBackground1); border: 2px solid var(--colorPaletteDarkOrangeBorder2); }
+.euler-npc > span { color: var(--colorPaletteDarkOrangeForeground2); }
+.euler-np-label { position: absolute; left: 44%; top: 20px; font-size: 13px; font-weight: 600; color: var(--colorNeutralForeground2); }
+.euler-note { font-weight: 400; font-size: 11px; }

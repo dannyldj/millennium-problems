@@ -1,13 +1,15 @@
-<section aria-labelledby="viz-h" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px">
-<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; box-shadow: var(--shadow4); display: flex; flex-direction: column">
-<div style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--colorNeutralStroke2)">
-<div style="display: flex; flex-direction: column; gap: 2px">
-<h2 id="viz-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">영점 지도</h2>
-<m-basic><span style="color: var(--colorNeutralForeground3)">제타 함수가 0이 되는 곳을 복소평면 위에 찍었습니다</span></m-basic>
-<m-expert><span style="color: var(--colorNeutralForeground3)">0 ≤ t ≤ <span id="rz-sub-t">50</span> 구간의 영점 <span id="rz-sub-n">10</span>개와 Hardy Z-함수</span></m-expert>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center">
-<fluent-field label-position="before" style="width: 260px">
+import VizCard from '../../../components/viz/VizCard.astro';
+import VizFigure from '../../../components/viz/VizFigure.astro';
+import VizAside from '../../../components/viz/VizAside.astro';
+import LegendItem from '../../../components/viz/LegendItem.astro';
+
+<VizCard title="영점 지도">
+<Fragment slot="subtitle">
+<m-basic><span>제타 함수가 0이 되는 곳을 복소평면 위에 찍었습니다</span></m-basic>
+<m-expert><span>0 ≤ t ≤ <span id="rz-sub-t">50</span> 구간의 영점 <span id="rz-sub-n">10</span>개와 Hardy Z-함수</span></m-expert>
+</Fragment>
+<Fragment slot="controls">
+<fluent-field label-position="before">
 <label slot="label">높이 t 범위: 0 – 50</label>
 <fluent-slider slot="input" min="10" max="100" step="10" value="50" size="small"></fluent-slider>
 </fluent-field>
@@ -19,12 +21,10 @@
 <svg slot="start" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M6 4.6v10.8c0 .8.9 1.2 1.5.8l8.1-5.4c.6-.4.6-1.2 0-1.6L7.5 3.8C6.9 3.4 6 3.8 6 4.6Z"></path></svg>
 {'영점 하나씩 보기'}
 </fluent-button>
-</div>
-</div>
-<div style="padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<figure style="margin: 0; flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">복소평면 <span style="font-weight: 400">$s = \sigma + it$</span></figcaption>
-<svg id="rz-svg-c" viewBox="0 0 400 490" style="width: 100%; height: auto; display: block" role="img" aria-label="복소평면 위 리만 제타 함수의 영점. 비자명 영점 10개가 모두 Re(s)=1/2 직선 위에 있고, 자명한 영점은 음의 짝수 -2, -4에 있다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
+</Fragment>
+<VizFigure flex="1 1 380px">
+<figcaption>복소평면 <span class="text-regular">$s = \sigma + it$</span></figcaption>
+<svg id="rz-svg-c" viewBox="0 0 400 490" class="chart-svg" role="img" aria-label="복소평면 위 리만 제타 함수의 영점. 비자명 영점 10개가 모두 Re(s)=1/2 직선 위에 있고, 자명한 영점은 음의 짝수 -2, -4에 있다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
 <g id="rz-c-grid" stroke="var(--colorNeutralStroke3)" stroke-width="1">
 <line x1="40" y1="364" x2="380" y2="364"></line><line x1="40" y1="278" x2="380" y2="278"></line><line x1="40" y1="192" x2="380" y2="192"></line><line x1="40" y1="106" x2="380" y2="106"></line><line x1="40" y1="20" x2="380" y2="20"></line>
 </g>
@@ -70,11 +70,11 @@
 <g id="rz-c-gl" font-size="10" fill="var(--colorBrandForeground1)" font-style="italic"><text x="334" y="331.9">γ₁</text><text x="334" y="272.7">γ₂</text><text x="334" y="238.4">γ₃</text><text x="334" y="191.8">γ₄</text><text x="334" y="170.3">γ₅</text><text x="334" y="130.3">γ₆</text><text x="334" y="101.6">γ₇</text><text x="334" y="80.9">γ₈</text><text x="334" y="40.7">γ₉</text><text x="334" y="25.4">γ₁₀</text></g>
 </g>
 </svg>
-</figure>
-<figure style="margin: 0; flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<m-basic><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">임계선을 따라 올라가며 잰 함수 값</figcaption></m-basic>
-<m-expert><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">Hardy <span style="font-weight: 400">$Z(t)$</span>, <span style="font-weight: 400">$|Z(t)| = |\zeta(1/2 + it)|$</span></figcaption></m-expert>
-<svg id="rz-svg-z" viewBox="0 0 300 490" style="width: 100%; height: auto; display: block" role="img" aria-label="t가 0에서 50까지 증가할 때 Z(t)의 그래프. 곡선이 0을 지나는 높이가 왼쪽 영점의 높이와 일치한다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
+</VizFigure>
+<VizFigure flex="1 1 300px">
+<m-basic><figcaption>임계선을 따라 올라가며 잰 함수 값</figcaption></m-basic>
+<m-expert><figcaption>Hardy <span class="text-regular">$Z(t)$</span>, <span class="text-regular">$|Z(t)| = |\zeta(1/2 + it)|$</span></figcaption></m-expert>
+<svg id="rz-svg-z" viewBox="0 0 300 490" class="chart-svg" role="img" aria-label="t가 0에서 50까지 증가할 때 Z(t)의 그래프. 곡선이 0을 지나는 높이가 왼쪽 영점의 높이와 일치한다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
 <g id="rz-z-grid" stroke="var(--colorNeutralStroke3)" stroke-width="1">
 <line x1="20" y1="364" x2="280" y2="364"></line><line x1="20" y1="278" x2="280" y2="278"></line><line x1="20" y1="192" x2="280" y2="192"></line><line x1="20" y1="106" x2="280" y2="106"></line><line x1="20" y1="20" x2="280" y2="20"></line>
 </g>
@@ -94,28 +94,26 @@
 <text x="158" y="484" font-size="11" fill="var(--colorNeutralForeground2)">0을 지나는 곳 = 영점</text>
 </g>
 </svg>
-</figure>
-<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+</VizFigure>
+<VizAside>
 <m-basic>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="6" fill="var(--colorBrandForeground1)"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">비자명 영점</span><span style="color: var(--colorNeutralForeground2)">지금까지 컴퓨터로 확인한 10조 개가 넘는 영점이 모두 점선 위에 있었습니다. 하지만 '모두'라는 증명은 아직 없습니다.</span></div></div>
-<div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">자명한 영점</span><span style="color: var(--colorNeutralForeground2)">−2, −4, −6 … 처럼 음의 짝수에 있는, 이미 다 밝혀진 영점입니다.</span></div></div>
-<div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="2" y="2" width="12" height="12" rx="2" fill="var(--colorBrandBackground2)" stroke="var(--colorBrandStroke2)"></rect></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">임계 띠</span><span style="color: var(--colorNeutralForeground2)">흥미로운 영점이 모두 이 좁은 띠 안에 있다는 것까지는 증명됐습니다. 문제는 띠 한가운데 선 위에 '정확히' 있느냐입니다.</span></div></div>
+<div>
+<LegendItem title="비자명 영점"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" slot="icon"><circle cx="8" cy="8" r="6" fill="var(--colorBrandForeground1)"></circle></svg>지금까지 컴퓨터로 확인한 10조 개가 넘는 영점이 모두 점선 위에 있었습니다. 하지만 '모두'라는 증명은 아직 없습니다.</LegendItem>
+<LegendItem title="자명한 영점"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" slot="icon"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></circle></svg>−2, −4, −6 … 처럼 음의 짝수에 있는, 이미 다 밝혀진 영점입니다.</LegendItem>
+<LegendItem title="임계 띠"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" slot="icon"><rect x="2" y="2" width="12" height="12" rx="2" fill="var(--colorBrandBackground2)" stroke="var(--colorBrandStroke2)"></rect></svg>흥미로운 영점이 모두 이 좁은 띠 안에 있다는 것까지는 증명됐습니다. 문제는 띠 한가운데 선 위에 '정확히' 있느냐입니다.</LegendItem>
 </div>
 </m-basic>
 <m-expert>
-<div style="display: flex; flex-direction: column; gap: 12px">
-<span style="font-weight: 600">처음 10개 영점 <span style="font-weight: 400">$\rho_n = 1/2 + i\gamma_n$</span></span>
-<table style="border-collapse: collapse; font-size: 13px; width: 100%">
-<thead><tr><th scope="col" style="text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke1); font-weight: 600; color: var(--colorNeutralForeground2)">n</th><th scope="col" style="text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--colorNeutralStroke1); font-weight: 600; color: var(--colorNeutralForeground2)">γ<sub>n</sub></th></tr></thead>
-<tbody style="font-family: Consolas, 'Courier New', monospace">
-<tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">1</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">14.1347</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">2</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">21.0220</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">3</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">25.0109</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">4</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">30.4249</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">5</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">32.9351</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">6</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">37.5862</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">7</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">40.9187</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">8</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">43.3271</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">9</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">48.0052</td></tr><tr><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3)">10</td><td style="padding: 4px 8px; border-bottom: 1px solid var(--colorNeutralStroke3); text-align: right">49.7738</td></tr>
+<div>
+<span class="text-strong">처음 10개 영점 <span class="text-regular">$\rho_n = 1/2 + i\gamma_n$</span></span>
+<table class="viz-table viz-table-zeros">
+<thead><tr><th scope="col">n</th><th scope="col">γ<sub>n</sub></th></tr></thead>
+<tbody>
+<tr><td>1</td><td>14.1347</td></tr><tr><td>2</td><td>21.0220</td></tr><tr><td>3</td><td>25.0109</td></tr><tr><td>4</td><td>30.4249</td></tr><tr><td>5</td><td>32.9351</td></tr><tr><td>6</td><td>37.5862</td></tr><tr><td>7</td><td>40.9187</td></tr><tr><td>8</td><td>43.3271</td></tr><tr><td>9</td><td>48.0052</td></tr><tr><td>10</td><td>49.7738</td></tr>
 </tbody>
 </table>
-<span style="font-size: 12px; line-height: 16px; color: var(--colorNeutralForeground3)">Z(t) = e<sup>iθ(t)</sup> ζ(½ + it)는 실숫값 함수이므로, 부호가 바뀌는 지점이 곧 임계선 위의 영점입니다. 처음 10<sup>13</sup>개 영점이 임계선 위에 있음이 계산으로 확인되었습니다(2004).</span>
+<span class="footnote">Z(t) = e<sup>iθ(t)</sup> ζ(½ + it)는 실숫값 함수이므로, 부호가 바뀌는 지점이 곧 임계선 위의 영점입니다. 처음 10<sup>13</sup>개 영점이 임계선 위에 있음이 계산으로 확인되었습니다(2004).</span>
 </div>
 </m-expert>
-</aside>
-</div>
-</div>
-</section>
+</VizAside>
+</VizCard>

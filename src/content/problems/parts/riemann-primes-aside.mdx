@@ -1,10 +1,8 @@
-<div role="group" aria-label="x 범위" style="display: inline-flex; padding: 2px; gap: 2px; background: var(--colorNeutralBackground3); border: 1px solid var(--colorNeutralStroke2); border-radius: 6px; align-self: flex-start">
-<button type="button" aria-pressed="true" style="display: inline-flex; border: none; font-family: inherit; cursor: pointer; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 4px; background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1); font-weight: 600; font-size: 13px; box-shadow: var(--shadow2); text-decoration: none">x ≤ 10³</button>
-<button type="button" aria-pressed="false" style="display: inline-flex; border: none; background: transparent; font-family: inherit; cursor: pointer; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 4px; color: var(--colorNeutralForeground2); font-size: 13px; text-decoration: none">x ≤ 10⁶</button>
-<button type="button" aria-pressed="false" style="display: inline-flex; border: none; background: transparent; font-family: inherit; cursor: pointer; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 4px; color: var(--colorNeutralForeground2); font-size: 13px; text-decoration: none">x ≤ 10⁹</button>
-</div>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
-<li style="display: flex; align-items: center; gap: 10px"><svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true"><path d="M0 8 H9 V5 H18 V2 H28" fill="none" stroke="var(--colorNeutralForeground1)" stroke-width="2"></path></svg><span><b style="font-weight: 600">π(x)</b> 실제 소수 개수 · <span id="rz-lg-pi">π(1000) = 168</span></span></li>
-<li style="display: flex; align-items: center; gap: 10px"><svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" stroke="var(--colorBrandForeground1)" stroke-width="2.5"></line></svg><span><b style="font-weight: 600">Li(x)</b> 리만의 근사 · <span id="rz-lg-li">≈ 177</span></span></li>
-<li style="display: flex; align-items: center; gap: 10px"><svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" stroke="var(--colorPaletteDarkOrangeForeground1)" stroke-width="2" stroke-dasharray="5 3"></line></svg><span><b style="font-weight: 600">x / ln x</b> 가우스의 근사 · <span id="rz-lg-xl">≈ 145</span></span></li>
+import Segmented from '../../../components/viz/Segmented.astro';
+
+<Segmented label="x 범위" options={['x ≤ 10³', 'x ≤ 10⁶', 'x ≤ 10⁹']} selected={0} alignStart />
+<ul class="key-list">
+<li><svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true"><path d="M0 8 H9 V5 H18 V2 H28" fill="none" stroke="var(--colorNeutralForeground1)" stroke-width="2"></path></svg><span><b class="text-strong">π(x)</b> 실제 소수 개수 · <span id="rz-lg-pi">π(1000) = 168</span></span></li>
+<li><svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" stroke="var(--colorBrandForeground1)" stroke-width="2.5"></line></svg><span><b class="text-strong">Li(x)</b> 리만의 근사 · <span id="rz-lg-li">≈ 177</span></span></li>
+<li><svg width="28" height="10" viewBox="0 0 28 10" aria-hidden="true"><line x1="0" y1="5" x2="28" y2="5" stroke="var(--colorPaletteDarkOrangeForeground1)" stroke-width="2" stroke-dasharray="5 3"></line></svg><span><b class="text-strong">x / ln x</b> 가우스의 근사 · <span id="rz-lg-xl">≈ 145</span></span></li>
 </ul>

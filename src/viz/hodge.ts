@@ -12,8 +12,7 @@ export interface Example {
   aside: string;
 }
 
-const MATH = `font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic`;
-const hp = (s: string) => `<span style="${MATH}">${s}</span>`;
+const hp = (s: string) => `<span class="math-italic">${s}</span>`;
 
 export const EXAMPLES: Example[] = [
   {
@@ -45,21 +44,10 @@ export const EXAMPLES: Example[] = [
   },
 ];
 
-const cellBase =
-  'height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; ';
-
-/** 칸 하나의 스타일: 표시가 켜지면 (p,p) 칸을 강조, 아니면 값이 있는 칸은 모두 같은 모양. */
-function cellStyle(v: number, onDiag: boolean, showCycles: boolean): string {
-  if (onDiag && showCycles)
-    return (
-      cellBase +
-      'background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); font-weight: 600'
-    );
-  if (v === 0) return cellBase + 'background: var(--colorNeutralBackground3); color: var(--colorNeutralForeground3)';
-  return (
-    cellBase +
-    'background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke1); color: var(--colorNeutralForeground1); font-weight: 600'
-  );
+/** 칸 하나의 클래스(src/styles/content.css): 표시가 켜지면 (p,p) 칸을 강조, 아니면 값이 있는 칸은 모두 같은 모양. */
+function cellClass(v: number, onDiag: boolean, showCycles: boolean): string {
+  if (onDiag && showCycles) return 'hodge-cell hodge-cell-cycle';
+  return v === 0 ? 'hodge-cell hodge-cell-zero' : 'hodge-cell hodge-cell-value';
 }
 
 /**
@@ -78,13 +66,13 @@ export function diamondHtml(ex: Example, showCycles: boolean): string {
       nums.push(ex.h[p][q]);
       const diag = p === q;
       cells.push(
-        `<span style="grid-column: ${col}; grid-row: ${k + 1}; ${cellStyle(ex.h[p][q], diag, showCycles)}">${ex.h[p][q]}</span>`,
+        `<span class="${cellClass(ex.h[p][q], diag, showCycles)}" style="--col: ${col}; --row: ${k + 1}">${ex.h[p][q]}</span>`,
       );
     }
     rows.push(nums.join(', '));
   }
   const label = `${ex.name}의 호지 다이아몬드. 위에서부터 ${rows.join('; ')}.${showCycles ? ' 가운데 대각선 칸이 강조되어 있다.' : ''}`;
-  return `<div role="img" aria-label="${label}" style="display: grid; grid-template-columns: repeat(${size}, minmax(0, 1fr)); grid-template-rows: repeat(${size}, 48px); gap: 6px; padding: 16px; background: var(--colorNeutralBackground2); border-radius: 8px">${cells.join('')}</div>`;
+  return `<div role="img" aria-label="${label}" class="hodge-grid" style="--size: ${size}">${cells.join('')}</div>`;
 }
 
 export function noteBasic(showCycles: boolean): string {
