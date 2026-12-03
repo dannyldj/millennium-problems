@@ -1,23 +1,21 @@
-import ProblemHero from '../components/page/ProblemHero.astro';
-import Section from '../components/page/Section.astro';
-import Steps from '../components/page/Steps.astro';
-import Step from '../components/page/Step.astro';
-import Formal from '../components/page/Formal.astro';
-import FormulaGrid from '../components/page/FormulaGrid.astro';
-import Formula from '../components/page/Formula.astro';
-import FigureCard from '../components/page/FigureCard.astro';
-import WhyCards from '../components/page/WhyCards.astro';
-import WhyCard from '../components/page/WhyCard.astro';
-import Timeline from '../components/page/Timeline.astro';
-import References from '../components/page/References.astro';
+import ProblemHero from '../../components/page/ProblemHero.astro';
+import Section from '../../components/page/Section.astro';
+import Steps from '../../components/page/Steps.astro';
+import Step from '../../components/page/Step.astro';
+import Formal from '../../components/page/Formal.astro';
+import FormulaGrid from '../../components/page/FormulaGrid.astro';
+import Formula from '../../components/page/Formula.astro';
+import FigureCard from '../../components/page/FigureCard.astro';
+import WhyCards from '../../components/page/WhyCards.astro';
+import WhyCard from '../../components/page/WhyCard.astro';
+import Timeline from '../../components/page/Timeline.astro';
+import References from '../../components/page/References.astro';
 import Viz from './parts/bsd-viz.mdx';
 import SecAside from './parts/bsd-sec-aside.mdx';
 import SecFigure from './parts/bsd-sec-figure.mdx';
 
-<main>
-
 <ProblemHero
-  title="버치–스위너턴다이어 추측"
+  title={props.title}
   english="Birch and Swinnerton-Dyer Conjecture"
   field="정수론"
   facts={[
@@ -175,5 +173,3 @@ $\operatorname{ord}_{s=1} L \le 1$이면 성립(그로스–자기에 1986, 콜�
 - J. H. Silverman, *The Arithmetic of Elliptic Curves*
 
 </References>
-
-</main>

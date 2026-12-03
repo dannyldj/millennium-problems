@@ -1,23 +1,21 @@
-import ProblemHero from '../components/page/ProblemHero.astro';
-import Section from '../components/page/Section.astro';
-import Steps from '../components/page/Steps.astro';
-import Step from '../components/page/Step.astro';
-import Formal from '../components/page/Formal.astro';
-import FormulaGrid from '../components/page/FormulaGrid.astro';
-import Formula from '../components/page/Formula.astro';
-import FigureCard from '../components/page/FigureCard.astro';
-import WhyCards from '../components/page/WhyCards.astro';
-import WhyCard from '../components/page/WhyCard.astro';
-import Timeline from '../components/page/Timeline.astro';
-import References from '../components/page/References.astro';
+import ProblemHero from '../../components/page/ProblemHero.astro';
+import Section from '../../components/page/Section.astro';
+import Steps from '../../components/page/Steps.astro';
+import Step from '../../components/page/Step.astro';
+import Formal from '../../components/page/Formal.astro';
+import FormulaGrid from '../../components/page/FormulaGrid.astro';
+import Formula from '../../components/page/Formula.astro';
+import FigureCard from '../../components/page/FigureCard.astro';
+import WhyCards from '../../components/page/WhyCards.astro';
+import WhyCard from '../../components/page/WhyCard.astro';
+import Timeline from '../../components/page/Timeline.astro';
+import References from '../../components/page/References.astro';
 import Viz from './parts/riemann-viz.mdx';
 import PrimesAside from './parts/riemann-primes-aside.mdx';
 import PrimesFigure from './parts/riemann-primes-figure.mdx';
 
-<main>
-
 <ProblemHero
-  title="리만 가설"
+  title={props.title}
   field="해석적 정수론"
   facts={[
     { label: '제기', value: '1859', sub: 'B. 리만' },
@@ -174,5 +172,3 @@ GRH를 가정하면 밀러 판정법은 결정론적 다항 시간 소수 판정
 - H. M. Edwards, *Riemann's Zeta Function* (1974)
 
 </References>
-
-</main>

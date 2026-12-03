@@ -1,0 +1,38 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import ProblemNav from '../../components/ProblemNav.astro';
+import { PROBLEMS } from '../../data/problems';
+
+// 페이지 목록은 problems.ts를 따르고, 각 slug에 맞는 본문 항목이 정확히 하나씩 있어야 한다.
+export const getStaticPaths = (async () => {
+  const entries = await getCollection('problems');
+  const slugs = new Set<string>(PROBLEMS.map((p) => p.slug));
+  const extra = entries.filter((e) => !slugs.has(e.id)).map((e) => e.id);
+  if (extra.length) throw new Error(`problems.ts에 없는 본문: ${extra.join(', ')}`);
+  return PROBLEMS.map((problem) => {
+    const entry = entries.find((e) => e.id === problem.slug);
+    if (!entry) throw new Error(`본문이 없는 문제: ${problem.slug}`);
+    return { params: { slug: problem.slug }, props: { problem, entry } };
+  });
+}) satisfies GetStaticPaths;
+
+const { problem, entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base description={problem.description} title={`${problem.title} — 밀레니엄 난제 시각화`}>
+  <SiteHeader showMode={true} />
+  <main data-viz={problem.slug}>
+    <Content title={problem.title} />
+  </main>
+  <ProblemNav slug={problem.slug} />
+  <script>
+    // 이 페이지의 시각화 모듈만 불러온다. glob은 지연 import라 문제마다 별도 청크로 나뉜다.
+    const modules = import.meta.glob(['../../viz/*.ts', '!../../viz/controls.ts']);
+    const slug = document.querySelector<HTMLElement>('[data-viz]')?.dataset.viz;
+    const load = slug ? modules[`../../viz/${slug}.ts`] : undefined;
+    if (load) void load();
+  </script>
+</Base>

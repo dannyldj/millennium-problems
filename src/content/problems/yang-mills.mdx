@@ -1,22 +1,20 @@
-import ProblemHero from '../components/page/ProblemHero.astro';
-import Section from '../components/page/Section.astro';
-import Steps from '../components/page/Steps.astro';
-import Step from '../components/page/Step.astro';
-import Formal from '../components/page/Formal.astro';
-import FormulaGrid from '../components/page/FormulaGrid.astro';
-import Formula from '../components/page/Formula.astro';
-import FigureCard from '../components/page/FigureCard.astro';
-import WhyCards from '../components/page/WhyCards.astro';
-import WhyCard from '../components/page/WhyCard.astro';
-import Timeline from '../components/page/Timeline.astro';
-import References from '../components/page/References.astro';
+import ProblemHero from '../../components/page/ProblemHero.astro';
+import Section from '../../components/page/Section.astro';
+import Steps from '../../components/page/Steps.astro';
+import Step from '../../components/page/Step.astro';
+import Formal from '../../components/page/Formal.astro';
+import FormulaGrid from '../../components/page/FormulaGrid.astro';
+import Formula from '../../components/page/Formula.astro';
+import FigureCard from '../../components/page/FigureCard.astro';
+import WhyCards from '../../components/page/WhyCards.astro';
+import WhyCard from '../../components/page/WhyCard.astro';
+import Timeline from '../../components/page/Timeline.astro';
+import References from '../../components/page/References.astro';
 import Viz from './parts/yang-mills-viz.mdx';
 import SecFigure from './parts/yang-mills-sec-figure.mdx';
 
-<main>
-
 <ProblemHero
-  title="양–밀스 이론과 질량 간극"
+  title={props.title}
   english="Yang–Mills Existence and Mass Gap"
   field="수리물리"
   facts={[
@@ -172,5 +170,3 @@ import SecFigure from './parts/yang-mills-sec-figure.mdx';
 - C. Morningstar, M. Peardon (1999), "The glueball spectrum from an anisotropic lattice study", Phys. Rev. D
 
 </References>
-
-</main>

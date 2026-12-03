@@ -1,22 +1,20 @@
-import ProblemHero from '../components/page/ProblemHero.astro';
-import Section from '../components/page/Section.astro';
-import Steps from '../components/page/Steps.astro';
-import Step from '../components/page/Step.astro';
-import Formal from '../components/page/Formal.astro';
-import FormulaGrid from '../components/page/FormulaGrid.astro';
-import Formula from '../components/page/Formula.astro';
-import FigureCard from '../components/page/FigureCard.astro';
-import WhyCards from '../components/page/WhyCards.astro';
-import WhyCard from '../components/page/WhyCard.astro';
-import References from '../components/page/References.astro';
+import ProblemHero from '../../components/page/ProblemHero.astro';
+import Section from '../../components/page/Section.astro';
+import Steps from '../../components/page/Steps.astro';
+import Step from '../../components/page/Step.astro';
+import Formal from '../../components/page/Formal.astro';
+import FormulaGrid from '../../components/page/FormulaGrid.astro';
+import Formula from '../../components/page/Formula.astro';
+import FigureCard from '../../components/page/FigureCard.astro';
+import WhyCards from '../../components/page/WhyCards.astro';
+import WhyCard from '../../components/page/WhyCard.astro';
+import References from '../../components/page/References.astro';
 import Viz from './parts/poincare-viz.mdx';
 import SecFigure from './parts/poincare-sec-figure.mdx';
-import Timeline from '../components/page/Timeline.astro';
-
-<main>
+import Timeline from '../../components/page/Timeline.astro';
 
 <ProblemHero
-  title="푸앵카레 추측"
+  title={props.title}
   english="Poincaré Conjecture"
   field="위상수학"
   solved
@@ -173,5 +171,3 @@ import Timeline from '../components/page/Timeline.astro';
 - J. Morgan, G. Tian, *Ricci Flow and the Poincaré Conjecture* (2007)
 
 </References>
-
-</main>
