@@ -6,7 +6,7 @@ import rehypeKatex from 'rehype-katex';
 
 // 개발 서버는 루트(/), 배포 빌드는 워크플로가 주입하는 BASE(예: /millennium-problems)를 사용합니다.
 export default defineConfig({
-  site: process.env.SITE ?? 'https://example.github.io',
+  site: process.env.SITE ?? 'https://dannyldj.github.io',
   base: process.env.BASE ?? '/',
   integrations: [mdx()],
   markdown: {
