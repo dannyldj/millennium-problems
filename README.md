@@ -64,35 +64,7 @@ src/
 public/vendor/fluent/  Fluent 웹 컴포넌트 번들
 ```
 
-### 동작 방식
-
-- **본문**: 각 문제 본문은 `src/content/problems/<slug>.mdx`이고, 콘텐츠 컬렉션(`src/content.config.ts`)으로 모아 `src/pages/problems/[slug].astro` 한 파일이 일곱 페이지를 만듭니다. 순서·제목·설명은 `src/data/problems.ts`가 정하며, 제목은 페이지가 `props.title`로 넘깁니다. 허브 본문은 `src/content/hub.mdx`입니다. 배치는 `components/page/`의 컴포넌트가 맡고, 글은 마크다운으로 씁니다. 교양/전문 글은 `<Fragment slot="basic">` / `<Fragment slot="expert">` 안에 두며, 여는 태그 뒤와 닫는 태그 앞에 빈 줄을 둡니다.
-  ```mdx
-  <Step n={1} title="소수는 불규칙해 보인다" expertTitle="소수 정리">
-  <Fragment slot="basic">
-
-  2, 3, 5, 7, 11, 13 … 다음 소수가 언제 나올지는 예측하기 어렵습니다.
-
-  </Fragment>
-  <Fragment slot="expert">
-
-  $\pi(x) \sim x / \log x$ (1896, 아다마르·드 라 발레 푸생).
-
-  </Fragment>
-  </Step>
-  ```
-- **시각화·그림**: 컨트롤과 SVG가 있는 블록은 `src/content/problems/parts/`의 MDX 조각(컬렉션 항목이 아님)으로 두고 본문에서 `<Viz />`처럼 불러옵니다. 시각화 스크립트가 찾는 id·`data-*`·라벨이 들어 있으므로 고칠 때 이 값들을 유지해야 합니다. 카드 틀(머리말·컨트롤·그림 열·설명 열·범례)과 세그먼트 버튼은 `components/viz/`의 컴포넌트로, 나머지 모양은 `src/styles/content.css`의 클래스로 지정하고 인라인 `style`은 쓰지 않습니다(막대 길이처럼 값 자체가 데이터인 경우만 `style="--w: 66%"` 같은 사용자 정의 속성). 세그먼트 버튼의 선택 모양은 `aria-pressed` 상태로 CSS가 정하고, `bindSegmented`는 `aria-pressed`만 바꿉니다.
-- **수식**: MDX 안의 `$…$`를 `remark-math`와 `rehype-katex`가 빌드할 때 KaTeX로 렌더링합니다(런타임 JS 없음). `.astro` 파일 안에서는 `$…$`가 렌더링되지 않으므로 수식이 들어간 블록은 MDX로 둡니다. 글자 그대로의 `$`는 `\$`로 씁니다. SVG 안의 라벨과 시각화 스크립트가 만드는 수식은 KaTeX를 쓰지 않습니다.
-- **MDX 작성 시 주의**: 줄 맨 앞의 `-`, `+`, `>`, `#`, `1. `은 마크다운 문법이 됩니다. 글 안의 `<글자`는 JSX로, `{` `}`는 식으로 읽히므로 수식 안에 넣거나 이스케이프합니다. HTML 블록을 열고 같은 줄에서 닫지 않을 때는 여는 태그 뒤에서 줄을 바꿉니다. 태그 없이 글자만 있는 줄은 `<p>`로 감싸지므로, HTML 안의 그런 텍스트는 `{'…'}`로 씁니다(실행 버튼 라벨).
-- **교양/전문 모드**: `<m-basic>`, `<m-expert>` 요소와 `html[data-mode]` 속성으로 보이는 내용을 전환합니다. 선택은 `localStorage`의 `mp-mode`에 저장됩니다.
-- **라이트/다크 테마**: `html[data-theme]`로 전환하고 `mp-theme`에 저장합니다. 저장된 값이 없으면 시스템 설정을 따릅니다.
-- **시각화**: `src/viz/<slug>.ts`가 SVG를 만드는 순수 함수와 DOM 바인딩(브라우저에서만 실행)을 함께 가집니다.
-- **실행 버튼**: 시스템의 모션 줄이기 설정(`prefers-reduced-motion`)이 켜져 있으면 애니메이션 대신 최종 상태를 바로 보여 줍니다.
-- **이전/다음 문제**: 화면 폭이 1370px 이상이면 좌우에 고정 버튼이 나타나고, 본문 하단의 이전/다음 영역이 보이면 숨겨집니다.
-
 ## 기여 방식 (GitHub flow)
-
-`main`은 보호되어 있어 직접 push할 수 없습니다.
 
 1. `main`에서 작업 브랜치를 만듭니다.
 2. 변경을 커밋하고 push한 뒤 PR을 엽니다.
