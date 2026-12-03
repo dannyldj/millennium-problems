@@ -45,9 +45,12 @@ npm run dev
 
 ```
 src/
-  pages/            라우트 (index, problems/<slug>)
-  problems/         페이지 본문 MDX (<slug>.mdx, 허브는 hub.mdx). 글은 마크다운
-    parts/            시각화·그림 블록 (<slug>-viz.mdx 등, 디자인 마크업 그대로)
+  pages/            라우트 (index, problems/[slug] — 일곱 문제 페이지를 한 파일에서 생성)
+  content.config.ts 콘텐츠 컬렉션 정의 (problems)
+  content/
+    hub.mdx           허브 본문 (index.astro가 직접 import)
+    problems/         문제 본문 MDX (<slug>.mdx, 컬렉션 항목). 글은 마크다운
+      parts/            시각화·그림 블록 (<slug>-viz.mdx 등, 디자인 마크업 그대로, 컬렉션 항목 아님)
   data/problems.ts  문제 순서와 제목 (이전/다음 링크, 허브 카드의 기준)
   lib/base.ts       base 경로 헬퍼
   layouts/Base.astro  공통 레이아웃, 테마·모드 초기화, KaTeX CSS
@@ -62,7 +65,7 @@ public/vendor/fluent/  Fluent 웹 컴포넌트 번들
 
 ### 동작 방식
 
-- **본문**: 각 문제 페이지는 `src/problems/<slug>.mdx`를 컴포넌트로 불러와 렌더링합니다. 배치는 `components/page/`의 컴포넌트가 맡고, 글은 마크다운으로 씁니다. 교양/전문 글은 `<Fragment slot="basic">` / `<Fragment slot="expert">` 안에 두며, 여는 태그 뒤와 닫는 태그 앞에 빈 줄을 둡니다.
+- **본문**: 각 문제 본문은 `src/content/problems/<slug>.mdx`이고, 콘텐츠 컬렉션(`src/content.config.ts`)으로 모아 `src/pages/problems/[slug].astro` 한 파일이 일곱 페이지를 만듭니다. 순서·제목·설명은 `src/data/problems.ts`가 정하며, 제목은 페이지가 `props.title`로 넘깁니다. 허브 본문은 `src/content/hub.mdx`입니다. 배치는 `components/page/`의 컴포넌트가 맡고, 글은 마크다운으로 씁니다. 교양/전문 글은 `<Fragment slot="basic">` / `<Fragment slot="expert">` 안에 두며, 여는 태그 뒤와 닫는 태그 앞에 빈 줄을 둡니다.
   ```mdx
   <Step n={1} title="소수는 불규칙해 보인다" expertTitle="소수 정리">
   <Fragment slot="basic">
@@ -77,7 +80,7 @@ public/vendor/fluent/  Fluent 웹 컴포넌트 번들
   </Fragment>
   </Step>
   ```
-- **시각화·그림**: 컨트롤과 SVG가 있는 블록은 `src/problems/parts/`의 MDX 조각으로 두고 본문에서 `<Viz />`처럼 불러옵니다. 시각화 스크립트가 찾는 id·`data-*`·라벨이 들어 있으므로 고칠 때 이 값들을 유지해야 합니다.
+- **시각화·그림**: 컨트롤과 SVG가 있는 블록은 `src/content/problems/parts/`의 MDX 조각(컬렉션 항목이 아님)으로 두고 본문에서 `<Viz />`처럼 불러옵니다. 시각화 스크립트가 찾는 id·`data-*`·라벨이 들어 있으므로 고칠 때 이 값들을 유지해야 합니다.
 - **수식**: MDX 안의 `$…$`를 `remark-math`와 `rehype-katex`가 빌드할 때 KaTeX로 렌더링합니다(런타임 JS 없음). `.astro` 파일 안에서는 `$…$`가 렌더링되지 않으므로 수식이 들어간 블록은 MDX로 둡니다. 글자 그대로의 `$`는 `\$`로 씁니다. SVG 안의 라벨과 시각화 스크립트가 만드는 수식은 KaTeX를 쓰지 않습니다.
 - **MDX 작성 시 주의**: 줄 맨 앞의 `-`, `+`, `>`, `#`, `1. `은 마크다운 문법이 됩니다. 글 안의 `<글자`는 JSX로, `{` `}`는 식으로 읽히므로 수식 안에 넣거나 이스케이프합니다. HTML 블록을 열고 같은 줄에서 닫지 않을 때는 여는 태그 뒤에서 줄을 바꿉니다. 태그 없이 글자만 있는 줄은 `<p>`로 감싸지므로, HTML 안의 그런 텍스트는 `{'…'}`로 씁니다(실행 버튼 라벨).
 - **교양/전문 모드**: `<m-basic>`, `<m-expert>` 요소와 `html[data-mode]` 속성으로 보이는 내용을 전환합니다. 선택은 `localStorage`의 `mp-mode`에 저장됩니다.

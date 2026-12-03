@@ -1,22 +1,20 @@
-import ProblemHero from '../components/page/ProblemHero.astro';
-import Section from '../components/page/Section.astro';
-import Steps from '../components/page/Steps.astro';
-import Step from '../components/page/Step.astro';
-import Formal from '../components/page/Formal.astro';
-import FormulaGrid from '../components/page/FormulaGrid.astro';
-import Formula from '../components/page/Formula.astro';
-import FigureCard from '../components/page/FigureCard.astro';
-import WhyCards from '../components/page/WhyCards.astro';
-import WhyCard from '../components/page/WhyCard.astro';
-import Timeline from '../components/page/Timeline.astro';
-import References from '../components/page/References.astro';
+import ProblemHero from '../../components/page/ProblemHero.astro';
+import Section from '../../components/page/Section.astro';
+import Steps from '../../components/page/Steps.astro';
+import Step from '../../components/page/Step.astro';
+import Formal from '../../components/page/Formal.astro';
+import FormulaGrid from '../../components/page/FormulaGrid.astro';
+import Formula from '../../components/page/Formula.astro';
+import FigureCard from '../../components/page/FigureCard.astro';
+import WhyCards from '../../components/page/WhyCards.astro';
+import WhyCard from '../../components/page/WhyCard.astro';
+import Timeline from '../../components/page/Timeline.astro';
+import References from '../../components/page/References.astro';
 import Viz from './parts/p-vs-np-viz.mdx';
 import SecFigure from './parts/p-vs-np-sec-figure.mdx';
 
-<main>
-
 <ProblemHero
-  title="P 대 NP 문제"
+  title={props.title}
   english="P vs NP Problem"
   field="계산복잡도"
   facts={[
@@ -173,5 +171,3 @@ P = NP라면 짧은 증명이 있는 정리는 컴퓨터가 빠르게 찾아낼 
 - M. Sipser, *Introduction to the Theory of Computation*
 
 </References>
-
-</main>

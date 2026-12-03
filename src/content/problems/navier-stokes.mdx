@@ -1,22 +1,20 @@
-import ProblemHero from '../components/page/ProblemHero.astro';
-import Section from '../components/page/Section.astro';
-import Steps from '../components/page/Steps.astro';
-import Step from '../components/page/Step.astro';
-import Formal from '../components/page/Formal.astro';
-import FormulaGrid from '../components/page/FormulaGrid.astro';
-import Formula from '../components/page/Formula.astro';
-import FigureCard from '../components/page/FigureCard.astro';
-import WhyCards from '../components/page/WhyCards.astro';
-import WhyCard from '../components/page/WhyCard.astro';
-import Timeline from '../components/page/Timeline.astro';
-import References from '../components/page/References.astro';
+import ProblemHero from '../../components/page/ProblemHero.astro';
+import Section from '../../components/page/Section.astro';
+import Steps from '../../components/page/Steps.astro';
+import Step from '../../components/page/Step.astro';
+import Formal from '../../components/page/Formal.astro';
+import FormulaGrid from '../../components/page/FormulaGrid.astro';
+import Formula from '../../components/page/Formula.astro';
+import FigureCard from '../../components/page/FigureCard.astro';
+import WhyCards from '../../components/page/WhyCards.astro';
+import WhyCard from '../../components/page/WhyCard.astro';
+import Timeline from '../../components/page/Timeline.astro';
+import References from '../../components/page/References.astro';
 import Viz from './parts/navier-stokes-viz.mdx';
 import SecFigure from './parts/navier-stokes-sec-figure.mdx';
 
-<main>
-
 <ProblemHero
-  title="나비에–스토크스 방정식"
+  title={props.title}
   english="Navier–Stokes Existence and Smoothness"
   field="편미분방정식"
   facts={[
@@ -173,5 +171,3 @@ CFD 전반의 지배 방정식. 이론적 정칙성은 수치 해법의 수렴�
 - L. Caffarelli, R. Kohn, L. Nirenberg (1982), CPAM
 
 </References>
-
-</main>

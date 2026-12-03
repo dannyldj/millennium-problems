@@ -1,23 +1,21 @@
-import ProblemHero from '../components/page/ProblemHero.astro';
-import Section from '../components/page/Section.astro';
-import Steps from '../components/page/Steps.astro';
-import Step from '../components/page/Step.astro';
-import Formal from '../components/page/Formal.astro';
-import FormulaGrid from '../components/page/FormulaGrid.astro';
-import Formula from '../components/page/Formula.astro';
-import FigureCard from '../components/page/FigureCard.astro';
-import WhyCards from '../components/page/WhyCards.astro';
-import WhyCard from '../components/page/WhyCard.astro';
-import Timeline from '../components/page/Timeline.astro';
-import References from '../components/page/References.astro';
+import ProblemHero from '../../components/page/ProblemHero.astro';
+import Section from '../../components/page/Section.astro';
+import Steps from '../../components/page/Steps.astro';
+import Step from '../../components/page/Step.astro';
+import Formal from '../../components/page/Formal.astro';
+import FormulaGrid from '../../components/page/FormulaGrid.astro';
+import Formula from '../../components/page/Formula.astro';
+import FigureCard from '../../components/page/FigureCard.astro';
+import WhyCards from '../../components/page/WhyCards.astro';
+import WhyCard from '../../components/page/WhyCard.astro';
+import Timeline from '../../components/page/Timeline.astro';
+import References from '../../components/page/References.astro';
 import Viz from './parts/hodge-viz.mdx';
 import SecAside from './parts/hodge-sec-aside.mdx';
 import SecFigure from './parts/hodge-sec-figure.mdx';
 
-<main>
-
 <ProblemHero
-  title="호지 추측"
+  title={props.title}
   english="Hodge Conjecture"
   field="대수기하"
   facts={[
@@ -174,5 +172,3 @@ $p = 0, n$은 자명, $p = 1$은 레프셰츠 (1,1) 정리, $p = n - 1$은 강 �
 - C. Voisin, *Hodge Theory and Complex Algebraic Geometry*
 
 </References>
-
-</main>
