@@ -52,6 +52,7 @@ const { showMode = false } = Astro.props;
   .seg-group { display: inline-flex; padding: 2px; gap: 2px; background: var(--colorNeutralBackground3); border: 1px solid var(--colorNeutralStroke2); border-radius: 6px; }
   .seg { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 4px; font-size: 13px; }
   .seg.on { background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1); font-weight: 600; box-shadow: var(--shadow2); }
-  .seg.off { border: none; background: transparent; font-family: inherit; cursor: pointer; color: var(--colorNeutralForeground2); }
+  /* background 단축 속성은 압축 시 `0 0`으로 바뀌어 background-position이 달라지므로 색만 지정 */
+  .seg.off { border: none; background-color: transparent; font-family: inherit; cursor: pointer; color: var(--colorNeutralForeground2); }
   .icon { fill: none; }
 </style>
