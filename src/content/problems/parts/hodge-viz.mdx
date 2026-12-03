@@ -1,17 +1,17 @@
-<section aria-labelledby="viz-h" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px">
-<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; box-shadow: var(--shadow4); display: flex; flex-direction: column">
-<div style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--colorNeutralStroke2)">
-<div style="display: flex; flex-direction: column; gap: 2px">
-<h2 id="viz-h" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">구멍 구조 보기</h2>
-<m-basic><span style="color: var(--colorNeutralForeground3)">도형의 고리와, 그 정보를 담은 표</span></m-basic>
-<m-expert><span id="hodge-sub" style="color: var(--colorNeutralForeground3)">1-사이클과 K3 곡면의 호지 수</span></m-expert>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center">
-<div role="group" aria-label="예시 도형" style="display: inline-flex; padding: 2px; gap: 2px; background: var(--colorNeutralBackground3); border: 1px solid var(--colorNeutralStroke2); border-radius: 6px">
-<button type="button" aria-pressed="false" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: none; border-radius: 4px; background: transparent; color: var(--colorNeutralForeground2); font-family: inherit; font-size: 13px; cursor: pointer">토러스</button>
-<button type="button" aria-pressed="true" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: none; border-radius: 4px; background: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1); font-family: inherit; font-weight: 600; font-size: 13px; box-shadow: var(--shadow2); cursor: pointer">K3 곡면</button>
-<button type="button" aria-pressed="false" style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: none; border-radius: 4px; background: transparent; color: var(--colorNeutralForeground2); font-family: inherit; font-size: 13px; cursor: pointer">아벨 다양체</button>
-</div>
+import { EXAMPLES, diamondHtml } from '../../../viz/hodge';
+import VizCard from '../../../components/viz/VizCard.astro';
+import VizFigure from '../../../components/viz/VizFigure.astro';
+import VizAside from '../../../components/viz/VizAside.astro';
+import LegendItem from '../../../components/viz/LegendItem.astro';
+import Segmented from '../../../components/viz/Segmented.astro';
+
+<VizCard title="구멍 구조 보기">
+<Fragment slot="subtitle">
+<m-basic><span>도형의 고리와, 그 정보를 담은 표</span></m-basic>
+<m-expert><span id="hodge-sub">1-사이클과 K3 곡면의 호지 수</span></m-expert>
+</Fragment>
+<Fragment slot="controls">
+<Segmented label="예시 도형" options={['토러스', 'K3 곡면', '아벨 다양체']} selected={1} />
 <fluent-field label-position="after">
 <label slot="label">대수적 사이클 표시</label>
 <fluent-switch slot="input" checked></fluent-switch>
@@ -20,13 +20,11 @@
 <svg slot="start" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M6 4.6v10.8c0 .8.9 1.2 1.5.8l8.1-5.4c.6-.4.6-1.2 0-1.6L7.5 3.8C6.9 3.4 6 3.8 6 4.6Z"></path></svg>
 {'고리 하나씩 보기'}
 </fluent-button>
-</div>
-</div>
-<div style="padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<figure style="margin: 0; flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<m-basic><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">도넛 위의 고리</figcaption></m-basic>
-<m-expert><figcaption style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">토러스 위의 1-사이클</figcaption></m-expert>
-<svg id="hodge-torus" viewBox="0 0 520 340" style="width: 100%; height: auto; display: block" role="img" aria-label="토러스(도넛 모양) 위의 두 고리. 관을 감는 작은 고리 a와 구멍을 도는 큰 고리 b는 어떤 방법으로도 한 점으로 줄일 수 없다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
+</Fragment>
+<VizFigure flex="1 1 360px">
+<m-basic><figcaption>도넛 위의 고리</figcaption></m-basic>
+<m-expert><figcaption>토러스 위의 1-사이클</figcaption></m-expert>
+<svg id="hodge-torus" viewBox="0 0 520 340" class="chart-svg" role="img" aria-label="토러스(도넛 모양) 위의 두 고리. 관을 감는 작은 고리 a와 구멍을 도는 큰 고리 b는 어떤 방법으로도 한 점으로 줄일 수 없다." font-family="'Segoe UI', 'Malgun Gothic', sans-serif">
 <ellipse cx="260" cy="170" rx="220" ry="120" fill="var(--colorNeutralBackground3)" stroke="var(--colorNeutralForeground2)" stroke-width="2"></ellipse>
 <path d="M160 168 Q260 228 360 168" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></path>
 <path d="M180 180 Q260 132 340 180" fill="var(--colorNeutralBackground1)" stroke="var(--colorNeutralForeground2)" stroke-width="2"></path>
@@ -46,20 +44,18 @@
 <text x="24" y="28">복소 토러스 ℂ/Λ: 1차원 대수다양체(타원곡선)</text>
 </g>
 </svg>
-<span id="hodge-loop-status" aria-live="polite" style="font-size: 12px; color: var(--colorNeutralForeground2); min-height: 18px"></span>
-</figure>
-<figure style="margin: 0; flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
-<m-basic><figcaption id="hodge-cap-b" style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">K3 곡면의 '구멍 지도'</figcaption></m-basic>
-<m-expert><figcaption id="hodge-cap-e" style="font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground2)">K3 곡면의 호지 다이아몬드 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">h<sup>p,q</sup></span></figcaption></m-expert>
-<div id="hodge-diamond"><div role="img" aria-label="K3 곡면의 호지 다이아몬드. 위에서부터 1; 0, 0; 1, 20, 1; 0, 0; 1. 가운데 대각선 칸이 강조되어 있다." style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(5, 48px); gap: 6px; padding: 16px; background: var(--colorNeutralBackground2); border-radius: 8px"><span style="grid-column: 3; grid-row: 1; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); font-weight: 600">1</span><span style="grid-column: 2; grid-row: 2; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorNeutralBackground3); color: var(--colorNeutralForeground3)">0</span><span style="grid-column: 4; grid-row: 2; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorNeutralBackground3); color: var(--colorNeutralForeground3)">0</span><span style="grid-column: 1; grid-row: 3; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke1); color: var(--colorNeutralForeground1); font-weight: 600">1</span><span style="grid-column: 3; grid-row: 3; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); font-weight: 600">20</span><span style="grid-column: 5; grid-row: 3; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke1); color: var(--colorNeutralForeground1); font-weight: 600">1</span><span style="grid-column: 2; grid-row: 4; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorNeutralBackground3); color: var(--colorNeutralForeground3)">0</span><span style="grid-column: 4; grid-row: 4; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorNeutralBackground3); color: var(--colorNeutralForeground3)">0</span><span style="grid-column: 3; grid-row: 5; height: 48px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 18px; background: var(--colorBrandBackground); color: var(--colorNeutralForegroundOnBrand); font-weight: 600">1</span></div></div>
-<m-basic><span id="hodge-note-b" style="font-size: 12px; color: var(--colorNeutralForeground3)">파란 칸이 '특별한' 구멍 구조가 들어가는 자리입니다.</span></m-basic>
-<m-expert><span id="hodge-note-e" style="font-size: 12px; color: var(--colorNeutralForeground3)">강조: <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">H<sup>p,p</sup></span>. 호지 류는 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">H<sup>2p</sup>(X, ℚ) ∩ H<sup>p,p</sup></span>에 놓입니다.</span></m-expert>
-<span id="hodge-status" style="font-size: 12px; color: var(--colorNeutralForeground2)">K3 곡면: 파란 칸의 호지 류는 모두 대수적 사이클로 증명되어 있습니다(곡면은 레프셰츠 (1,1) 정리).</span>
-</figure>
-<aside style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<m-basic><div style="display: flex; flex-direction: column; gap: 16px"><div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="6" fill="var(--colorBrandForeground1)"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">구멍 구조</span><span style="color: var(--colorNeutralForeground2)">도형에 줄일 수 없는 고리나 막이 몇 개, 어떤 방식으로 있는지가 도형의 '구멍 구조'입니다.</span></div></div><div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="6" fill="var(--colorPaletteDarkOrangeForeground1)"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">다항식으로 그린 조각</span><span style="color: var(--colorNeutralForeground2)">도형 안에서 다시 다항식으로 정의되는 곡선·곡면을 대수적 사이클이라고 합니다.</span></div></div><div style="display: flex; gap: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></circle></svg><div style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600">질문</span><span style="color: var(--colorNeutralForeground2)">특별한 구멍 구조는 전부 이런 조각들로 '그려낼' 수 있을까요?</span></div></div></div></m-basic>
-<m-expert><div style="display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 600">호지 분해</span><span style="font-size: 16px; line-height: 24px">$\displaystyle H^k(X, \mathbb{C}) = \bigoplus_{p+q=k} H^{p,q}(X)$</span><span style="font-weight: 600">호지 류</span><span style="font-size: 16px; line-height: 24px">$\displaystyle \mathrm{Hdg}^p(X) = H^{2p}(X, \mathbb{Q}) \cap H^{p,p}(X)$</span><span id="hodge-aside" style="font-size: 12px; line-height: 16px; color: var(--colorNeutralForeground3)">K3 곡면에서 <span style="font-family: 'Cambria Math', 'Times New Roman', serif; font-style: italic">h<sup>1,1</sup> = 20</span>. 곡면(p = 1)의 경우는 레프셰츠 (1,1) 정리로 이미 증명되어 있습니다.</span></div></m-expert>
-</aside>
-</div>
-</div>
-</section>
+<span id="hodge-loop-status" aria-live="polite" class="viz-status viz-status-live"></span>
+</VizFigure>
+<VizFigure flex="1 1 300px">
+<m-basic><figcaption id="hodge-cap-b">K3 곡면의 '구멍 지도'</figcaption></m-basic>
+<m-expert><figcaption id="hodge-cap-e">K3 곡면의 호지 다이아몬드 <span class="math-italic">h<sup>p,q</sup></span></figcaption></m-expert>
+<div id="hodge-diamond" set:html={diamondHtml(EXAMPLES[1], true)} />
+<m-basic><span id="hodge-note-b" class="text-caption">파란 칸이 '특별한' 구멍 구조가 들어가는 자리입니다.</span></m-basic>
+<m-expert><span id="hodge-note-e" class="text-caption">강조: <span class="math-italic">H<sup>p,p</sup></span>. 호지 류는 <span class="math-italic">H<sup>2p</sup>(X, ℚ) ∩ H<sup>p,p</sup></span>에 놓입니다.</span></m-expert>
+<span id="hodge-status" class="viz-status">K3 곡면: 파란 칸의 호지 류는 모두 대수적 사이클로 증명되어 있습니다(곡면은 레프셰츠 (1,1) 정리).</span>
+</VizFigure>
+<VizAside>
+<m-basic><div><LegendItem title="구멍 구조"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" slot="icon"><circle cx="8" cy="8" r="6" fill="var(--colorBrandForeground1)"></circle></svg>도형에 줄일 수 없는 고리나 막이 몇 개, 어떤 방식으로 있는지가 도형의 '구멍 구조'입니다.</LegendItem><LegendItem title="다항식으로 그린 조각"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" slot="icon"><circle cx="8" cy="8" r="6" fill="var(--colorPaletteDarkOrangeForeground1)"></circle></svg>도형 안에서 다시 다항식으로 정의되는 곡선·곡면을 대수적 사이클이라고 합니다.</LegendItem><LegendItem title="질문"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" slot="icon"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--colorNeutralForeground2)" stroke-width="2"></circle></svg>특별한 구멍 구조는 전부 이런 조각들로 '그려낼' 수 있을까요?</LegendItem></div></m-basic>
+<m-expert><div><span class="text-strong">호지 분해</span><span class="formula-16">$\displaystyle H^k(X, \mathbb{C}) = \bigoplus_{p+q=k} H^{p,q}(X)$</span><span class="text-strong">호지 류</span><span class="formula-16">$\displaystyle \mathrm{Hdg}^p(X) = H^{2p}(X, \mathbb{Q}) \cap H^{p,p}(X)$</span><span id="hodge-aside" class="footnote">K3 곡면에서 <span class="math-italic">h<sup>1,1</sup> = 20</span>. 곡면(p = 1)의 경우는 레프셰츠 (1,1) 정리로 이미 증명되어 있습니다.</span></div></m-expert>
+</VizAside>
+</VizCard>

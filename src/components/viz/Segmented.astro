@@ -1,0 +1,16 @@
+---
+// 세그먼트 버튼 그룹. 선택 상태는 aria-pressed로 나타내고 모양은 아래 CSS가 정한다.
+// 클릭 처리는 viz/controls.ts의 bindSegmented(label, …)가 aria-pressed만 바꿔 준다.
+interface Props { label: string; options: string[]; selected?: number; alignStart?: boolean }
+const { label, options, selected = 0, alignStart = false } = Astro.props;
+---
+<div role="group" aria-label={label} class:list={['seg-group', { 'align-start': alignStart }]}>
+{options.map((o, i) => <button type="button" aria-pressed={i === selected ? 'true' : 'false'} class="seg">{o}</button>)}
+</div>
+<style>
+  .seg-group { display: inline-flex; padding: 2px; gap: 2px; background: var(--colorNeutralBackground3); border: 1px solid var(--colorNeutralStroke2); border-radius: 6px; }
+  .align-start { align-self: flex-start; }
+  /* background 단축 속성은 압축 시 `0 0`으로 바뀌어 background-position이 달라지므로 색만 지정 */
+  .seg { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border: none; border-radius: 4px; background-color: transparent; color: var(--colorNeutralForeground2); font-family: inherit; font-size: 13px; cursor: pointer; }
+  .seg[aria-pressed='true'] { background-color: var(--colorNeutralBackground1); color: var(--colorNeutralForeground1); font-weight: 600; box-shadow: var(--shadow2); }
+</style>

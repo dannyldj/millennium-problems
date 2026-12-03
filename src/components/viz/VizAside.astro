@@ -1,0 +1,12 @@
+---
+// 시각화 카드 본문의 설명 열. 교양은 <m-basic><div>LegendItem…</div></m-basic>,
+// 전문은 <m-expert><div>정의·수식·주석…</div></m-expert> 한 줄씩으로 쓴다.
+---
+<aside class="viz-aside">
+<slot />
+</aside>
+<style>
+  .viz-aside { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .viz-aside > :global(m-basic > div) { display: flex; flex-direction: column; gap: 16px; }
+  .viz-aside > :global(m-expert > div) { display: flex; flex-direction: column; gap: 12px; }
+</style>

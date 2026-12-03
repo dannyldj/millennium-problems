@@ -1,5 +1,6 @@
 @import './fluent-theme.css';
 @import './fluent-bridge.css';
+@import './content.css';
 
 body {
   margin: 0;

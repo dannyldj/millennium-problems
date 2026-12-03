@@ -139,7 +139,7 @@ if (typeof document !== 'undefined') void whenFluentReady().then(() => {
       const on = i === state.assume;
       (panel as HTMLElement).style.opacity = on ? '1' : '0.4';
       (panel as HTMLElement).style.transition = 'opacity 0.2s';
-      const box = panel.querySelector<HTMLElement>('div[style*="position: relative"]');
+      const box = panel.querySelector<HTMLElement>('[data-pnp-box]');
       if (box) box.style.outline = on ? '2px solid var(--colorBrandStroke1)' : 'none';
     });
     euler.setAttribute(

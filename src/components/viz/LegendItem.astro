@@ -1,0 +1,12 @@
+---
+// 범례 한 줄: 아이콘(icon 슬롯의 svg) + 굵은 제목 + 설명(기본 슬롯).
+interface Props { title: string }
+---
+<div class="item"><slot name="icon" /><div class="text"><span class="title">{Astro.props.title}</span><span class="desc"><slot /></span></div></div>
+<style>
+  .item { display: flex; gap: 12px; }
+  .item > :global(svg) { flex: none; margin-top: 2px; }
+  .text { display: flex; flex-direction: column; gap: 4px; }
+  .title { font-weight: 600; }
+  .desc { color: var(--colorNeutralForeground2); }
+</style>
