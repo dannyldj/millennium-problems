@@ -1,6 +1,9 @@
 ---
 // "네 단계로 이해하기 / 핵심 구조" 카드 목록. 자식은 <Step>.
 ---
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 16px">
+<ol class="steps">
 <slot />
 </ol>
+<style>
+  .steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 16px; }
+</style>

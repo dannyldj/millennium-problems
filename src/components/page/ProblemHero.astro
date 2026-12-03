@@ -12,27 +12,42 @@ interface Props {
 }
 const { title, english, field, solved = false, facts } = Astro.props;
 ---
-<section style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 24px; display: flex; flex-direction: column; gap: 16px">
-<nav aria-label="현재 위치" style="display: flex; gap: 8px; font-size: 12px; color: var(--colorNeutralForeground3)">
-<a href={base} style="color: var(--colorNeutralForeground3); text-decoration: none">밀레니엄 난제</a><span aria-hidden="true">/</span><span style="color: var(--colorNeutralForeground2)">{title}</span>
+<section class="hero">
+<nav aria-label="현재 위치" class="crumbs">
+<a href={base} class="crumb-home">밀레니엄 난제</a><span aria-hidden="true">/</span><span class="crumb-current">{title}</span>
 </nav>
-<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
-<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; gap: 6px; flex-wrap: wrap">{solved
+<div class="row">
+<div class="main">
+<div class="badges">{solved
   ? <fluent-badge appearance="filled" color="success">해결</fluent-badge>
   : <fluent-badge appearance="tint" color="subtle">미해결</fluent-badge>}<fluent-badge appearance="outline" color="informative">{field}</fluent-badge><fluent-badge appearance="outline" color="brand">상금 $1,000,000</fluent-badge></div>
-<h1 style="margin: 0; font-size: 46px; line-height: 56px; font-weight: 600; letter-spacing: -0.01em">{title}</h1>
-{english && <span style="margin-top: -8px; font-size: 14px; color: var(--colorNeutralForeground3)">{english}</span>}
+<h1 class="title">{title}</h1>
+{english && <span class="english">{english}</span>}
 <m-basic class="lede"><slot name="basic" /></m-basic>
 <m-expert class="lede"><slot name="expert" /></m-expert>
 </div>
-<dl style="flex: 1 1 300px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 16px 20px; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px">
+<dl class="facts">
 {facts.map((f) => (
-  <div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 12px; color: var(--colorNeutralForeground3)">{f.label}</dt><dd style="margin: 0; font-weight: 600">{f.value}</dd><dd style="margin: 0; font-size: 12px; color: var(--colorNeutralForeground2)">{f.sub}</dd></div>
+  <div class="fact"><dt class="fact-label">{f.label}</dt><dd class="fact-value">{f.value}</dd><dd class="fact-sub">{f.sub}</dd></div>
 ))}
 </dl>
 </div>
 </section>
 <style>
+  .hero { max-width: 1200px; margin: 0 auto; padding: 32px 32px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .crumbs { display: flex; gap: 8px; font-size: 12px; color: var(--colorNeutralForeground3); }
+  /* 전역 a / a:hover 색보다 우선하도록 요소 선택자를 붙인다 */
+  a.crumb-home { color: var(--colorNeutralForeground3); text-decoration: none; }
+  .crumb-current { color: var(--colorNeutralForeground2); }
+  .row { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; }
+  .main { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .title { margin: 0; font-size: 46px; line-height: 56px; font-weight: 600; letter-spacing: -0.01em; }
+  .english { margin-top: -8px; font-size: 14px; color: var(--colorNeutralForeground3); }
   .lede :global(p) { margin: 0; max-width: 680px; font-size: 20px; line-height: 30px; color: var(--colorNeutralForeground2); }
+  .facts { flex: 1 1 300px; min-width: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 16px 20px; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; }
+  .fact { display: flex; flex-direction: column; gap: 2px; }
+  .fact-label { font-size: 12px; color: var(--colorNeutralForeground3); }
+  .fact-value { margin: 0; font-weight: 600; }
+  .fact-sub { margin: 0; font-size: 12px; color: var(--colorNeutralForeground2); }
 </style>

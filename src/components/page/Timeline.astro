@@ -2,16 +2,29 @@
 // 타임라인. key는 강조색(문제 제기·선정 같은 기준점), success는 해결 인정(초록).
 interface Item { year: string; title: string; desc: string; key?: boolean; success?: boolean }
 interface Props { items: Item[] }
-const border = (it: Item) => (it.success ? 'colorStatusSuccessBorderActive' : it.key ? 'colorBrandStroke1' : 'colorNeutralStroke1');
-const year = (it: Item) => (it.success ? 'colorStatusSuccessForeground1' : it.key ? 'colorBrandForeground1' : 'colorNeutralForeground3');
+const tone = (it: Item) => (it.success ? 'success' : it.key ? 'key' : undefined);
 ---
-<section id="timeline" aria-labelledby="tl-h" style="background: var(--colorNeutralBackground1); border-top: 1px solid var(--colorNeutralStroke2); border-bottom: 1px solid var(--colorNeutralStroke2)">
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-direction: column; gap: 24px">
-<h2 id="tl-h" style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">타임라인</h2>
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 16px">
+<section id="timeline" aria-labelledby="tl-h" class="timeline">
+<div class="inner">
+<h2 id="tl-h" class="heading">타임라인</h2>
+<ol class="items">
 {Astro.props.items.map((it) => (
-  <li style={`display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--${border(it)})`}><span style={`font-size: 12px; font-weight: 600; color: var(--${year(it)})`}>{it.year}</span><span style="font-weight: 600">{it.title}</span><span style="font-size: 13px; color: var(--colorNeutralForeground2)">{it.desc}</span></li>
+  <li class:list={['item', tone(it)]}><span class="year">{it.year}</span><span class="item-title">{it.title}</span><span class="desc">{it.desc}</span></li>
 ))}
 </ol>
 </div>
 </section>
+<style>
+  .timeline { background: var(--colorNeutralBackground1); border-top: 1px solid var(--colorNeutralStroke2); border-bottom: 1px solid var(--colorNeutralStroke2); }
+  .inner { max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-direction: column; gap: 24px; }
+  .heading { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; }
+  .items { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 16px; }
+  .item { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 3px solid var(--colorNeutralStroke1); }
+  .item.key { border-top-color: var(--colorBrandStroke1); }
+  .item.success { border-top-color: var(--colorStatusSuccessBorderActive); }
+  .year { font-size: 12px; font-weight: 600; color: var(--colorNeutralForeground3); }
+  .key .year { color: var(--colorBrandForeground1); }
+  .success .year { color: var(--colorStatusSuccessForeground1); }
+  .item-title { font-weight: 600; }
+  .desc { font-size: 13px; color: var(--colorNeutralForeground2); }
+</style>

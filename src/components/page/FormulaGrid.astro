@@ -1,3 +1,6 @@
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px">
+<div class="formula-grid">
 <slot />
 </div>
+<style>
+  .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; }
+</style>
