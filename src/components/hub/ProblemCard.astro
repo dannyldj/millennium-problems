@@ -16,24 +16,32 @@ const { slug, field, english, origin, solved = false } = Astro.props;
 const title = getProblem(slug).title;
 const Icon = ICONS[slug];
 ---
-<article class="problem-card" style={`background: var(--colorNeutralBackground1); border: 1px solid var(--${solved ? 'colorStatusSuccessBorder1' : 'colorNeutralStroke2'}); border-radius: 8px; box-shadow: var(--shadow2); padding: 16px; display: flex; flex-direction: column; gap: 12px`}>
-<div style={solved
-  ? 'height: 136px; border-radius: 6px; background: var(--colorStatusSuccessBackground1); display: flex; align-items: center; justify-content: center; color: var(--colorStatusSuccessForeground1)'
-  : 'height: 136px; border-radius: 6px; background: var(--colorNeutralBackground3); display: flex; align-items: center; justify-content: center; color: var(--colorBrandForeground1)'}>
+<article class:list={['problem-card', { solved }]}>
+<div class="art">
 <Icon />
 </div>
-<div style="display: flex; gap: 6px; flex-wrap: wrap">{solved
+<div class="badges">{solved
   ? <fluent-badge appearance="filled" color="success">해결</fluent-badge>
   : <fluent-badge appearance="tint" color="subtle">미해결</fluent-badge>}<fluent-badge appearance="outline" color="informative">{field}</fluent-badge></div>
-<div style="display: flex; flex-direction: column; gap: 2px">
-<h3 style="margin: 0; font-size: 18px; line-height: 24px; font-weight: 600"><a class="card-link" href={problemHref(slug)}>{title}</a></h3>
-<span style="font-size: 12px; color: var(--colorNeutralForeground3)">{english}</span>
+<div class="heading">
+<h3 class="title"><a class="card-link" href={problemHref(slug)}>{title}</a></h3>
+<span class="muted">{english}</span>
 </div>
 <slot />
-<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--colorNeutralStroke3)">
-<span style="font-size: 12px; color: var(--colorNeutralForeground3)">{origin}</span>
+<div class="foot">
+<span class="muted">{origin}</span>
 </div>
 </article>
 <style>
+  /* 호버·포커스·링크 확장은 global.css의 .problem-card 규칙 */
+  .problem-card { background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; box-shadow: var(--shadow2); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+  .problem-card.solved { border-color: var(--colorStatusSuccessBorder1); }
+  .art { height: 136px; border-radius: 6px; background: var(--colorNeutralBackground3); display: flex; align-items: center; justify-content: center; color: var(--colorBrandForeground1); }
+  .solved .art { background: var(--colorStatusSuccessBackground1); color: var(--colorStatusSuccessForeground1); }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+  .heading { display: flex; flex-direction: column; gap: 2px; }
+  .title { margin: 0; font-size: 18px; line-height: 24px; font-weight: 600; }
+  .muted { font-size: 12px; color: var(--colorNeutralForeground3); }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid var(--colorNeutralStroke3); }
   .problem-card > :global(p) { margin: 0; color: var(--colorNeutralForeground2); }
 </style>

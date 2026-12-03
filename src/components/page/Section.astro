@@ -3,9 +3,13 @@
 interface Props { id: string; title: string; expertTitle?: string }
 const { id, title, expertTitle } = Astro.props;
 ---
-<section aria-labelledby={id} style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px; display: flex; flex-direction: column; gap: 20px">
-<h2 id={id} style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 600">{expertTitle
+<section aria-labelledby={id} class="section">
+<h2 id={id} class="title">{expertTitle
   ? <><m-basic>{title}</m-basic><m-expert>{expertTitle}</m-expert></>
   : title}</h2>
 <slot />
 </section>
+<style>
+  .section { max-width: 1200px; margin: 0 auto; padding: 0 32px 40px; display: flex; flex-direction: column; gap: 20px; }
+  .title { margin: 0; font-size: 24px; line-height: 32px; font-weight: 600; }
+</style>

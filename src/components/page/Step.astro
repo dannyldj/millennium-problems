@@ -3,11 +3,15 @@
 interface Props { n: number; title: string; expertTitle: string }
 const { n, title, expertTitle } = Astro.props;
 ---
-<li style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px">
-<span style="width: 28px; height: 28px; border-radius: 14px; background: var(--colorBrandBackground2); color: var(--colorBrandForeground1); display: flex; align-items: center; justify-content: center; font-weight: 600">{n}</span>
-<m-basic><div class="body" style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">{title}</span><slot name="basic" /></div></m-basic>
-<m-expert><div class="body" style="display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 600; font-size: 16px">{expertTitle}</span><slot name="expert" /></div></m-expert>
+<li class="step">
+<span class="num">{n}</span>
+<m-basic><div class="body"><span class="title">{title}</span><slot name="basic" /></div></m-basic>
+<m-expert><div class="body"><span class="title">{expertTitle}</span><slot name="expert" /></div></m-expert>
 </li>
 <style>
+  .step { background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .num { width: 28px; height: 28px; border-radius: 14px; background: var(--colorBrandBackground2); color: var(--colorBrandForeground1); display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .body { display: flex; flex-direction: column; gap: 6px; }
+  .title { font-weight: 600; font-size: 16px; }
   .body :global(p) { margin: 0; color: var(--colorNeutralForeground2); }
 </style>

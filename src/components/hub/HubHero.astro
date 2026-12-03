@@ -4,34 +4,50 @@ import { PROBLEMS } from '../../data/problems';
 const SOLVED = new Set(['poincare']);
 const solved = PROBLEMS.filter((p) => SOLVED.has(p.slug));
 ---
-<section style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
-<div class="intro" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--colorBrandForeground1)">CLAY MATHEMATICS INSTITUTE · 2000</span>
-<h1 style="margin: 0; font-size: 46px; line-height: 56px; font-weight: 600; letter-spacing: -0.01em">일곱 개의 난제를<br />시각화로 살펴보기</h1>
+<section class="hero">
+<div class="intro">
+<span class="eyebrow">CLAY MATHEMATICS INSTITUTE · 2000</span>
+<h1 class="title">일곱 개의 난제를<br />시각화로 살펴보기</h1>
 <slot />
 </div>
-<div style="flex: 1 1 320px; min-width: 0; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow2)">
-<div style="display: flex; justify-content: space-between; align-items: baseline">
-<span style="font-weight: 600">현재 상태</span>
-<span style="font-size: 12px; color: var(--colorNeutralForeground3)">{PROBLEMS.length}문제</span>
+<div class="status">
+<div class="status-head">
+<span class="status-title">현재 상태</span>
+<span class="muted">{PROBLEMS.length}문제</span>
 </div>
-<div role="img" aria-label={`${PROBLEMS.length}문제 중 해결 ${solved.length}, 미해결 ${PROBLEMS.length - solved.length}`} style={`display: grid; grid-template-columns: repeat(${PROBLEMS.length}, minmax(0, 1fr)); gap: 4px`}>
+<div role="img" aria-label={`${PROBLEMS.length}문제 중 해결 ${solved.length}, 미해결 ${PROBLEMS.length - solved.length}`} class="bars" style={`--hero-bar-count: ${PROBLEMS.length}`}>
 {PROBLEMS.map((p) => (
-  <span style={`height: 12px; border-radius: 3px; background: var(--${SOLVED.has(p.slug) ? 'colorStatusSuccessBackground3' : 'colorNeutralStroke1'})`}></span>
+  <span class:list={['bar', { solved: SOLVED.has(p.slug) }]}></span>
 ))}
 </div>
-<div style="display: flex; gap: 20px">
-<div style="display: flex; flex-direction: column">
-<span style="font-size: 28px; line-height: 36px; font-weight: 600; color: var(--colorStatusSuccessForeground1)">{solved.length}</span>
-<span style="font-size: 12px; color: var(--colorNeutralForeground2)">해결 ({solved.map((p) => p.title).join(', ')})</span>
+<div class="counts">
+<div class="count">
+<span class="count-num solved">{solved.length}</span>
+<span class="count-label">해결 ({solved.map((p) => p.title).join(', ')})</span>
 </div>
-<div style="display: flex; flex-direction: column">
-<span style="font-size: 28px; line-height: 36px; font-weight: 600">{PROBLEMS.length - solved.length}</span>
-<span style="font-size: 12px; color: var(--colorNeutralForeground2)">미해결</span>
+<div class="count">
+<span class="count-num">{PROBLEMS.length - solved.length}</span>
+<span class="count-label">미해결</span>
 </div>
 </div>
 </div>
 </section>
 <style>
+  .hero { max-width: 1200px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; }
+  .intro { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--colorBrandForeground1); }
+  .title { margin: 0; font-size: 46px; line-height: 56px; font-weight: 600; letter-spacing: -0.01em; }
   .intro :global(p) { margin: 0; max-width: 640px; font-size: 16px; line-height: 26px; color: var(--colorNeutralForeground2); }
+  .status { flex: 1 1 320px; min-width: 0; background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow2); }
+  .status-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .status-title { font-weight: 600; }
+  .muted { font-size: 12px; color: var(--colorNeutralForeground3); }
+  .bars { display: grid; grid-template-columns: repeat(var(--hero-bar-count), minmax(0, 1fr)); gap: 4px; }
+  .bar { height: 12px; border-radius: 3px; background: var(--colorNeutralStroke1); }
+  .bar.solved { background: var(--colorStatusSuccessBackground3); }
+  .counts { display: flex; gap: 20px; }
+  .count { display: flex; flex-direction: column; }
+  .count-num { font-size: 28px; line-height: 36px; font-weight: 600; }
+  .count-num.solved { color: var(--colorStatusSuccessForeground1); }
+  .count-label { font-size: 12px; color: var(--colorNeutralForeground2); }
 </style>

@@ -14,18 +14,19 @@ const next = link(n.next);
   <div class="problem-nav" aria-label="이전·다음 문제(고정)" role="navigation">
     {prev && (
       <a class="btn prev" href={prev.href} aria-label={`이전 문제: ${prev.title}`} title={`이전 문제: ${prev.title}`}>
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" style="fill: none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6" /></svg>
+        <svg class="icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6" /></svg>
       </a>
     )}
     {next && (
       <a class="btn next" href={next.href} aria-label={`다음 문제: ${next.title}`} title={`다음 문제: ${next.title}`}>
-        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" style="fill: none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4 6 6-6 6" /></svg>
+        <svg class="icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4 6 6-6 6" /></svg>
       </a>
     )}
   </div>
 )}
 <style>
   .problem-nav { display: none; }
+  .icon { fill: none; }
   /* 본문 1200px + 양옆 72px(버튼 48px + 여백 12px×2) + 스크롤바 여유 */
   @media (min-width: 1370px) {
     .problem-nav {

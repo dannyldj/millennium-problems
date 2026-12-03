@@ -4,6 +4,11 @@ interface Props { label: string; claim?: boolean; size?: number }
 const { label, claim = false } = Astro.props;
 const size = Astro.props.size ?? (claim ? 20 : 18);
 ---
-<div style={`background: var(--${claim ? 'colorBrandBackground2' : 'colorNeutralBackground3'}); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 8px`}>{claim
-  ? <span style="font-size: 12px; font-weight: 600; color: var(--colorBrandForeground1)">{label}</span>
-  : <span style="font-size: 12px; color: var(--colorNeutralForeground3)">{label}</span>}<span style={`font-size: ${size}px; line-height: ${size + 10}px`}><slot /></span></div>
+<div class:list={['formula', { claim }]}><span class="label">{label}</span><span class="math" style={`--formula-size: ${size}px`}><slot /></span></div>
+<style>
+  .formula { background: var(--colorNeutralBackground3); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .formula.claim { background: var(--colorBrandBackground2); }
+  .label { font-size: 12px; color: var(--colorNeutralForeground3); }
+  .claim .label { font-weight: 600; color: var(--colorBrandForeground1); }
+  .math { font-size: var(--formula-size); line-height: calc(var(--formula-size) + 10px); }
+</style>

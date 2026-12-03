@@ -4,10 +4,10 @@
 interface Props { id: string; title: string }
 const { id, title } = Astro.props;
 ---
-<section aria-labelledby={id} style="max-width: 1200px; margin: 0 auto; padding: 0 32px 40px">
-<div style="background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
-<div class="desc" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<h2 id={id} style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600">{title}</h2>
+<section aria-labelledby={id} class="figure-card">
+<div class="card">
+<div class="desc">
+<h2 id={id} class="title">{title}</h2>
 <m-basic><slot name="basic" /></m-basic>
 <m-expert><slot name="expert" /></m-expert>
 <slot name="aside" />
@@ -16,5 +16,9 @@ const { id, title } = Astro.props;
 </div>
 </section>
 <style>
+  .figure-card { max-width: 1200px; margin: 0 auto; padding: 0 32px 40px; }
+  .card { background: var(--colorNeutralBackground1); border: 1px solid var(--colorNeutralStroke2); border-radius: 8px; padding: 24px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .desc { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; }
   .desc > m-basic > :global(p), .desc > m-expert > :global(p) { margin: 0; color: var(--colorNeutralForeground2); line-height: 22px; }
 </style>
